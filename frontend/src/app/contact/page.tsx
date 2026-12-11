@@ -65,7 +65,7 @@ export default function Contact() {
 
             <div className="ojas-contact-form-wrap">
               <div className="ojas-contact-form-heading">
-                <span className="ojas-contact-section-label">02 / TELL US ABOUT IT</span>
+                <span className="ojas-contact-section-label">TELL US ABOUT IT</span>
                 <h2>Let’s talk details.</h2>
                 <p>Fill in the form and we’ll get back to you as soon as we can.</p>
               </div>
