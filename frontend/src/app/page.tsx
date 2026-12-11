@@ -20,7 +20,7 @@ export default async function Home(){
             <h1 className="hero-title"><KineticWord>Ideas into</KineticWord><br/><KineticWord className="hero-title-accent">digital impact</KineticWord><b className="hero-title-dot">.</b></h1>
             <HeroMotion><p className="hero-description">We combine thoughtful design, dependable technology and digital strategy to help ambitious businesses move forward.</p>
               <div className="hero-actions"><Link className="button button-motion" href="/contact">Start a project <ArrowUpRight size={17}/></Link><Link className="text-link" href="/work">Explore our work <ArrowRight size={16}/></Link></div>
-              <div className="hero-footnote">NEPAL · WORKING WORLDWIDE</div>
+              <div className="hero-footnote"></div>
             </HeroMotion>
           </div>
           <div className="hero-art" aria-label="Abstract animated Ojas brand artwork">
