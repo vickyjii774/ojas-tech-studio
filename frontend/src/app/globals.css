@@ -3055,3 +3055,22 @@ button,a,input,select,textarea{-webkit-tap-highlight-color:transparent}
 @media(prefers-reduced-motion:reduce){
   .ojas-services-faq:hover{transform:none}
 }
+
+
+/* Replace the oversized FAQ watermark with Ojas Tech Studio branding */
+.ojas-services-faq-section:before{
+  content:"OJAS TECH STUDIO";
+  right:0;
+  top:44px;
+  color:rgba(37,56,149,.045);
+  font:800 clamp(42px,8.5vw,112px)/1 var(--head);
+  letter-spacing:-.075em;
+  white-space:nowrap;
+}
+@media(max-width:650px){
+  .ojas-services-faq-section:before{
+    top:24px;
+    right:-4px;
+    font-size:clamp(28px,8vw,48px);
+  }
+}
