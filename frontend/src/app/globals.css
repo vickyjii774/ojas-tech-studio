@@ -4310,11 +4310,11 @@ button,a,input,select,textarea{-webkit-tap-highlight-color:transparent}
   position:relative;
   overflow:hidden;
   padding:clamp(76px,9vw,124px) 0;
-  color:#f4f1ec;
-  background-color:#171816;
+  color:#172653;
+  background-color:#f5f6fa;
   background-image:
-    linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),
-    linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);
+    linear-gradient(rgba(37,56,149,.035) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(37,56,149,.035) 1px,transparent 1px);
   background-size:58px 58px;
 }
 .ojas-principles-dark:before{
@@ -4322,14 +4322,14 @@ button,a,input,select,textarea{-webkit-tap-highlight-color:transparent}
   position:absolute;
   inset:0;
   pointer-events:none;
-  background:radial-gradient(ellipse at 50% 15%,rgba(255,255,255,.045),transparent 58%);
+  background:radial-gradient(ellipse at 50% 15%,rgba(64,91,208,.055),transparent 58%);
 }
 .ojas-principles-dark>.container-shell{position:relative;z-index:1}
 .ojas-principles-dark .ojas-timeline-heading{max-width:850px;margin-bottom:65px}
 .ojas-principles-dark .ojas-timeline-heading>.eyebrow{color:#f05a32}
-.ojas-principles-dark .ojas-timeline-heading h2{color:#f4f1ec}
+.ojas-principles-dark .ojas-timeline-heading h2{color:#172653}
 .ojas-principles-dark .ojas-timeline-heading h2 em{color:#f05a32;font-style:normal}
-.ojas-principles-dark .ojas-timeline-heading>p{color:#a6a49f}
+.ojas-principles-dark .ojas-timeline-heading>p{color:#687590}
 .ojas-principles-vertical{
   position:relative;
   display:grid;
@@ -4382,14 +4382,14 @@ button,a,input,select,textarea{-webkit-tap-highlight-color:transparent}
 }
 .ojas-principle-copy h3{
   margin:0 0 18px;
-  color:#f4f1ec;
+  color:#172653;
   font:750 clamp(38px,5.3vw,68px)/.98 var(--head);
   letter-spacing:-.065em;
 }
 .ojas-principle-copy p{
   max-width:370px;
   margin:0;
-  color:#a6a49f;
+  color:#687590;
   font-size:14px;
   line-height:1.85;
 }
