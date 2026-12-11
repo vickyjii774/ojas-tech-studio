@@ -22,8 +22,9 @@ export default async function WorkDetail({params}:{params:Promise<{slug:string}>
   const {slug}=await params;
   const p=await getProject(slug);
   if(!p)notFound();
+  const clientName=(p.client||"").replace(/\s*\(fictional demo brand\)/i,"").trim();
   const facts=[
-    ["Client",p.client],
+    ["Client",clientName],
     ["Industry",p.industry],
     ["Scope",p.scope]
   ].filter((x):x is [string,string]=>Boolean(x[1]));
@@ -43,7 +44,6 @@ export default async function WorkDetail({params}:{params:Promise<{slug:string}>
             <span className="eyebrow">{p.category||"CONCEPT PROJECT / WEB DESIGN"}</span>
             <h1>{p.title}</h1>
             <p>{p.description}</p>
-            {p.projectUrl&&<a className="button" href={p.projectUrl} target="_blank" rel="noreferrer">VISIT LIVE WEBSITE <ExternalLink size={16}/></a>}
           </div>
           <div className="ojas-case-motion" aria-hidden="true">
             <span className="ojas-case-motion-orbit ojas-case-motion-orbit-one"/>
@@ -63,10 +63,10 @@ export default async function WorkDetail({params}:{params:Promise<{slug:string}>
           <div className="ojas-case-overview-heading">
             <span className="eyebrow">PROJECT OVERVIEW</span>
             <h2>The details<br/><em>behind the work.</em></h2>
+            {p.projectUrl&&<a className="button ojas-case-live-button" href={p.projectUrl} target="_blank" rel="noreferrer">VISIT LIVE SITE <ExternalLink size={15}/></a>}
           </div>
           <div className="ojas-case-fact-panel">
-            {facts.map(([label,value],index)=><div className="ojas-case-fact" key={label}>
-              <span className="ojas-case-fact-number">0{index+1}</span>
+            {facts.map(([label,value])=><div className="ojas-case-fact" key={label}>
               <div><small>{label}</small><b>{value}</b></div>
             </div>)}
           </div>
@@ -82,10 +82,6 @@ export default async function WorkDetail({params}:{params:Promise<{slug:string}>
           </div>
         </section>}
 
-        {gallery.length>0&&<div className="ojas-case-gallery">
-          <span className="eyebrow">MORE FROM THE PROJECT</span>
-          <div>{gallery.map((src,i)=><figure key={src}><img src={src} alt={p.title+" project view "+(i+1)}/></figure>)}</div>
-        </div>}
 
         <div className="ojas-case-end">
           <div><span className="eyebrow">HAVE A PROJECT IN MIND?</span><h2>Let's make something<br/><em>that moves.</em></h2></div>
