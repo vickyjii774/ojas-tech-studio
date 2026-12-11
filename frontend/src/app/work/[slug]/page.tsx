@@ -71,7 +71,7 @@ export default async function WorkDetail({params}:{params:Promise<{slug:string}>
           </div>
           <div className="ojas-case-fact-panel relative z-10 mt-8 rounded-2xl border border-blue-100/90 bg-white/75 px-5 py-3 shadow-[0_12px_35px_rgba(37,56,149,0.07)] backdrop-blur-md sm:mt-0">
             {facts.map(([label,value])=><div className="ojas-case-fact" key={label}>
-              <div><small>{label}</small><b>{value}</b></div>
+              <div>{label!=="Client"&&<small>{label}</small>}<b>{value}</b></div>
             </div>)}
           </div>
         </section>}
