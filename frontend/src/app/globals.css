@@ -3784,3 +3784,124 @@ button,a,input,select,textarea{-webkit-tap-highlight-color:transparent}
   .ojas-timeline-step h3{font-size:23px}
   .ojas-timeline-step p{font-size:12px}
 }
+
+
+/* About principles — scroll-revealed red snake timeline */
+.ojas-about-timeline{
+  --ojas-snake:#e0444e;
+  background:
+    radial-gradient(ellipse at 15% 18%,rgba(224,68,78,.055),transparent 32%),
+    linear-gradient(180deg,#fbfbfd 0%,#f4f5f9 100%);
+}
+.ojas-timeline-track{
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  max-width:100%;
+  margin:0;
+  gap:0;
+  padding:12px 0 0;
+}
+.ojas-timeline-track:before{display:none}
+.ojas-timeline-step{
+  position:relative;
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  grid-template-rows:auto auto auto;
+  column-gap:clamp(24px,6vw,90px);
+  min-height:250px;
+  padding:0 0 70px;
+  opacity:0;
+  transform:translateY(34px);
+  animation:ojasSnakeReveal .8s cubic-bezier(.2,.7,.2,1) both;
+  animation-timeline:view();
+  animation-range:entry 8% cover 32%;
+}
+.ojas-timeline-step:nth-child(odd) .ojas-timeline-index,
+.ojas-timeline-step:nth-child(odd) .ojas-timeline-label,
+.ojas-timeline-step:nth-child(odd) h3,
+.ojas-timeline-step:nth-child(odd) p{grid-column:1}
+.ojas-timeline-step:nth-child(even) .ojas-timeline-index,
+.ojas-timeline-step:nth-child(even) .ojas-timeline-label,
+.ojas-timeline-step:nth-child(even) h3,
+.ojas-timeline-step:nth-child(even) p{grid-column:2}
+.ojas-timeline-step:nth-child(even) .ojas-timeline-index,
+.ojas-timeline-step:nth-child(even) .ojas-timeline-label,
+.ojas-timeline-step:nth-child(even) h3,
+.ojas-timeline-step:nth-child(even) p{justify-self:start}
+.ojas-timeline-index{
+  position:relative;
+  top:auto;left:auto;
+  grid-row:1;
+  display:flex;
+  align-items:center;
+  min-height:24px;
+  padding:0;
+  margin:0 0 15px;
+}
+.ojas-timeline-index span{color:var(--ojas-snake);font-size:10px;letter-spacing:.16em}
+.ojas-timeline-index i{
+  position:absolute;
+  top:7px;
+  left:auto;
+  right:- calc(clamp(24px,6vw,90px) / 2 + 6px);
+  width:13px;height:13px;
+  border:3px solid #fff;
+  border-radius:50%;
+  background:var(--ojas-snake);
+  box-shadow:0 0 0 1px var(--ojas-snake),0 0 0 6px rgba(224,68,78,.10);
+  z-index:2;
+}
+.ojas-timeline-step:nth-child(even) .ojas-timeline-index i{
+  left:calc(-1 * (clamp(24px,6vw,90px) / 2 + 6px));
+  right:auto;
+}
+.ojas-timeline-label{grid-row:2;margin:0 0 10px;color:#8991a3}
+.ojas-timeline-step h3{grid-row:3;margin:0 0 12px;font-size:clamp(25px,3vw,38px)}
+.ojas-timeline-step p{grid-row:4;max-width:430px;margin:0;font-size:13px;line-height:1.9}
+.ojas-timeline-step:after{
+  content:"";
+  position:absolute;
+  left:0;right:0;bottom:34px;
+  height:2px;
+  background:linear-gradient(90deg,var(--ojas-snake),rgba(224,68,78,.16));
+  transform-origin:left;
+  transform:scaleX(1);
+}
+.ojas-timeline-step:nth-child(even):after{
+  background:linear-gradient(270deg,var(--ojas-snake),rgba(224,68,78,.16));
+}
+.ojas-timeline-step:last-child:after{right:50%;background:linear-gradient(90deg,var(--ojas-snake),transparent)}
+.ojas-timeline-step:nth-child(odd) .ojas-timeline-index{padding-right:0}
+.ojas-timeline-step:nth-child(even) .ojas-timeline-index{padding-left:0}
+@keyframes ojasSnakeReveal{
+  from{opacity:0;transform:translateY(34px)}
+  to{opacity:1;transform:translateY(0)}
+}
+@media(max-width:700px){
+  .ojas-timeline-heading{margin-bottom:44px}
+  .ojas-timeline-step{
+    grid-template-columns:30px minmax(0,1fr);
+    min-height:0;
+    padding:0 0 48px;
+    column-gap:14px;
+  }
+  .ojas-timeline-step:nth-child(n) .ojas-timeline-index,
+  .ojas-timeline-step:nth-child(n) .ojas-timeline-label,
+  .ojas-timeline-step:nth-child(n) h3,
+  .ojas-timeline-step:nth-child(n) p{grid-column:2;justify-self:start}
+  .ojas-timeline-index{grid-row:1;margin-bottom:12px}
+  .ojas-timeline-index i,
+  .ojas-timeline-step:nth-child(even) .ojas-timeline-index i{
+    left:-22px;right:auto;
+  }
+  .ojas-timeline-step:after,
+  .ojas-timeline-step:nth-child(even):after{
+    left:8px;right:auto;width:calc(100% - 8px);
+    background:linear-gradient(90deg,var(--ojas-snake),rgba(224,68,78,.12));
+  }
+  .ojas-timeline-step:last-child:after{width:65%}
+}
+@media(prefers-reduced-motion:reduce){
+  .ojas-timeline-step{opacity:1;transform:none;animation:none}
+}
