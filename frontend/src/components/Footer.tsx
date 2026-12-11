@@ -7,7 +7,7 @@ import { useEffect, useState } from "react";
 import { api } from "@/lib/api";
 import Container from "./Container";
 
-const logo = "https://raw.githubusercontent.com/vickyjii774/ojas-tech-studio/main/public/images/ojas-logo.webp";
+const defaultLogo = "https://raw.githubusercontent.com/vickyjii774/ojas-tech-studio/main/public/images/ojas-logo.webp";
 const quickLinks = [["/", "Home"], ["/about", "About"], ["/team", "Our Team"], ["/careers", "Careers"], ["/services", "Services"], ["/work", "Our Work"], ["/insights", "Insights"], ["/contact", "Contact"]];
 
 export default function Footer() {
@@ -20,7 +20,7 @@ export default function Footer() {
   const backToTop=()=>window.scrollTo({top:0,behavior:"smooth"});
   return <footer className="site-footer ojas-reference-footer"><Container>
     <div className="ojas-footer-intro">
-      <div className="ojas-footer-brand"><Link href="/" className="ojas-footer-logo" aria-label="Ojas Tech Studio home"><Image src={logo} alt="Ojas Tech Studio" width={230} height={90} unoptimized /></Link><p className="ojas-footer-tagline">{settings.footerTagline||"Design. Develop. Experience."}</p></div>
+      <div className="ojas-footer-brand"><Link href="/" className="ojas-footer-logo" aria-label="Ojas Tech Studio home"><Image src={settings.logoUrl||defaultLogo} alt="Ojas Tech Studio" width={230} height={90} unoptimized /></Link><p className="ojas-footer-tagline">{settings.footerTagline||"Design. Develop. Experience."}</p></div>
       <p className="ojas-footer-description">{settings.footerDescription||"Building better digital experiences for businesses across Nepal. We combine creative thinking, thoughtful design, and solid engineering to turn ideas into solutions that make a difference."}</p>
       <button className="ojas-footer-top-button" onClick={backToTop} aria-label="Back to top"><ArrowUp size={18} strokeWidth={1.7}/></button>
     </div>
