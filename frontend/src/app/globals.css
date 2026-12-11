@@ -5223,3 +5223,85 @@ button,a,input,select,textarea{-webkit-tap-highlight-color:transparent}
     text-align:left;
   }
 }
+
+
+/* Selected work: crisp blue image frame and a confident portfolio CTA */
+.work-section .project-visual{
+  border:1px solid rgba(91,133,255,.34);
+  box-shadow:0 0 0 1px rgba(91,133,255,.10),0 12px 30px rgba(37,56,149,.07);
+}
+.work-section .project-visual:after{
+  inset:12px;
+  border:1.5px solid rgba(133,169,255,.92);
+  border-radius:7px;
+  box-shadow:inset 0 0 18px rgba(91,133,255,.10),0 0 14px rgba(91,133,255,.16);
+  transition:inset .35s ease,border-color .35s ease,box-shadow .35s ease;
+}
+.work-section .project-card:hover .project-visual:after{
+  inset:8px;
+  border-color:#a9c5ff;
+  box-shadow:inset 0 0 22px rgba(91,133,255,.16),0 0 22px rgba(91,133,255,.28);
+}
+.ojas-view-all-work-wrap{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:12px;
+  margin:48px auto 0;
+  text-align:center;
+}
+.ojas-view-all-work-wrap>p{
+  margin:0;
+  color:#6c7897;
+  font-size:13px;
+  font-weight:550;
+  letter-spacing:.025em;
+}
+.ojas-view-all-work{
+  position:relative;
+  isolation:isolate;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:18px;
+  min-width:220px;
+  min-height:60px;
+  padding:17px 27px;
+  overflow:hidden;
+  border:1px solid rgba(166,190,255,.85);
+  border-radius:13px;
+  background:linear-gradient(110deg,#405bd0 0%,#3049ad 52%,#253895 100%);
+  color:#fff;
+  box-shadow:0 12px 28px rgba(37,56,149,.25),inset 0 1px 0 rgba(255,255,255,.22);
+  font-size:15px;
+  font-weight:750;
+  letter-spacing:.015em;
+  text-decoration:none;
+  transition:transform .3s ease,box-shadow .3s ease,border-color .3s ease,background .3s ease;
+}
+.ojas-view-all-work:before{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  inset:0;
+  background:linear-gradient(105deg,rgba(255,255,255,0) 20%,rgba(255,255,255,.25) 48%,rgba(255,255,255,0) 76%);
+  transform:translateX(-130%);
+  transition:transform .65s ease;
+}
+.ojas-view-all-work svg{transition:transform .3s ease}
+.ojas-view-all-work:hover{
+  transform:translateY(-4px) scale(1.025);
+  border-color:#c7d8ff;
+  background:linear-gradient(110deg,#526fe8 0%,#405bd0 55%,#3049ad 100%);
+  box-shadow:0 18px 38px rgba(37,56,149,.34),0 0 0 5px rgba(91,133,255,.10);
+}
+.ojas-view-all-work:hover:before{transform:translateX(130%)}
+.ojas-view-all-work:hover svg{transform:translateX(5px)}
+.ojas-view-all-work:focus-visible{outline:3px solid #9db9ff;outline-offset:4px}
+@media(max-width:650px){
+  .ojas-view-all-work-wrap{margin-top:34px;gap:10px}
+  .ojas-view-all-work{width:min(100%,290px);min-height:56px;padding:15px 22px;font-size:14px}
+}
+@media(prefers-reduced-motion:reduce){
+  .ojas-view-all-work,.ojas-view-all-work:before,.ojas-view-all-work svg,.work-section .project-visual:after{transition:none}
+}
