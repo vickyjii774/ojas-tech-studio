@@ -8,12 +8,12 @@ export const metadata = {
 };
 
 const services = [
-  { id: "web-development", number: "01", title: "Web development", description: "Fast, scalable websites engineered to turn attention into meaningful action.", detail: "From business websites to custom web platforms, we create responsive, accessible experiences that help your business move forward.", icon: Globe2, visual: "web", tags: ["Business websites", "Custom platforms", "Responsive development"] },
-  { id: "product-ui-ux", number: "02", title: "Product & UI/UX", description: "Clear, intuitive digital experiences shaped around real people and real goals.", detail: "We turn complex ideas into simple user journeys, thoughtful interfaces and consistent design systems.", icon: Palette, visual: "design", tags: ["Product design", "UX research", "Design systems"] },
-  { id: "app-development", number: "03", title: "App development", description: "Purpose-built mobile products that keep your business close to your customers.", detail: "We plan and build mobile experiences around the way your customers use your service, from useful first releases to growing products.", icon: Smartphone, visual: "app", tags: ["Mobile apps", "Product development", "API integration"] },
-  { id: "digital-growth", number: "04", title: "Digital growth", description: "Connected campaigns and brand systems designed to compound over time.", detail: "We help improve your digital visibility and connect your brand with the people looking for what you offer.", icon: TrendingUp, visual: "growth", tags: ["SEO", "Digital strategy", "Social campaigns"] },
-  { id: "ecommerce-cms", number: "05", title: "E-commerce & CMS", description: "Online stores and content systems you can run yourself, from first product to growing catalogue.", detail: "We build manageable online stores and content platforms that make it easier to publish, sell and grow.", icon: ShoppingBag, visual: "commerce", tags: ["Online stores", "CMS", "Payment integration"] },
-  { id: "branding-identity", number: "06", title: "Branding & identity", description: "A distinct, consistent identity so people recognise you everywhere they meet you.", detail: "We shape visual identities that give your business a recognisable voice across digital touchpoints.", icon: Code2, visual: "brand", tags: ["Visual identity", "Brand guidelines", "Digital assets"] },
+  { id: "web-development", title: "Web development", description: "Fast, scalable websites engineered to turn attention into meaningful action.", detail: "From business websites to custom web platforms, we create responsive, accessible experiences that help your business move forward.", icon: Globe2, visual: "web", tags: ["Business websites", "Custom platforms", "Responsive development"] },
+  { id: "product-ui-ux", title: "Product & UI/UX", description: "Clear, intuitive digital experiences shaped around real people and real goals.", detail: "We turn complex ideas into simple user journeys, thoughtful interfaces and consistent design systems.", icon: Palette, visual: "design", tags: ["Product design", "UX research", "Design systems"] },
+  { id: "app-development", title: "App development", description: "Purpose-built mobile products that keep your business close to your customers.", detail: "We plan and build mobile experiences around the way your customers use your service, from useful first releases to growing products.", icon: Smartphone, visual: "app", tags: ["Mobile apps", "Product development", "API integration"] },
+  { id: "digital-growth", title: "Digital growth", description: "Connected campaigns and brand systems designed to compound over time.", detail: "We help improve your digital visibility and connect your brand with the people looking for what you offer.", icon: TrendingUp, visual: "growth", tags: ["SEO", "Digital strategy", "Social campaigns"] },
+  { id: "ecommerce-cms", title: "E-commerce & CMS", description: "Online stores and content systems you can run yourself, from first product to growing catalogue.", detail: "We build manageable online stores and content platforms that make it easier to publish, sell and grow.", icon: ShoppingBag, visual: "commerce", tags: ["Online stores", "CMS", "Payment integration"] },
+  { id: "branding-identity", title: "Branding & identity", description: "A distinct, consistent identity so people recognise you everywhere they meet you.", detail: "We shape visual identities that give your business a recognisable voice across digital touchpoints.", icon: Code2, visual: "brand", tags: ["Visual identity", "Brand guidelines", "Digital assets"] },
 ];
 
 const finder = [
@@ -65,12 +65,12 @@ export default function Services() {
                 <div className="ojas-detail-device detail-device-back"/>
                 <div className="ojas-detail-device detail-device-front">
                   <div className="ojas-detail-device-top"><i/><i/><i/></div>
-                  <div className="ojas-detail-device-content"><span>{service.number} / OJAS STUDIO</span><div className="ojas-detail-device-symbol"><Icon/></div><b>{service.title}</b><small>Ideas into digital impact.</small></div>
+                  <div className="ojas-detail-device-content"><span>OJAS STUDIO</span><div className="ojas-detail-device-symbol"><Icon/></div><b>{service.title}</b><small>Ideas into digital impact.</small></div>
                 </div>
                 <span className="ojas-detail-visual-caption">{service.visual.toUpperCase()} / DIGITAL EXPERIENCE</span>
               </div>
               <div className="ojas-service-detail-copy">
-                <div className="ojas-service-card-meta"><span>{service.number}</span><span>OJAS TECH STUDIO</span></div>
+                <div className="ojas-service-card-meta"><span>OJAS TECH STUDIO</span></div>
                 <h2>{service.title}</h2>
                 <p className="ojas-service-detail-lead">{service.description}</p>
                 <Link href={`/contact?service=${encodeURIComponent(service.title)}`} className="ojas-service-learn">Learn more <ArrowUpRight size={17}/></Link>
@@ -85,7 +85,7 @@ export default function Services() {
       <Container>
         <div className="ojas-service-finder-heading"><span className="eyebrow"><i/> FIND YOUR STARTING POINT</span><h2>Which service do <span>you need?</span></h2><p>Not sure where to start? Find the line that sounds like you.</p></div>
         <div className="ojas-service-finder-grid">
-          {finder.map((item,index)=><Link href={`#${item.id}`} className="ojas-service-finder-item" key={item.id}><span className="ojas-finder-number">0{index+1}</span><div className="ojas-finder-copy"><b>{item.prompt}</b><small>{item.service}</small></div><span className="ojas-finder-arrow"><ArrowUpRight size={17}/></span></Link>)}
+          {finder.map((item,index)=><Link href={`#${item.id}`} className="ojas-service-finder-item" key={item.id}><div className="ojas-finder-copy"><b>{item.prompt}</b><small>{item.service}</small></div><span className="ojas-finder-arrow"><ArrowUpRight size={17}/></span></Link>)}
         </div>
       </Container>
     </section>
