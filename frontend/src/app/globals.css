@@ -4229,3 +4229,19 @@ button,a,input,select,textarea{-webkit-tap-highlight-color:transparent}
   .ojas-rope-strand{animation:ojasRopeShimmer 5s ease-in-out infinite alternate}
   @keyframes ojasRopeShimmer{from{opacity:.82}to{opacity:1}}
 }
+
+ 
+/* Editorial serif accent for the homepage strategy quote */
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&display=swap');
+.hero-quote-card p{
+  font-family:'Instrument Serif',Georgia,serif;
+  font-style:italic;
+  font-weight:400;
+  letter-spacing:-.025em;
+  text-transform:none;
+}
+.hero-quote-card em{
+  font-family:'Instrument Serif',Georgia,serif;
+  font-style:italic;
+  font-weight:400;
+}
