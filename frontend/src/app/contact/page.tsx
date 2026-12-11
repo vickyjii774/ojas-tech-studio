@@ -24,7 +24,7 @@ export default function Contact() {
   const contactEmail = settings.contactEmail || settings.inquiryEmail || settings.companyEmail || "hello@ojastechstudio.com";
   const instagramUrl = settings.instagramUrl || "https://www.instagram.com/ojastechstudio/";
   const facebookUrl = settings.facebookUrl || "https://www.facebook.com/";
-  const linkedinUrl = settings.linkedinUrl || "";
+  const linkedinUrl = settings.linkedinUrl || "";\n  const phoneNumber=settings.phoneNumber||"";\n  const whatsappNumber=settings.whatsappNumber||"";
 
   async function submit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -55,7 +55,7 @@ export default function Contact() {
 
               <div className="ojas-contact-socials" aria-label="Contact and social links">
                 <a href={`mailto:${contactEmail}`} aria-label="Email Ojas Tech Studio"><Mail size={19}/></a>
-                <a href={`mailto:${contactEmail}?subject=Arrange%20a%20call`} aria-label="Arrange a phone call"><Phone size={19}/></a>
+                {phoneNumber&&<a href={`tel:${phoneNumber}`} aria-label="Call us"><Phone size={19}/></a>}{whatsappNumber&&<a href={`https://wa.me/${whatsappNumber.replace(/[^0-9]/g,"")}`} target="_blank" rel="noreferrer" aria-label="WhatsApp"><Phone size={19}/></a>}
                 <a href={instagramUrl} target="_blank" rel="noreferrer" aria-label="Instagram"><Instagram size={19}/></a>
                 <a href={facebookUrl} target="_blank" rel="noreferrer" aria-label="Facebook"><Facebook size={19}/></a>\n                {linkedinUrl&&<a href={linkedinUrl} target="_blank" rel="noreferrer" aria-label="LinkedIn"><Linkedin size={19}/></a>}
               </div>
