@@ -24,7 +24,6 @@ export default function TeamPage(){
     </section>
     <section className="ojas-team-page">
       <Container>
-        <div className="ojas-team-demo-note"><strong>DEMO TEAM</strong><span>These are fictional sample profiles for design preview only. Replace them with verified team details before publishing.</span></div>
         <div className="ojas-team-grid">
           {teamMembers.map(person=><article className="ojas-team-card" key={person.name}>
             <div className={`ojas-team-photo ojas-team-avatar ojas-team-avatar-${person.tone}`}><span>{person.initials}</span><i aria-hidden="true"/></div>
