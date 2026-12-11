@@ -57,7 +57,7 @@ export default function Services() {
         <div className="ojas-services-list">
           {services.map((service) => {
             const Icon = service.icon;
-            return <article className="ojas-service-detail" id={service.id} key={service.id}>
+            return <article className="ojas-service-detail ojas-service-card" id={service.id} key={service.id}>
               <div className="ojas-service-detail-visual">
                 <div className="ojas-detail-grid" aria-hidden="true"/>
                 <div className="ojas-detail-orbit detail-orbit-one"/>
@@ -70,11 +70,9 @@ export default function Services() {
                 <span className="ojas-detail-visual-caption">{service.visual.toUpperCase()} / DIGITAL EXPERIENCE</span>
               </div>
               <div className="ojas-service-detail-copy">
-                <span className="ojas-service-detail-number">{service.number} <i>/ 06</i></span>
+                <div className="ojas-service-card-meta"><span>{service.number}</span><span>OJAS TECH STUDIO</span></div>
                 <h2>{service.title}</h2>
                 <p className="ojas-service-detail-lead">{service.description}</p>
-                <p className="ojas-service-detail-description">{service.detail}</p>
-                <div className="ojas-service-detail-tags">{service.tags.map(tag=><span key={tag}><Check size={13}/>{tag}</span>)}</div>
                 <Link href={`/contact?service=${encodeURIComponent(service.title)}`} className="ojas-service-learn">Learn more <ArrowUpRight size={17}/></Link>
               </div>
             </article>;
