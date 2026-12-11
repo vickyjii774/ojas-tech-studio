@@ -31,16 +31,13 @@ export default async function Home(){
             <Drift className="art-chip chip-top" duration={6}>DIGITAL EXPERIENCES</Drift>
             <Drift className="art-chip chip-bottom" duration={7} delay={1}>DESIGN × TECHNOLOGY</Drift>
             <span className="art-spark spark-one">✳</span><span className="art-spark spark-two">✦</span>
+            <div className="hero-quote-card">
+              <span>OUR POINT OF VIEW</span>
+              <p>Strategy is only valuable <em>when it moves something.</em></p>
+            </div>
           </div>
         </div>
         <div className="hero-scroll-cue"><span/> SCROLL TO EXPLORE <b>↓</b></div>
-      </Container>
-    </section>
-    <section className="strategy-section strategy-quote-section">
-      <Container>
-        <Reveal>
-          <h2 className="strategy-quote">Strategy is only valuable <em>when it moves something.</em></h2>
-        </Reveal>
       </Container>
     </section>
     <section className="intro-section">
