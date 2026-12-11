@@ -1922,3 +1922,52 @@ button,a,input,select,textarea{-webkit-tap-highlight-color:transparent}
   .ojas-about-values:before{animation:ojasValuesAura 32s linear infinite}
 }
 @keyframes ojasValuesAura{to{transform:rotate(360deg)}}
+
+
+/* About principles — contrasting, curated color palette */
+.ojas-about-values{
+  background:
+    radial-gradient(ellipse at 8% 12%,rgba(255,255,255,.95),transparent 34%),
+    radial-gradient(ellipse at 92% 18%,rgba(244,196,156,.30),transparent 31%),
+    radial-gradient(ellipse at 52% 100%,rgba(177,197,255,.42),transparent 46%),
+    linear-gradient(130deg,#f7f4ff 0%,#e9efff 48%,#f8f1ec 100%);
+}
+.ojas-about-values:before{
+  border-color:rgba(91,105,190,.16);
+  box-shadow:0 0 0 28px rgba(184,164,225,.07),0 0 0 64px rgba(113,145,213,.045),0 0 0 108px rgba(226,177,145,.035);
+}
+.ojas-about-values:after{
+  background:radial-gradient(circle,rgba(164,183,239,.26),rgba(164,183,239,0) 70%);
+}
+.ojas-about-values .value-card{
+  border-color:rgba(93,111,171,.20);
+  background:linear-gradient(145deg,#ffffff 0%,#f5f3ff 100%);
+  box-shadow:0 12px 28px rgba(50,65,125,.09),inset 0 1px 0 rgba(255,255,255,.98);
+}
+.ojas-about-values .value-card:before{
+  border-color:rgba(110,125,183,.18);
+  background:linear-gradient(145deg,#d9e5ff 0%,#e9ddf5 54%,#f4e2d4 100%);
+}
+.ojas-about-values .value-card:after{
+  background:linear-gradient(180deg,#8da8ef 0%,#9d82c8 55%,#d9a47f 100%);
+}
+.ojas-about-values .value-card>span{
+  color:#596da9;
+  border-color:rgba(120,132,185,.22);
+  background:linear-gradient(145deg,#e8efff,#f0e8f6);
+}
+.ojas-about-values .value-card h3{color:#29365f}
+.ojas-about-values .value-card p{color:#69738d}
+.ojas-about-values .value-card:hover{
+  border-color:rgba(119,117,180,.38);
+  background:linear-gradient(145deg,#fff 0%,#f0edff 60%,#fff5ed 100%);
+  box-shadow:0 22px 44px rgba(57,68,126,.15),inset 0 1px 0 #fff;
+}
+.ojas-about-values .value-card:hover:before{
+  background:linear-gradient(145deg,#cbdcff 0%,#dfcbed 55%,#f0d2ba 100%);
+}
+.ojas-about-values .value-card:hover>span{
+  color:#fff;
+  background:linear-gradient(135deg,#718bd7,#987dbd);
+}
+.ojas-about-values .value-card:hover h3{color:#4b5790}
