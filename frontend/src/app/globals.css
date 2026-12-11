@@ -1315,3 +1315,44 @@ button,a,input,select,textarea{-webkit-tap-highlight-color:transparent}
   border-color:rgba(37,56,149,.18);
 }
 .ojas-service-card:hover .ojas-service-card-arrow{background:#253895;color:#fff}
+
+
+/* Soft circular hover highlight for primary navigation links only */
+.ojas-anvaya-header .desktop-nav a{
+  position:relative;
+  z-index:0;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:42px;
+  padding:0 17px;
+  border-radius:999px;
+  color:#596174;
+  transition:color .25s ease,background-color .25s ease,box-shadow .25s ease;
+}
+.ojas-anvaya-header .desktop-nav a:hover,
+.ojas-anvaya-header .desktop-nav a:focus-visible{
+  color:#253895;
+  background:#dce6ff;
+  box-shadow:inset 0 0 0 1px rgba(64,91,208,.08);
+  outline:none;
+}
+.ojas-anvaya-header .desktop-nav a:focus-visible{
+  box-shadow:0 0 0 3px rgba(129,149,255,.3),inset 0 0 0 1px rgba(64,91,208,.12);
+}
+@media(max-width:650px){
+  .ojas-anvaya-header .desktop-nav a{min-height:unset;padding:13px 0;border-radius:0}
+  .ojas-anvaya-header .desktop-nav a:hover,
+  .ojas-anvaya-header .desktop-nav a:focus-visible{background:transparent;box-shadow:none}
+  .ojas-anvaya-header .ojas-mobile-nav a:not(.ojas-mobile-lets-talk){
+    border-radius:999px;
+    padding:12px 15px;
+    transition:background-color .2s ease,color .2s ease;
+  }
+  .ojas-anvaya-header .ojas-mobile-nav a:not(.ojas-mobile-lets-talk):hover,
+  .ojas-anvaya-header .ojas-mobile-nav a:not(.ojas-mobile-lets-talk):focus-visible{
+    color:#253895;
+    background:#dce6ff;
+    outline:none;
+  }
+}
