@@ -7,7 +7,6 @@ import { ArrowUpRight, Menu, X } from "lucide-react";
 
 const logo = "https://raw.githubusercontent.com/vickyjii774/ojas-tech-studio/main/public/images/ojas-logo.webp";
 const links = [
-  ["/", "Home"],
   ["/services", "Services"],
   ["/work", "Our Work"],
   ["/about", "About Us"],
