@@ -3844,7 +3844,7 @@ button,a,input,select,textarea{-webkit-tap-highlight-color:transparent}
   position:absolute;
   top:7px;
   left:auto;
-  right:- calc(clamp(24px,6vw,90px) / 2 + 6px);
+  right:calc(-1 * (clamp(24px,6vw,90px) / 2 + 6px));
   width:13px;height:13px;
   border:3px solid #fff;
   border-radius:50%;
