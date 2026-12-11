@@ -77,7 +77,7 @@ export default async function Home(){
     <section className="work-section">
       <Container><Reveal><SectionHeading eyebrow="" title="Thoughtful work, made tangible." text="Explore selected projects and digital experiences from our studio."/></Reveal>
         <div className="project-grid">{projects.map((p,i)=><Reveal key={p.id} delay={i*.1}><article className="project-card"><div className="project-visual">{p.coverImage?<img src={p.coverImage} alt={p.title||p.name||"Project"} style={{width:"100%",height:"100%",objectFit:"cover"}}/>:<div className="project-window"><span>{p.category||"DIGITAL PROJECT"}</span><h3>{p.title||p.name}</h3><p>{p.description}</p></div>}<span className="project-view">VIEW PROJECT ↗</span></div><div className="project-meta"><h3>{p.title||p.name}</h3><p>{p.description}</p></div></article></Reveal>)}</div>
-        {!projects.length&&<p className="empty-note">Our portfolio is being prepared. Check back soon.</p>}<Link href="/work" className="text-link">View all work <ArrowRight/></Link>
+        {!projects.length&&<p className="empty-note">Our portfolio is being prepared. Check back soon.</p>}<div className="ojas-view-all-work-wrap"><p>There’s more to explore.</p><Link href="/work" className="ojas-view-all-work">View all work <ArrowRight size={19}/></Link></div>
       </Container>
     </section>
     <section className="approach-section relative isolate overflow-hidden bg-slate-950 py-24 sm:py-28">
