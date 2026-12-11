@@ -2223,3 +2223,93 @@ button,a,input,select,textarea{-webkit-tap-highlight-color:transparent}
   }
   .ojas-about-values .value-card{will-change:auto}
 }
+
+
+/* Refined About principles — muted, natural contrast and tactile hover */
+.ojas-about-values{
+  background:
+    radial-gradient(ellipse at 12% 8%,rgba(255,255,255,.72),transparent 38%),
+    linear-gradient(135deg,#eef1f6 0%,#e7ebf2 54%,#f0f2f6 100%);
+}
+.ojas-about-values:before{
+  border-color:rgba(47,63,105,.055);
+  box-shadow:0 0 0 34px rgba(47,63,105,.018),0 0 0 76px rgba(47,63,105,.012);
+}
+.ojas-about-values:after{
+  background:radial-gradient(circle,rgba(105,126,174,.09),transparent 70%);
+}
+.ojas-about-values .section-heading .eyebrow:before{
+  background:#66799f;
+  box-shadow:0 0 0 4px rgba(102,121,159,.10);
+  animation:ojasValuesPulseMuted 3.6s ease-in-out infinite;
+}
+.ojas-about-values .value-card{
+  position:relative;
+  overflow:hidden;
+  border:1px solid rgba(255,255,255,.12);
+  border-radius:14px;
+  background:linear-gradient(155deg,#303b59 0%,#27334f 58%,#222e49 100%);
+  box-shadow:0 2px 5px rgba(22,31,53,.08),0 10px 22px rgba(22,31,53,.12),inset 0 1px 0 rgba(255,255,255,.09);
+  transition:transform .32s cubic-bezier(.2,.7,.2,1),box-shadow .32s ease,border-color .32s ease,background .32s ease;
+}
+.ojas-about-values .value-card:before{
+  display:block;
+  content:"";
+  position:absolute;
+  inset:0;
+  border:0;
+  border-radius:inherit;
+  background:linear-gradient(115deg,transparent 15%,rgba(255,255,255,.055) 48%,transparent 78%);
+  opacity:0;
+  transform:translateX(-35%);
+  transition:opacity .35s ease,transform .65s cubic-bezier(.2,.7,.2,1);
+  pointer-events:none;
+}
+.ojas-about-values .value-card:after{
+  width:2px;
+  background:linear-gradient(180deg,#9aa8c3,#7182a4);
+  opacity:.72;
+  transition:height .35s ease,opacity .35s ease;
+}
+.ojas-about-values .value-card>span{
+  color:#d5dceb;
+  background:rgba(222,230,244,.075);
+  border:1px solid rgba(222,230,244,.14);
+  transition:transform .3s ease,background .3s ease,border-color .3s ease;
+}
+.ojas-about-values .value-card h3{
+  color:#f5f6fa;
+  transition:transform .3s ease,color .3s ease;
+}
+.ojas-about-values .value-card p{
+  color:#c2cada;
+  transition:color .3s ease;
+}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+  .ojas-about-values .value-card:hover{
+    transform:translateY(-7px);
+    border-color:rgba(185,199,224,.30);
+    background:linear-gradient(155deg,#394766 0%,#2d3b5b 58%,#263451 100%);
+    box-shadow:0 4px 9px rgba(22,31,53,.10),0 20px 34px rgba(22,31,53,.19),inset 0 1px 0 rgba(255,255,255,.13);
+  }
+  .ojas-about-values .value-card:hover:before{
+    opacity:1;
+    transform:translateX(35%);
+  }
+  .ojas-about-values .value-card:hover:after{opacity:1}
+  .ojas-about-values .value-card:hover>span{
+    transform:translateY(-2px);
+    color:#fff;
+    background:rgba(222,230,244,.14);
+    border-color:rgba(222,230,244,.24);
+  }
+  .ojas-about-values .value-card:hover h3{transform:translateX(2px)}
+  .ojas-about-values .value-card:hover p{color:#d4dbea}
+}
+@keyframes ojasValuesPulseMuted{
+  0%,100%{box-shadow:0 0 0 4px rgba(102,121,159,.10)}
+  50%{box-shadow:0 0 0 6px rgba(102,121,159,.045)}
+}
+@media(prefers-reduced-motion:reduce){
+  .ojas-about-values .value-card:before{display:none}
+}
