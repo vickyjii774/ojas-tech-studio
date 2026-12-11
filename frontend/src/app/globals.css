@@ -178,3 +178,23 @@
 .ojas-contact-status{margin:0;padding:12px 14px;border-radius:5px;background:#fff;color:#344ba8;font-size:12px;line-height:1.6}
 @media(max-width:800px){.ojas-contact-layout{grid-template-columns:1fr;gap:55px}.ojas-contact-aside-copy{max-width:600px}.ojas-contact-direct{margin-top:25px}.ojas-contact-note{max-width:440px}.ojas-contact-hero{padding:80px 0 45px}.ojas-contact-main{padding:75px 0 85px}}
 @media(max-width:560px){.ojas-contact-hero{padding:65px 0 38px}.ojas-contact-heading h1{font-size:clamp(58px,15vw,82px)}.ojas-contact-heading>p{font-size:14px}.ojas-contact-scroll{margin-top:50px}.ojas-contact-main{padding:58px 0 70px}.ojas-contact-fields{grid-template-columns:1fr}.ojas-contact-form-wrap{padding:23px 18px}.ojas-contact-form-heading h2{font-size:28px}.ojas-contact-submit-row{align-items:flex-start;flex-direction:column}.ojas-contact-submit-row button{width:100%}}
+
+
+/* Unified footer navigation panel with a subtle Ojas logo watermark and ambient motion */
+.ojas-reference-footer{position:relative;isolation:isolate;overflow:hidden;background-color:#f0f3ff;background-image:linear-gradient(115deg,rgba(240,243,255,.96),rgba(240,243,255,.91)),url("https://raw.githubusercontent.com/vickyjii774/ojas-tech-studio/main/public/images/ojas-logo.webp");background-repeat:no-repeat;background-position:center;background-size:min(72vw,760px) auto}
+.ojas-reference-footer:before,.ojas-reference-footer:after{content:"";position:absolute;z-index:-1;pointer-events:none;border-radius:50%;filter:blur(1px)}
+.ojas-reference-footer:before{width:360px;height:360px;right:-110px;top:5%;background:radial-gradient(circle,rgba(82,110,232,.16),rgba(82,110,232,0) 70%);animation:ojasFooterGlow 12s ease-in-out infinite alternate}
+.ojas-reference-footer:after{width:280px;height:280px;left:-100px;bottom:0;background:radial-gradient(circle,rgba(139,156,244,.18),rgba(139,156,244,0) 70%);animation:ojasFooterGlow 15s ease-in-out infinite alternate-reverse}
+.ojas-footer-nav-card{position:relative;margin:0 0 28px;padding:8px 30px;border:1px solid rgba(82,110,232,.22);border-radius:18px;background:rgba(255,255,255,.54);box-shadow:0 18px 55px rgba(37,56,149,.055);backdrop-filter:blur(9px);overflow:hidden}
+.ojas-footer-nav-card:before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;background:linear-gradient(120deg,rgba(82,110,232,.48),rgba(255,255,255,.2),rgba(139,156,244,.45));-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none;opacity:.65}
+.ojas-footer-nav-card .ojas-footer-directory{position:relative;z-index:1;grid-template-columns:1fr 1fr 1.35fr;gap:35px;padding:28px 0;border:0}
+.ojas-footer-nav-card .ojas-footer-column{gap:12px}
+.ojas-footer-nav-card .ojas-footer-column>a{transition:color .25s,transform .25s}
+.ojas-footer-nav-card .ojas-footer-column>a:hover{transform:translateX(4px)}
+.ojas-footer-intro{position:relative}
+.ojas-footer-logo img{filter:drop-shadow(0 8px 18px rgba(37,56,149,.08))}
+.ojas-footer-bottom{position:relative}
+@keyframes ojasFooterGlow{from{transform:translate3d(0,0,0) scale(.9);opacity:.65}to{transform:translate3d(22px,-18px,0) scale(1.12);opacity:1}}
+@media(max-width:850px){.ojas-footer-nav-card{padding:8px 24px}.ojas-footer-nav-card .ojas-footer-directory{grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 24px}}
+@media(max-width:600px){.ojas-reference-footer{background-size:100% auto}.ojas-footer-nav-card{padding:5px 18px;margin-bottom:24px;border-radius:14px}.ojas-footer-nav-card .ojas-footer-directory{grid-template-columns:1fr 1fr;gap:26px 14px;padding:24px 0}.ojas-footer-nav-card .ojas-footer-column:last-child{grid-column:1/-1}.ojas-footer-nav-card .ojas-footer-column:last-child>a{overflow-wrap:anywhere}}
+@media(prefers-reduced-motion:reduce){.ojas-reference-footer:before,.ojas-reference-footer:after{animation:none}}
