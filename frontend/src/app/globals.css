@@ -3706,3 +3706,81 @@ button,a,input,select,textarea{-webkit-tap-highlight-color:transparent}
 @media(prefers-reduced-motion:reduce){
   .ojas-about-timeline *{scroll-behavior:auto!important;animation:none!important;transition:none!important}
 }
+
+
+/* About principles timeline — vertical editorial layout */
+.ojas-timeline-track{
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  gap:0;
+  max-width:900px;
+  margin-left:0;
+}
+.ojas-timeline-track:before{
+  top:10px;
+  bottom:12px;
+  left:10px;
+  right:auto;
+  width:1px;
+  height:auto;
+  background:linear-gradient(180deg,#8fa2e5 0%,#cbd3e6 82%,transparent 100%);
+}
+.ojas-timeline-step{
+  display:grid;
+  grid-template-columns:100px minmax(0,1fr);
+  column-gap:clamp(20px,4vw,52px);
+  padding:0 0 42px 0;
+}
+.ojas-timeline-index{
+  position:relative;
+  top:auto;
+  left:auto;
+  grid-column:1;
+  grid-row:1 / span 3;
+  align-self:start;
+  min-height:30px;
+  padding-left:40px;
+}
+.ojas-timeline-index i{
+  top:0;
+  left:0;
+}
+.ojas-timeline-label{
+  grid-column:2;
+  margin:0 0 10px;
+}
+.ojas-timeline-step h3{
+  grid-column:2;
+  margin:0 0 10px;
+}
+.ojas-timeline-step p{
+  grid-column:2;
+  max-width:560px;
+}
+@media(max-width:760px){
+  .ojas-timeline-track{
+    grid-template-columns:minmax(0,1fr);
+    overflow:visible;
+    padding:0;
+    gap:0;
+  }
+  .ojas-timeline-track:before{
+    top:10px;
+    bottom:12px;
+    left:8px;
+    right:auto;
+    width:1px;
+    height:auto;
+  }
+  .ojas-timeline-step{
+    grid-template-columns:52px minmax(0,1fr);
+    column-gap:14px;
+    padding-bottom:34px;
+    scroll-snap-align:none;
+  }
+  .ojas-timeline-index{padding-left:30px}
+  .ojas-timeline-index i{left:0}
+  .ojas-timeline-label{margin:0 0 8px}
+  .ojas-timeline-step h3{font-size:23px}
+  .ojas-timeline-step p{font-size:12px}
+}
