@@ -3406,3 +3406,23 @@ button,a,input,select,textarea{-webkit-tap-highlight-color:transparent}
  .ojas-demo-art,.ojas-live-project .project-visual,.ojas-work-card-meta,.ojas-live-project .project-meta,.ojas-contact-form input,.ojas-contact-form select,.ojas-contact-form textarea{transition:none!important}
  .ojas-demo-project:hover .ojas-demo-art,.ojas-live-project:hover .project-visual{transform:none}
 }
+
+
+/* Services dropdown — text-only rows and a direct portfolio shortcut */
+.ojas-anvaya-header .ojas-nav-services-menu>a:not(.ojas-nav-all-services){
+  grid-template-columns:minmax(0,1fr) 16px;
+  min-height:42px;
+}
+.ojas-anvaya-header .ojas-nav-services-menu>a.ojas-nav-work-link{
+  min-height:58px;
+  margin-top:8px;
+  padding:10px 12px;
+  border:1px solid rgba(64,91,208,.18);
+  border-radius:10px;
+  background:linear-gradient(110deg,#f1f4ff,#fff);
+  grid-template-columns:minmax(0,1fr) 16px;
+}
+.ojas-nav-work-link>span{display:flex;flex-direction:column;gap:3px}
+.ojas-nav-work-link strong{color:#253895;font-size:12px;font-weight:800}
+.ojas-nav-work-link small{color:#7b86a0;font-size:10px;font-weight:500}
+.ojas-anvaya-header .ojas-nav-services-menu>a.ojas-nav-work-link:hover{background:#eaf0ff;border-color:rgba(64,91,208,.32)}
