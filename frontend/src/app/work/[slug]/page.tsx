@@ -63,10 +63,6 @@ export default async function WorkDetail({params}:{params:Promise<{slug:string}>
         </section>}
 
         {story.length>0&&<section className="ojas-case-story-section">
-          <div className="ojas-case-story-heading">
-            <span className="eyebrow">THE THINKING & THE WORK</span>
-            <h2>From the first question<br/><em>to the final experience.</em></h2>
-          </div>
           <div className="ojas-case-story">
             {story.map(item=><article className="ojas-case-story-card" key={item.number}>
               <div className="ojas-case-story-card-top"><span>{item.number}</span><small>{item.label}</small></div>
