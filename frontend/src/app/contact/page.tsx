@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { ArrowUpRight, Facebook, Instagram, Mail, Phone } from "lucide-react";
+import { ArrowUpRight, Facebook, Instagram, Linkedin, Mail, Phone, MapPin } from "lucide-react";
 import Container from "@/components/Container";
 import { api } from "@/lib/api";
 
@@ -57,7 +57,7 @@ export default function Contact() {
                 <a href={`mailto:${contactEmail}`} aria-label="Email Ojas Tech Studio"><Mail size={19}/></a>
                 <a href={`mailto:${contactEmail}?subject=Arrange%20a%20call`} aria-label="Arrange a phone call"><Phone size={19}/></a>
                 <a href={instagramUrl} target="_blank" rel="noreferrer" aria-label="Instagram"><Instagram size={19}/></a>
-                <a href={facebookUrl} target="_blank" rel="noreferrer" aria-label="Facebook"><Facebook size={19}/></a>
+                <a href={facebookUrl} target="_blank" rel="noreferrer" aria-label="Facebook"><Facebook size={19}/></a>\n                {linkedinUrl&&<a href={linkedinUrl} target="_blank" rel="noreferrer" aria-label="LinkedIn"><Linkedin size={19}/></a>}
               </div>
               <div className="ojas-contact-direct">
                 <span><Mail size={14}/> WRITE TO US</span>
