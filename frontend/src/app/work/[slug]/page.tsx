@@ -65,9 +65,9 @@ export default async function WorkDetail({params}:{params:Promise<{slug:string}>
         {story.length>0&&<section className="ojas-case-story-section">
           <div className="ojas-case-story">
             {story.map(item=><article className="ojas-case-story-card" key={item.number}>
-              <div className="ojas-case-story-card-top"><span>{item.number}</span><small>{item.label}</small></div>
+              <div className="ojas-case-story-card-top"><small>{item.label}</small></div>
               <h3>{item.title}</h3>
-              <p>{item.body}</p>
+              <ul>{item.body?.split(/(?<=[.!?])\\s+/).filter(Boolean).map((point,index)=><li key={index}>{point}</li>)}</ul>
             </article>)}
           </div>
         </section>}
