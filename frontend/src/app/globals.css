@@ -5885,3 +5885,17 @@ html{zoom:.9}
 .ojas-admin-delete-button{display:inline-flex!important;align-items:center;justify-content:center;gap:6px;min-height:34px;padding:0 10px!important;border:1px solid #fecaca!important;border-radius:7px;background:#fff7f7!important;color:#b42318!important;font-size:12px;font-weight:700}
 .ojas-admin-delete-button:hover{background:#fee2e2!important}
 .ojas-admin-record-actions{display:flex;align-items:center;gap:8px}
+
+/* Simple grouped website settings editor */
+.ojas-admin-settings-panel{padding:clamp(20px,3vw,34px)}
+.ojas-admin-settings-intro{max-width:680px;margin:-8px 0 26px;color:#69758c;font-size:13px;line-height:1.7}
+.ojas-admin-settings-group{padding:22px 0;border-top:1px solid #e9edf4}
+.ojas-admin-settings-group h3{margin:0 0 17px;color:#17213d;font-size:15px;font-weight:800}
+.ojas-admin-settings-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 20px}
+.ojas-admin-settings-grid .wide{grid-column:1/-1}
+.ojas-admin-settings-panel .ojas-admin-field{display:flex;flex-direction:column;gap:8px}
+.ojas-admin-settings-panel .ojas-admin-field>span:first-child{font-size:12px;font-weight:700;color:#4a556b}
+.ojas-admin-settings-panel input:not([type=file]),.ojas-admin-settings-panel textarea{width:100%;min-height:43px;padding:11px 13px;border:1px solid #dce2ec;border-radius:9px;background:#fff;color:#17213d;font:13px inherit;outline:none}
+.ojas-admin-settings-panel input:focus,.ojas-admin-settings-panel textarea:focus{border-color:#526ee8;box-shadow:0 0 0 3px #526ee81c}
+.ojas-admin-settings-panel .ojas-admin-upload-button{margin-top:2px}
+@media(max-width:650px){.ojas-admin-settings-grid{grid-template-columns:1fr}.ojas-admin-settings-grid .wide{grid-column:auto}}
