@@ -1,6 +1,10 @@
 node_modules
 .next
-out
-.env*
-.vercel
+dist
+.env
+.env.*
+!.env.example
+coverage
+uploads
 .DS_Store
+*.log
