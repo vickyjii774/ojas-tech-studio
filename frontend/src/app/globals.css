@@ -24,7 +24,10 @@
 .hero-scroll-cue span{width:34px;height:1px;background:var(--blue2)}
 .hero-scroll-cue b{font-size:15px;color:var(--blue);animation:cueBounce 1.8s ease-in-out infinite}
 .intro-marquee{overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:65px;padding:19px 0;white-space:nowrap}
-.marquee-track{width:max-content;animation:marqueeRun 32s linear infinite}
+.marquee-track{display:flex;width:max-content;animation:marqueeRun 24s linear infinite;will-change:transform}
+.marquee-track>span{display:block;flex:none;padding-right:24px}
+.intro-marquee{overflow:hidden}
+.intro-marquee:hover .marquee-track{animation-play-state:running}
 .marquee-track span{font:800 13px var(--head);letter-spacing:.2em;color:#283a8b}
 .marquee-track i{font-style:normal;color:#7188f4;padding:0 25px}
 .service-card{position:relative;overflow:hidden}
