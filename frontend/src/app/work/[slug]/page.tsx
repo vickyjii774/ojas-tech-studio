@@ -29,9 +29,9 @@ export default async function WorkDetail({params}:{params:Promise<{slug:string}>
     ["Scope",p.scope]
   ].filter((x):x is [string,string]=>Boolean(x[1]));
   const story=[
-    {number:"01",label:"THE CHALLENGE",title:"What needed to change.",body:p.challenge},
-    {number:"02",label:"OUR APPROACH",title:"How we brought it to life.",body:p.solution},
-    {number:"03",label:"THE OUTCOME",title:"What came out of it.",body:p.results}
+    {label:"THE CHALLENGE",title:"What needed to change.",body:p.challenge},
+    {label:"OUR APPROACH",title:"How we brought it to life.",body:p.solution},
+    {label:"THE OUTCOME",title:"What came out of it.",body:p.results}
   ].filter(item=>Boolean(item.body));
   const gallery=(p.gallery||"").split(/\\r?\\n/).map(x=>x.trim()).filter(Boolean);
 
@@ -74,7 +74,7 @@ export default async function WorkDetail({params}:{params:Promise<{slug:string}>
 
         {story.length>0&&<section className="ojas-case-story-section">
           <div className="ojas-case-story">
-            {story.map(item=><article className="ojas-case-story-card" key={item.number}>
+            {story.map(item=><article className="ojas-case-story-card" key={item.label}>
               <div className="ojas-case-story-card-top"><small>{item.label}</small></div>
               <h3>{item.title}</h3>
               <ul>{item.body?.split(/(?<=[.!?])\\s+/).filter(Boolean).map((point,index)=><li key={index}>{point}</li>)}</ul>
