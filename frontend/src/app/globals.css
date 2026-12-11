@@ -3648,3 +3648,61 @@ button,a,input,select,textarea{-webkit-tap-highlight-color:transparent}
   .ojas-about-values .ojas-principle-visual{height:185px}
   .ojas-about-values .ojas-principle-copy{padding:18px 10px 14px}
 }
+
+
+/* About page — horizontal editorial principles timeline */
+.ojas-about-timeline{
+  position:relative;
+  overflow:hidden;
+  padding:clamp(76px,9vw,124px) 0;
+  background:
+    radial-gradient(ellipse at 82% 18%,rgba(129,149,255,.13),transparent 34%),
+    linear-gradient(180deg,#f7f8fc 0%,#eef2fa 100%);
+}
+.ojas-about-timeline:before{
+  content:"";
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  opacity:.2;
+  background-image:radial-gradient(rgba(37,56,149,.28) .65px,transparent .65px);
+  background-size:20px 20px;
+  mask-image:linear-gradient(90deg,transparent,#000 30%,#000 75%,transparent);
+}
+.ojas-about-timeline>.container-shell{position:relative;z-index:1}
+.ojas-timeline-heading{max-width:790px;margin-bottom:clamp(42px,6vw,76px)}
+.ojas-timeline-heading>.eyebrow{display:inline-flex;align-items:center;gap:12px;color:#526bd0;font-size:10px;font-weight:800;letter-spacing:.17em}
+.ojas-timeline-heading h2{margin:20px 0 15px;color:#172653;font:800 clamp(36px,5.3vw,66px)/1.04 var(--head);letter-spacing:-.065em}
+.ojas-timeline-heading h2 em{color:#526bd0;font-style:normal}
+.ojas-timeline-heading>p{max-width:520px;margin:0;color:#75809a;font-size:14px;line-height:1.85}
+.ojas-timeline-track{
+  position:relative;
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:clamp(18px,3vw,42px);
+}
+.ojas-timeline-track:before{
+  content:"";
+  position:absolute;
+  top:10px;
+  left:0;
+  right:0;
+  height:1px;
+  background:linear-gradient(90deg,#aab8e8,#cbd3e6 75%,transparent);
+}
+.ojas-timeline-step{position:relative;min-width:0;padding-top:38px}
+.ojas-timeline-index{position:absolute;top:0;left:0;display:flex;align-items:center;gap:12px}
+.ojas-timeline-index span{color:#526bd0;font:800 10px var(--body);letter-spacing:.12em}
+.ojas-timeline-index i{position:absolute;top:-33px;left:0;width:21px;height:21px;border:5px solid #f2f4fa;border-radius:50%;background:#405bd0;box-shadow:0 0 0 1px rgba(64,91,208,.25)}
+.ojas-timeline-label{display:block;margin:14px 0 13px;color:#8b96ad;font-size:9px;font-weight:800;letter-spacing:.18em;text-transform:uppercase}
+.ojas-timeline-step h3{margin:0 0 13px;color:#172653;font:750 clamp(21px,2.1vw,27px)/1.2 var(--head);letter-spacing:-.04em}
+.ojas-timeline-step p{max-width:270px;margin:0;color:#687590;font-size:12px;line-height:1.9}
+@media(max-width:760px){
+  .ojas-about-timeline{padding:70px 0}
+  .ojas-timeline-track{grid-template-columns:repeat(4,minmax(235px,1fr));gap:22px;overflow-x:auto;padding:0 0 22px;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:#aebbe7 transparent}
+  .ojas-timeline-step{scroll-snap-align:start}
+  .ojas-timeline-heading h2{font-size:clamp(34px,8vw,48px)}
+}
+@media(prefers-reduced-motion:reduce){
+  .ojas-about-timeline *{scroll-behavior:auto!important;animation:none!important;transition:none!important}
+}
