@@ -85,7 +85,7 @@ export default function Services() {
       <Container>
         <div className="ojas-service-finder-heading"><span className="eyebrow"><i/> FIND YOUR STARTING POINT</span><h2>Which service do <span>you need?</span></h2><p>Not sure where to start? Find the line that sounds like you.</p></div>
         <div className="ojas-service-finder-grid">
-          {finder.map((item,index)=><Link href={`#${item.id}`} className="ojas-service-finder-item" key={item.id}><span>0{index+1}</span><div><b>{item.prompt}</b><small>{item.service}</small></div><ArrowUpRight size={18}/></Link>)}
+          {finder.map((item,index)=><Link href={`#${item.id}`} className="ojas-service-finder-item" key={item.id}><span className="ojas-finder-number">0{index+1}</span><div className="ojas-finder-copy"><b>{item.prompt}</b><small>{item.service}</small></div><span className="ojas-finder-arrow"><ArrowUpRight size={17}/></span></Link>)}
         </div>
       </Container>
     </section>
