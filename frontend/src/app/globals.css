@@ -1561,3 +1561,28 @@ button,a,input,select,textarea{-webkit-tap-highlight-color:transparent}
   .ojas-reference-footer{background-image:linear-gradient(135deg,#edf2ff,#dce6ff)}
   .ojas-footer-nav-card{background:#f7f9ff;backdrop-filter:none;-webkit-backdrop-filter:none}
 }
+
+
+/* Footer quick links — clearer type with a lighter glass panel */
+.ojas-footer-quick-links>a{
+  color:#172653;
+  font-size:15.5px;
+  font-weight:600;
+  line-height:1.55;
+  text-shadow:0 1px 0 rgba(255,255,255,.42);
+}
+.ojas-footer-quick-links>a svg{
+  width:15px;
+  height:15px;
+  color:#405bd0;
+}
+.ojas-footer-quick-links>a:hover{
+  color:#253895;
+}
+.ojas-footer-nav-card{
+  background:rgba(255,255,255,.25);
+}
+@media(max-width:680px){
+  .ojas-footer-quick-links>a{font-size:14px}
+  .ojas-footer-nav-card{background:rgba(255,255,255,.31)}
+}
