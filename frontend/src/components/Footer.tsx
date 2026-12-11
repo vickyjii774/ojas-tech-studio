@@ -29,7 +29,7 @@ export default function Footer() {
       <div className="ojas-footer-column ojas-footer-connect"><h3>CONNECT WITH US</h3>
         <a href={`mailto:${contactEmail}`}><ArrowRight size={14}/><span>{contactEmail}</span></a>
         <a href={instagramUrl} target="_blank" rel="noreferrer"><ArrowRight size={14}/><span>{settings.instagramHandle||"Instagram"}</span></a>
-        {facebookUrl&&<a href={facebookUrl} target="_blank" rel="noreferrer"><Facebook size={14}/><span>{settings.facebookHandle||"Facebook"}</span></a>}
+        {settings.phoneNumber&&<a href={`tel:${settings.phoneNumber}`}><ArrowRight size={14}/><span>{settings.phoneNumber}</span></a>}\n        {settings.companyAddress&&<span className="ojas-footer-address">{settings.companyAddress}</span>}\n        {facebookUrl&&<a href={facebookUrl} target="_blank" rel="noreferrer"><Facebook size={14}/><span>{settings.facebookHandle||"Facebook"}</span></a>}
         {linkedinUrl&&<a href={linkedinUrl} target="_blank" rel="noreferrer"><Linkedin size={14}/><span>{settings.linkedinHandle||"LinkedIn"}</span></a>}
         <Link href="/contact"><ArrowRight size={14}/><span>Start a conversation</span></Link>
       </div>
