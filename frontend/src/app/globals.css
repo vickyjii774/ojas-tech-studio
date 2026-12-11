@@ -4571,3 +4571,53 @@ button,a,input,select,textarea{-webkit-tap-highlight-color:transparent}
   .ojas-case-story-card h3{font-size:24px}
   .ojas-case-story-card li{font-size:14px;line-height:1.8}
 }
+
+/* Compact case-study hero with a restrained animated brand graphic */
+.ojas-case-detail-hero{padding:34px 0 48px}
+.ojas-case-back{margin-bottom:24px}
+.ojas-case-hero-layout{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(180px,.65fr);align-items:center;gap:35px}
+.ojas-case-hero-copy{min-width:0}
+.ojas-case-detail-hero .ojas-case-hero-copy>.eyebrow{margin-bottom:7px;font-size:9px;letter-spacing:.16em}
+.ojas-case-detail-hero h1{margin:13px 0 12px;font-size:clamp(44px,6.5vw,78px)}
+.ojas-case-detail-hero p{max-width:650px;margin:0 0 20px;font-size:14px;line-height:1.75}
+.ojas-case-motion{position:relative;width:min(100%,290px);aspect-ratio:1;margin:0 auto;display:grid;place-items:center}
+.ojas-case-motion-orbit{position:absolute;display:block;border:1px solid rgba(64,91,208,.22);border-radius:50%}
+.ojas-case-motion-orbit-one{inset:13%;transform:rotate(-28deg) scaleY(.68);animation:ojasCaseOrbit 16s linear infinite}
+.ojas-case-motion-orbit-two{inset:5%;border-style:dashed;animation:ojasCaseOrbit 24s linear infinite reverse}
+.ojas-case-motion-core{position:relative;display:grid;place-items:center;width:39%;aspect-ratio:1;border-radius:34% 66% 58% 42%;background:linear-gradient(145deg,#8195ff,#405bd0 62%,#253895);box-shadow:0 20px 45px rgba(37,56,149,.2);animation:ojasCaseFloat 5s ease-in-out infinite}
+.ojas-case-motion-core i{width:42%;aspect-ratio:1;border:1px solid #ffffffb5;border-radius:50%;box-shadow:0 0 0 9px #ffffff18,0 0 0 18px #ffffff10}
+.ojas-case-motion-spark{position:absolute;top:15%;right:13%;color:#405bd0;font-size:24px;animation:ojasCaseSpark 5s ease-in-out infinite}
+@keyframes ojasCaseOrbit{to{transform:rotate(332deg) scaleY(.68)}}
+@keyframes ojasCaseFloat{50%{transform:translateY(-9px) rotate(7deg);border-radius:58% 42% 35% 65%}}
+@keyframes ojasCaseSpark{50%{transform:translateY(-8px) rotate(45deg);opacity:.55}}
+.ojas-case-detail{padding:34px 0 72px}
+.ojas-case-cover{height:clamp(250px,38vw,470px);min-height:0;border-radius:11px}
+.ojas-case-overview{gap:clamp(25px,4vw,55px);padding:48px 0 42px}
+.ojas-case-fact-panel{padding:4px 22px}
+.ojas-case-fact{padding:16px 0}
+.ojas-case-story-section{padding:42px 0 48px}
+.ojas-case-story-card{padding:20px 20px 22px}
+.ojas-case-story-card h3{margin:19px 0 13px}
+.ojas-case-story-card ul{gap:9px}
+.ojas-case-story-card li{font-size:13px;line-height:1.75}
+.ojas-case-gallery{padding:42px 0}
+.ojas-case-end{padding-top:36px}
+@media(max-width:700px){
+  .ojas-case-detail-hero{padding:25px 0 32px}
+  .ojas-case-back{margin-bottom:19px}
+  .ojas-case-hero-layout{grid-template-columns:minmax(0,1fr) 105px;gap:8px}
+  .ojas-case-motion{width:112px;margin:0}
+  .ojas-case-motion-spark{font-size:17px}
+  .ojas-case-detail-hero h1{font-size:clamp(38px,10vw,52px)}
+  .ojas-case-detail-hero p{font-size:13px}
+  .ojas-case-detail{padding:25px 0 55px}
+  .ojas-case-cover{height:clamp(210px,58vw,310px)}
+  .ojas-case-overview{padding:38px 0 32px}
+  .ojas-case-story-section{padding:32px 0 38px}
+  .ojas-case-story-card{padding:19px}
+  .ojas-case-story-card li{font-size:13px}
+  .ojas-case-gallery{padding:32px 0}
+}
+@media(prefers-reduced-motion:reduce){
+  .ojas-case-motion-orbit-one,.ojas-case-motion-orbit-two,.ojas-case-motion-core,.ojas-case-motion-spark{animation:none}
+}
