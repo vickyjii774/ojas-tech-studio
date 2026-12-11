@@ -5789,3 +5789,34 @@ html{zoom:.9}
 @media(max-width:850px){.ojas-careers-hero-grid{grid-template-columns:1fr}.ojas-careers-art{min-height:300px}.ojas-careers-values-grid{grid-template-columns:1fr}.ojas-careers-value-card{min-height:0}.ojas-careers-bottom>.container-shell{align-items:flex-start;flex-direction:column}}
 @media(max-width:600px){.ojas-careers-hero{padding:18px 0 55px}.ojas-careers-back{margin-bottom:32px}.ojas-careers-hero h1{font-size:clamp(42px,11vw,58px)}.ojas-careers-hero-grid>div:first-child>p{font-size:13px}.ojas-careers-art{min-height:260px}.ojas-careers-orbit{width:220px;height:220px}.ojas-careers-orbit-two{width:165px;height:165px}.ojas-careers-art-core{width:145px;height:145px;border-radius:30px}.ojas-careers-art-core span{font-size:16px}.ojas-careers-values{padding:58px 0}.ojas-careers-section-heading h2{font-size:34px}.ojas-careers-openings{padding-bottom:58px}.ojas-careers-openings-card{padding:34px 20px;border-radius:18px}.ojas-careers-openings-card>p{font-size:12px}.ojas-careers-bottom{padding:48px 0}.ojas-careers-bottom h2{font-size:38px}.ojas-careers-contact{width:100%;justify-content:center}}
 @media(prefers-reduced-motion:reduce){.ojas-careers-orbit,.ojas-careers-art-core,.ojas-careers-star{animation:none!important;transition:none!important}}
+
+
+/* Careers: tighter vertical rhythm and no decorative micro-labels or card numbering */
+.ojas-careers-hero{padding-top:18px;padding-bottom:52px}
+.ojas-careers-back{margin-bottom:30px}
+.ojas-careers-art{min-height:290px}
+.ojas-careers-values{padding:55px 0}
+.ojas-careers-section-heading{margin-bottom:24px}
+.ojas-careers-section-heading h2{margin-top:0}
+.ojas-careers-value-card{min-height:190px;padding:23px}
+.ojas-careers-value-icon{margin-bottom:15px}
+.ojas-careers-openings{padding:0 0 55px}
+.ojas-careers-openings-card{padding:38px 42px}
+.ojas-careers-openings-icon{margin-bottom:14px}
+.ojas-careers-openings-card h2{margin:8px 0 12px}
+.ojas-careers-openings-card>p{margin-bottom:18px}
+.ojas-careers-bottom{padding:42px 0}
+.ojas-careers-bottom h2{margin:0}
+@media(max-width:850px){.ojas-careers-art{min-height:245px}}
+@media(max-width:600px){
+ .ojas-careers-hero{padding:14px 0 35px}
+ .ojas-careers-back{margin-bottom:22px}
+ .ojas-careers-art{min-height:205px}
+ .ojas-careers-values{padding:38px 0}
+ .ojas-careers-section-heading{margin-bottom:18px}
+ .ojas-careers-value-card{min-height:0;padding:20px}
+ .ojas-careers-value-icon{margin-bottom:12px}
+ .ojas-careers-openings{padding-bottom:35px}
+ .ojas-careers-openings-card{padding:27px 18px}
+ .ojas-careers-bottom{padding:34px 0}
+}
