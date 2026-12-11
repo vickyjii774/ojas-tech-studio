@@ -2,92 +2,44 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowUp, ArrowUpRight } from "lucide-react";
+import { ArrowRight, ArrowUp } from "lucide-react";
 import Container from "./Container";
 
 const logo = "https://raw.githubusercontent.com/vickyjii774/ojas-tech-studio/main/public/images/ojas-logo.webp";
 
 const quickLinks = [
   ["/", "Home"],
-  ["/work", "Selected Work"],
-  ["/services", "Capabilities"],
-  ["/contact", "Contact"],
-];
-
-const companyLinks = [
   ["/about", "About"],
-  ["/insights", "Insights"],
+  ["/services", "Services"],
   ["/work", "Our Work"],
-];
-
-export default function Footer() {
-  const backToTop = () => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  };
-
-  return (
-    <footer className="site-footer ojas-reference-footer">
-      <Container>
-        <div className="ojas-footer-intro">
-          <div className="ojas-footer-brand">
-            <Link href="/" className="ojas-footer-logo" aria-label="Ojas Tech Studio home">
-              <Image src={logo} alt="Ojas Tech Studio" width={230} height={90} unoptimized />
-            </Link>
-            <p className="ojas-footer-tagline">Design. Develop. Experience.</p>
-          </div>
-
-          <p className="ojas-footer-description">
-            Building better digital experiences for businesses across Nepal.
-            We combine creative thinking, thoughtful design, and solid
-            engineering to turn ideas into solutions that make a difference.
-          </p>
-
-          <button className="ojas-footer-top-button" onClick={backToTop} aria-label="Back to top">
-            <ArrowUp size={18} strokeWidth={1.7} />
-          </button>
-        </div>
-
-        <div className="ojas-footer-nav-card">
+  ["/insights", "Insights"],
+  ["/contact", "Contact"],
+];        <div className="ojas-footer-nav-card">
           <div className="ojas-footer-directory">
-          <div className="ojas-footer-column">
-            <h3>QUICK LINKS</h3>
-            {quickLinks.map(([href, label]) => (
-              <Link href={href} key={label}>{label}</Link>
-            ))}
-          </div>
+            <div className="ojas-footer-column ojas-footer-quick-links">
+              <h3>QUICK LINKS</h3>
+              {quickLinks.map(([href, label]) => (
+                <Link href={href} key={label}>
+                  <ArrowRight size={14} strokeWidth={2} aria-hidden="true" />
+                  <span>{label}</span>
+                </Link>
+              ))}
+            </div>
 
-          <div className="ojas-footer-column">
-            <h3>COMPANY</h3>
-            {companyLinks.map(([href, label]) => (
-              <Link href={href} key={label}>{label}</Link>
-            ))}
-          </div>
-
-          <div className="ojas-footer-column">
-            <h3>CONNECT</h3>
-            <a href="mailto:hello@ojastechstudio.com">
-              hello@ojastechstudio.com <ArrowUpRight size={13} />
-            </a>
-            <a href="https://www.instagram.com/ojastechstudio/" target="_blank" rel="noreferrer">
-              Instagram <ArrowUpRight size={13} />
-            </a>
-            <Link href="/contact">
-              Contact us <ArrowUpRight size={13} />
-            </Link>
-          </div>
-
+            <div className="ojas-footer-column ojas-footer-connect">
+              <h3>CONNECT WITH US</h3>
+              <a href="mailto:hello@ojastechstudio.com">
+                <ArrowRight size={14} strokeWidth={2} aria-hidden="true" />
+                <span>hello@ojastechstudio.com</span>
+              </a>
+              <a href="https://www.instagram.com/ojastechstudio/" target="_blank" rel="noreferrer">
+                <ArrowRight size={14} strokeWidth={2} aria-hidden="true" />
+                <span>Instagram</span>
+              </a>
+              <Link href="/contact">
+                <ArrowRight size={14} strokeWidth={2} aria-hidden="true" />
+                <span>Start a conversation</span>
+              </Link>
+            </div>
           </div>
         </div>
-
-        <div className="ojas-footer-bottom">
-          <span>© {new Date().getFullYear()} Ojas Tech Studio. All rights reserved.</span>
-          <div className="ojas-footer-legal">
-            <Link href="/privacy">Privacy Policy</Link>
-            <Link href="/terms">Terms of Engagement</Link>
-            <Link href="/accessibility">Accessibility</Link>
-          </div>
-        </div>
-      </Container>
-    </footer>
-  );
-}
