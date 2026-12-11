@@ -4664,3 +4664,24 @@ button,a,input,select,textarea{-webkit-tap-highlight-color:transparent}
   .ojas-case-fact b{font-size:12px}
   .ojas-case-live-button{margin-top:16px}
 }
+
+/* Final spacing refinement for the case-study intro */
+.ojas-case-detail-hero{padding-top:20px;padding-bottom:24px}
+.ojas-case-back{margin-bottom:14px;padding:8px 12px}
+.ojas-case-hero-layout{gap:18px;grid-template-columns:minmax(0,1.5fr) minmax(145px,.5fr)}
+.ojas-case-detail-hero .ojas-case-hero-copy>.eyebrow{padding:6px 9px;margin-bottom:2px;font-size:8px}
+.ojas-case-detail-hero h1{margin:8px 0 7px;font-size:clamp(40px,5.4vw,66px);line-height:1}
+.ojas-case-detail-hero p{max-width:610px;margin:0;font-size:13px;line-height:1.6}
+.ojas-case-motion{width:min(100%,210px)}
+.ojas-case-detail{padding-top:22px}
+.ojas-case-cover{height:clamp(220px,32vw,390px);border-radius:9px}
+@media(max-width:700px){
+  .ojas-case-detail-hero{padding-top:17px;padding-bottom:20px}
+  .ojas-case-back{margin-bottom:12px}
+  .ojas-case-hero-layout{grid-template-columns:minmax(0,1fr) 88px;gap:5px}
+  .ojas-case-motion{width:90px}
+  .ojas-case-detail-hero h1{font-size:clamp(36px,9vw,46px)}
+  .ojas-case-detail-hero p{font-size:12px;line-height:1.55}
+  .ojas-case-detail{padding-top:18px}
+  .ojas-case-cover{height:clamp(190px,52vw,270px)}
+}
