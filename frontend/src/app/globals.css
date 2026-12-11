@@ -1383,3 +1383,95 @@ button,a,input,select,textarea{-webkit-tap-highlight-color:transparent}
   .ojas-anvaya-header .desktop-nav{gap:4px}
   .ojas-anvaya-header .desktop-nav a{padding-left:11px;padding-right:11px}
 }
+
+
+/* Services landing page — Anvayaa-inspired editorial layout in Ojas blue */
+.ojas-services-hero{position:relative;overflow:hidden;padding:32px 0 92px;background:linear-gradient(135deg,#f8faff 0%,#edf2ff 58%,#e2eaff 100%)}
+.ojas-services-hero:after{content:"";position:absolute;width:560px;height:560px;right:-180px;top:70px;border:1px solid rgba(37,56,149,.13);border-radius:50%;box-shadow:0 0 0 36px rgba(64,91,208,.035),0 0 0 72px rgba(129,149,255,.04);pointer-events:none}
+.ojas-services-hero>.container-shell{position:relative;z-index:1}
+.ojas-breadcrumb{display:flex;align-items:center;gap:12px;margin-bottom:78px;color:#7b86a6;font-size:12px}
+.ojas-breadcrumb a{color:#405bd0;transition:color .2s}.ojas-breadcrumb a:hover{color:#253895}.ojas-breadcrumb span:last-child{color:#253895;font-weight:700}
+.ojas-services-hero-grid{display:grid;grid-template-columns:1.15fr .75fr;gap:80px;align-items:end;max-width:1080px}
+.ojas-services-hero h1{max-width:760px;margin:20px 0 0;color:#17265f;font:800 clamp(48px,6.5vw,82px)/1.02 var(--head);letter-spacing:-.07em}
+.ojas-services-hero h1 span,.ojas-service-finder-heading h2 span,.ojas-services-faq-intro h2 span{color:#405bd0}
+.ojas-services-hero-aside{padding:0 0 8px 26px;border-left:1px solid rgba(37,56,149,.2)}
+.ojas-services-hero-aside p{max-width:400px;margin:0 0 24px;color:#59688e;font-size:16px;line-height:1.8}
+.ojas-services-hero-mark{position:absolute;right:5%;bottom:26px;color:rgba(37,56,149,.13);font:800 10px ui-monospace,monospace;letter-spacing:.2em}
+.ojas-services-hero-mark span{color:rgba(64,91,208,.5)}
+.ojas-services-list-section{padding:100px 0 115px;background:#fff}
+.ojas-services-list-intro{display:flex;justify-content:space-between;align-items:flex-start;gap:35px;padding-bottom:24px;border-bottom:1px solid #e4e9f5}
+.ojas-services-list-intro>span{color:#405bd0;font:700 10px var(--body);letter-spacing:.18em}
+.ojas-services-list-intro p{max-width:440px;margin:0;color:#78829b;font-size:13px;line-height:1.75}
+.ojas-services-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:28px}
+.ojas-service-detail{display:flex;flex-direction:column;min-width:0;padding:28px 0 35px;border-bottom:1px solid #e4e9f5;scroll-margin-top:110px}
+.ojas-service-detail-visual{height:255px;position:relative;display:grid;place-items:center;overflow:hidden;border-radius:13px;background:linear-gradient(145deg,#eaf0ff,#dce6ff 58%,#f5f7ff)}
+.ojas-detail-grid{position:absolute;inset:0;opacity:.45;background-image:linear-gradient(rgba(37,56,149,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(37,56,149,.07) 1px,transparent 1px);background-size:28px 28px;mask-image:radial-gradient(ellipse,#000 15%,transparent 80%)}
+.ojas-detail-orbit{position:absolute;width:260px;height:130px;border:1px solid rgba(37,56,149,.23);border-radius:50%;transform:rotate(-24deg)}
+.detail-orbit-two{width:180px;height:230px;transform:rotate(32deg);border-style:dashed;border-color:rgba(64,91,208,.25)}
+.ojas-detail-device{position:absolute;border:1px solid rgba(37,56,149,.18);border-radius:9px;background:rgba(255,255,255,.7);box-shadow:0 20px 50px rgba(37,56,149,.13)}
+.detail-device-back{width:175px;height:128px;transform:translate(52px,-9px) rotate(8deg);background:linear-gradient(145deg,#b9ccff,#f7f9ff)}
+.detail-device-front{width:205px;height:145px;transform:translate(-13px,12px) rotate(-5deg);overflow:hidden;background:rgba(255,255,255,.94);transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .45s}
+.ojas-service-detail:hover .detail-device-front{transform:translate(-13px,4px) rotate(-2deg);box-shadow:0 28px 55px rgba(37,56,149,.2)}
+.ojas-detail-device-top{height:18px;display:flex;align-items:center;gap:4px;padding:0 8px;border-bottom:1px solid #e8edfa;background:#f7f9ff}
+.ojas-detail-device-top i{width:4px;height:4px;border-radius:50%;background:#9eb4ff}
+.ojas-detail-device-content{padding:13px 15px;color:#253895}
+.ojas-detail-device-content>span{font:700 7px ui-monospace,monospace;letter-spacing:.14em;color:#7180b2}
+.ojas-detail-device-symbol{width:36px;height:36px;display:grid;place-items:center;margin:9px 0 6px;border-radius:10px;background:#e3eaff;color:#405bd0}
+.ojas-detail-device-symbol svg{width:19px;height:19px}
+.ojas-detail-device-content b{display:block;font:750 12px var(--head)}
+.ojas-detail-device-content small{display:block;margin-top:3px;color:#8994b0;font-size:8px}
+.ojas-detail-visual-caption{position:absolute;left:17px;bottom:14px;color:#6576b5;font:700 8px ui-monospace,monospace;letter-spacing:.14em}
+.ojas-service-detail-copy{padding:23px 5px 0}
+.ojas-service-detail-number{color:#405bd0;font:700 10px ui-monospace,monospace;letter-spacing:.12em}
+.ojas-service-detail-number i{color:#a0aac3;font-style:normal}
+.ojas-service-detail-copy h2{margin:12px 0 10px;color:#17265f;font:750 clamp(22px,2.3vw,29px)/1.2 var(--head);letter-spacing:-.04em}
+.ojas-service-detail-lead{max-width:500px;margin:0;color:#354775;font-size:14px;font-weight:600;line-height:1.7}
+.ojas-service-detail-description{max-width:510px;margin:10px 0 16px;color:#78829b;font-size:12px;line-height:1.8}
+.ojas-service-detail-tags{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:18px}
+.ojas-service-detail-tags span{display:inline-flex;align-items:center;gap:5px;padding:6px 9px;border:1px solid #e0e7fb;border-radius:999px;background:#f7f9ff;color:#596b9d;font-size:9px}
+.ojas-service-detail-tags svg{color:#526ee8}
+.ojas-service-learn{display:inline-flex;align-items:center;gap:9px;color:#253895;font-size:12px;font-weight:700;transition:gap .2s}
+.ojas-service-learn:hover{gap:14px}
+.ojas-service-finder-section{padding:100px 0;background:linear-gradient(145deg,#f4f7ff,#eaf0ff)}
+.ojas-service-finder-heading{max-width:650px;margin-bottom:38px}
+.ojas-service-finder-heading h2,.ojas-services-faq-intro h2{margin:18px 0 12px;color:#17265f;font:800 clamp(38px,4.8vw,58px)/1.08 var(--head);letter-spacing:-.06em}
+.ojas-service-finder-heading p,.ojas-services-faq-intro>p{margin:0;color:#7180a1;font-size:14px;line-height:1.8}
+.ojas-service-finder-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 30px;border-top:1px solid rgba(37,56,149,.15)}
+.ojas-service-finder-item{display:flex;align-items:center;gap:17px;min-width:0;padding:19px 5px;border-bottom:1px solid rgba(37,56,149,.15);color:#253895;transition:padding .25s,background .25s}
+.ojas-service-finder-item:hover{padding-left:13px;background:rgba(255,255,255,.48)}
+.ojas-service-finder-item>span{color:#8292c8;font:700 10px ui-monospace,monospace}
+.ojas-service-finder-item>div{display:flex;flex:1;flex-direction:column;gap:5px}
+.ojas-service-finder-item b{color:#243565;font-size:12px;line-height:1.5}
+.ojas-service-finder-item small{color:#7482a5;font-size:10px}
+.ojas-service-finder-item>svg{flex:0 0 auto;color:#526ee8}
+.ojas-services-faq-section{padding:105px 0;background:#fff}
+.ojas-services-faq-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:85px}
+.ojas-services-faq-intro h2{font-size:clamp(36px,4vw,50px)}
+.ojas-services-faq-intro>p{margin-bottom:25px}
+.ojas-services-faq-list{border-top:1px solid #e3e8f3}
+.ojas-services-faq{border-bottom:1px solid #e3e8f3}
+.ojas-services-faq summary{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:22px 2px;list-style:none;cursor:pointer;color:#1d2d63;font:700 14px var(--head)}
+.ojas-services-faq summary::-webkit-details-marker{display:none}
+.ojas-services-faq summary i{position:relative;flex:0 0 25px;width:25px;height:25px;border:1px solid #d6def7;border-radius:50%;background:#f1f4ff}
+.ojas-services-faq summary i:before,.ojas-services-faq summary i:after{content:"";position:absolute;left:7px;top:11px;width:9px;height:1px;background:#405bd0;transition:transform .2s}
+.ojas-services-faq summary i:after{transform:rotate(90deg)}
+.ojas-services-faq[open] summary i:after{transform:rotate(0)}
+.ojas-services-faq>p{max-width:570px;margin:-4px 35px 22px 2px;color:#74809a;font-size:13px;line-height:1.85}
+@media(max-width:850px){
+ .ojas-services-hero-grid{grid-template-columns:1fr;gap:28px}.ojas-services-hero-aside{max-width:570px}
+ .ojas-services-faq-grid{grid-template-columns:1fr;gap:40px}
+}
+@media(max-width:650px){
+ .ojas-services-hero{padding:25px 0 70px}.ojas-breadcrumb{margin-bottom:55px}
+ .ojas-services-hero h1{font-size:clamp(43px,11vw,58px)}
+ .ojas-services-hero-aside{padding-left:17px}.ojas-services-hero-aside p{font-size:14px}
+ .ojas-services-list-section,.ojas-service-finder-section,.ojas-services-faq-section{padding:70px 0}
+ .ojas-services-list-intro{display:block}.ojas-services-list-intro p{margin-top:12px}
+ .ojas-services-list{grid-template-columns:1fr}
+ .ojas-service-detail{padding:22px 0 28px}
+ .ojas-service-detail-visual{height:225px}
+ .ojas-service-finder-heading h2,.ojas-services-faq-intro h2{font-size:39px}
+ .ojas-service-finder-grid{grid-template-columns:1fr}
+ .ojas-service-finder-item{gap:12px}
+ .ojas-services-faq-summary{font-size:13px}
+}
