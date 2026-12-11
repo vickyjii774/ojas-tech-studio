@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ArrowLeft, ArrowUpRight, BriefcaseBusiness, Compass, HeartHandshake, Lightbulb, Mail, Sparkles } from "lucide-react";
-import Container from "@/components/Container";
+import Container from "@/components/Container";\nimport { api } from "@/lib/api";
 
 const values = [
   { icon: Lightbulb, title: "Stay curious", text: "Ask questions, explore ideas and keep learning as technology and creative work evolve." },
@@ -23,7 +23,7 @@ export default function CareersPage() {
             <div>
               <h1>Do work that<br/><em>moves ideas forward.</em></h1>
               <p>We believe good digital experiences come from curious people who care about what they create. If that sounds like you, we’d love to hear from you.</p>
-              <a className="ojas-careers-primary" href="mailto:hello@ojastechstudio.com?subject=Career%20Enquiry%20%E2%80%94%20Ojas%20Tech%20Studio">Introduce yourself <ArrowUpRight size={18}/></a>
+              <a className="ojas-careers-primary" href={`mailto:${careersEmail}?subject=Career%20Enquiry%20%E2%80%94%20Ojas%20Tech%20Studio`}>Introduce yourself <ArrowUpRight size={18}/></a>
             </div>
             <div className="ojas-careers-art" aria-hidden="true">
               <div className="ojas-careers-orbit ojas-careers-orbit-one"/>
@@ -61,7 +61,7 @@ export default function CareersPage() {
               <span className="ojas-careers-openings-status"><i/> CURRENTLY HIRING: NOT OPEN</span>
               <h2>Nothing open<br/><em>just yet.</em></h2>
               <p>We don’t have any listed roles right now, but great connections can start before a job opening does. If you’re a thoughtful designer, developer or digital creative, tell us what you’d love to bring to the studio.</p>
-              <a href="mailto:hello@ojastechstudio.com?subject=Open%20Application%20%E2%80%94%20Ojas%20Tech%20Studio" className="ojas-careers-email"><span className="ojas-careers-email-icon"><Mail size={17}/></span><span className="ojas-careers-email-label">Send an open application<small>hello@ojastechstudio.com</small></span><span className="ojas-careers-email-arrow"><ArrowUpRight size={19}/></span></a>
+              <a href={`mailto:${careersEmail}?subject=Open%20Application%20%E2%80%94%20Ojas%20Tech%20Studio`} className="ojas-careers-email"><span className="ojas-careers-email-icon"><Mail size={17}/></span><span className="ojas-careers-email-label">Send an open application<small>{careersEmail}</small></span><span className="ojas-careers-email-arrow"><ArrowUpRight size={19}/></span></a>
             </div>
           </div>
         </Container>
