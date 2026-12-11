@@ -3,14 +3,21 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
-import { ArrowUpRight, Menu, X } from "lucide-react";
+import { ArrowUpRight, ChevronDown, Menu, X } from "lucide-react";
 
 const logo = "https://raw.githubusercontent.com/vickyjii774/ojas-tech-studio/main/public/images/ojas-logo.webp";
 const links = [
-  ["/services", "Services"],
   ["/work", "Our Work"],
   ["/about", "About Us"],
   ["/contact", "Contact"],
+];
+const serviceLinks = [
+  ["web-development", "Web development"],
+  ["product-ui-ux", "Product & UI/UX"],
+  ["app-development", "App development"],
+  ["digital-growth", "Digital growth"],
+  ["ecommerce-cms", "E-commerce & CMS"],
+  ["branding-identity", "Branding & identity"],
 ];
 
 export default function Header() {
@@ -24,6 +31,7 @@ export default function Header() {
         </Link>
 
         <nav className="desktop-nav" aria-label="Main navigation">
+          <div className="ojas-nav-services"><Link href="/services" className="ojas-nav-services-trigger" aria-haspopup="true">Services <ChevronDown size={14} /></Link><div className="ojas-nav-services-menu"><div className="ojas-nav-services-menu-head"><span>WHAT WE DO</span><small>Digital services, thoughtfully connected.</small></div>{serviceLinks.map(([id, label], index) => (<Link key={id} href={"/services#" + id}><span className="ojas-nav-service-number">0{index + 1}</span><span>{label}</span><ArrowUpRight size={14} /></Link>))}<Link href="/services" className="ojas-nav-all-services">Explore all services <ArrowUpRight size={15}/></Link></div></div>
           {links.map(([href, label]) => (
             <Link key={href} href={href}>{label}</Link>
           ))}
@@ -40,6 +48,7 @@ export default function Header() {
 
       {open && (
         <nav className="mobile-nav ojas-mobile-nav" aria-label="Mobile navigation">
+          <Link href="/services" onClick={() => setOpen(false)}>Services <ArrowUpRight size={15}/></Link><div className="ojas-mobile-service-links">{serviceLinks.map(([id, label], index) => (<Link key={id} href={"/services#" + id} onClick={() => setOpen(false)}><span>0{index + 1}</span>{label}</Link>))}</div>
           {links.map(([href, label]) => (
             <Link key={href} href={href} onClick={() => setOpen(false)}>{label}</Link>
           ))}
