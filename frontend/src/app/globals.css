@@ -4027,3 +4027,41 @@ button,a,input,select,textarea{-webkit-tap-highlight-color:transparent}
   .strategy-quote-section{padding:82px 0}
   .strategy-quote{font-size:clamp(38px,10vw,54px);text-align:left}
 }
+
+ 
+/* Homepage hero quote — compact overlay on the existing visual, not a separate section */
+.hero-art{isolation:isolate}
+.hero-quote-card{
+  position:absolute;
+  z-index:5;
+  left:50%;
+  bottom:5px;
+  width:min(460px,92%);
+  padding:19px 24px 21px;
+  transform:translateX(-50%);
+  border:1px solid rgba(255,255,255,.82);
+  border-radius:8px;
+  background:rgba(255,255,255,.88);
+  box-shadow:0 18px 48px rgba(24,39,91,.13);
+  backdrop-filter:blur(16px);
+}
+.hero-quote-card>span{
+  display:block;
+  margin-bottom:8px;
+  color:#75809a;
+  font-size:9px;
+  font-weight:800;
+  letter-spacing:.17em;
+}
+.hero-quote-card p{
+  margin:0;
+  color:#172653;
+  font:750 clamp(17px,2vw,23px)/1.25 var(--head);
+  letter-spacing:-.045em;
+}
+.hero-quote-card em{color:#405bd0;font-style:normal}
+@media(max-width:650px){
+  .hero-art{height:340px;margin-bottom:10px;transform:none}
+  .hero-quote-card{bottom:0;width:min(390px,94%);padding:15px 17px}
+  .hero-quote-card p{font-size:18px}
+}
