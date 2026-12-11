@@ -1,37 +1,41 @@
 # Ojas Tech Studio
 
-Premium, responsive website for Ojas Tech Studio, built with Next.js, React, TypeScript and Tailwind CSS.
+Full-stack Ojas Tech Studio website with a Next.js frontend and an Express API.
 
-## Development
+## Stack
 
-```bash
-npm install
-npm run dev
-```
+- Frontend: Next.js, React, TypeScript and Tailwind CSS
+- Backend: Node.js and Express
+- Storage: local JSON file at backend/data/db.json — no PostgreSQL, pgAdmin or database server required
+- Authentication: JWT with bcrypt password hashing
+- Optional services: Cloudinary image uploads and Resend inquiry notifications
 
-Open http://localhost:3000.
+## Local setup
 
-## Production checks
+1. Install Node.js 20 or newer.
+2. From the repository root, run: npm install
+3. Copy backend/.env.example to backend/.env.
+4. Set a long random JWT_SECRET and an ADMIN_PASSWORD of at least 12 characters in backend/.env.
+5. Run npm run db:seed to create the JSON store, admin account and starter services.
+6. Run npm run dev to start the frontend and backend.
 
-```bash
-npm run lint
-npm run build
-```
+Frontend: http://localhost:3000
+API: http://localhost:5000
 
-## Contact form setup
+## JSON storage
 
-The contact form uses the Resend email API.
+The API creates backend/data/db.json automatically. It stores admin users, services, projects, testimonials, insights, inquiries and site settings. DATA_DIR can point to another writable directory.
 
-1. Create a Resend account and verify a domain you control.
-2. Copy `.env.example` to `.env.local`.
-3. Set `RESEND_API_KEY`, `CONTACT_TO_EMAIL`, and `CONTACT_FROM_EMAIL`.
-4. Use a verified sender address for `CONTACT_FROM_EMAIL`.
-5. Add the same variables in your Vercel project settings before deployment.
+Back up this file regularly. JSON storage is suitable for local development and small deployments with a persistent writable disk and a single backend instance. It is not shared across multiple server instances and may be lost on hosting platforms with ephemeral filesystems. For production, configure a persistent disk or migrate to a managed database.
 
-Without these variables the API returns a service-not-configured response; enquiries are not silently treated as sent.
+## Optional integrations
 
-## Notes
+Configure Cloudinary variables to enable image uploads. Configure Resend variables to send inquiry notification emails. The site and API can run without either integration.
 
-- The portfolio entries are labelled as concepts. Replace them with real, approved projects before representing them as completed client work.
-- Update the canonical domain in `src/app/layout.tsx` once the official domain is confirmed.
-- The website does not need a database for this initial marketing-site release.
+## Scripts
+
+- npm run dev — run frontend and backend
+- npm run dev:frontend — run frontend only
+- npm run dev:backend — run API only
+- npm run db:seed — initialize JSON data and create/update the admin account
+- npm run build — build frontend
