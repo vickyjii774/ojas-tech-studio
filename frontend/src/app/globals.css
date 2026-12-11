@@ -5568,3 +5568,12 @@ button,a,input,select,textarea{-webkit-tap-highlight-color:transparent}
 @media(prefers-reduced-motion:reduce){
   .ojas-case-story-card,.ojas-case-story-card:before,.ojas-case-story-card:after,.ojas-case-card-orbit{animation:none!important;transition:none!important}
 }
+
+
+/* Keep the desktop site at a consistent 90% visual scale; preserve native mobile sizing */
+@media(min-width:651px){
+  html{zoom:.9}
+}
+@media(max-width:650px){
+  html{zoom:1}
+}
