@@ -80,7 +80,48 @@ export default async function Home(){
         {!projects.length&&<p className="empty-note">Our portfolio is being prepared. Check back soon.</p>}<Link href="/work" className="text-link">View all work <ArrowRight/></Link>
       </Container>
     </section>
-    <section className="approach-section"><Container><div className="approach-grid"><Reveal><SectionHeading light eyebrow="HOW WE WORK" title="From first thought to finished product." text="Discover. Define. Create. Launch and grow."/></Reveal><div className="steps-list">{["Discover","Define","Design & develop","Launch & grow"].map((s,i)=><Reveal key={s} delay={i*.1}><div className="step"><h3>{s}</h3><ArrowUpRight/></div></Reveal>)}</div></div></Container></section>
+    <section className="approach-section relative isolate overflow-hidden bg-slate-950 py-24 sm:py-28">
+      <div aria-hidden="true" className="pointer-events-none absolute -right-40 -top-40 h-96 w-96 rounded-full bg-blue-500/15 blur-3xl"/>
+      <div aria-hidden="true" className="pointer-events-none absolute -bottom-48 -left-32 h-96 w-96 rounded-full bg-indigo-500/10 blur-3xl"/>
+      <Container>
+        <div className="relative">
+          <Reveal>
+            <div className="mb-14 max-w-3xl">
+              <SectionHeading light eyebrow="HOW WE WORK" title="From first thought to finished product." text="A clear, collaborative process that turns ambitious ideas into meaningful digital experiences."/>
+            </div>
+          </Reveal>
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+            {[
+              {number:"01",title:"Discover",copy:"We listen, ask the right questions and get to the heart of your goals, audience and challenges.",detail:"Research · Insights · Direction",icon:<><path d="M10.5 18a7.5 7.5 0 1 1 5.3-2.2"/><path d="m16 16 5 5"/><path d="M8 10h5M8 13h3"/></>},
+              {number:"02",title:"Define",copy:"We shape the strategy, priorities and roadmap so everyone knows what success looks like.",detail:"Strategy · Scope · Roadmap",icon:<><path d="M4 5.5h16M4 12h10M4 18.5h7"/><circle cx="18" cy="12" r="2"/><circle cx="14" cy="18.5" r="2"/></>},
+              {number:"03",title:"Design & develop",copy:"We bring the experience to life with thoughtful design, clean engineering and continuous feedback.",detail:"Design · Build · Refine",icon:<><path d="m8 8-4 4 4 4M16 8l4 4-4 4M14 5l-4 14"/><path d="M4 3h16v18H4z" opacity=".18"/></>},
+              {number:"04",title:"Launch & grow",copy:"We launch with care, measure what matters and keep improving as your business evolves.",detail:"Launch · Learn · Improve",icon:<><path d="M4 17 10 11l4 3 6-8"/><path d="M14 6h6v6"/><path d="M4 21h16"/></>}
+            ].map((item,i)=><Reveal key={item.number} delay={i*.09}>
+              <article className="group relative flex h-full min-h-[310px] flex-col overflow-hidden rounded-2xl border border-white/10 bg-white/[0.045] p-7 shadow-[0_18px_55px_rgba(0,0,0,0.12)] backdrop-blur-sm transition-all duration-500 ease-out hover:-translate-y-2 hover:border-blue-300/40 hover:bg-white/[0.085] hover:shadow-[0_28px_70px_rgba(37,99,235,0.18)] sm:p-8">
+                <div className="absolute inset-x-0 top-0 h-px origin-left scale-x-0 bg-gradient-to-r from-blue-300 via-indigo-300 to-transparent transition-transform duration-500 group-hover:scale-x-100"/>
+                <div className="mb-10 flex items-start justify-between">
+                  <span className="font-mono text-xs font-semibold tracking-[.22em] text-blue-200/65">{item.number}</span>
+                  <span className="grid h-12 w-12 place-items-center rounded-xl border border-blue-200/15 bg-blue-300/[0.08] text-blue-200 transition-all duration-500 group-hover:rotate-[-8deg] group-hover:scale-110 group-hover:border-blue-200/35 group-hover:bg-blue-300/15 group-hover:text-white">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.55" strokeLinecap="round" strokeLinejoin="round" className="h-6 w-6">{item.icon}</svg>
+                  </span>
+                </div>
+                <h3 className="mb-3 font-[var(--head)] text-2xl font-bold tracking-tight text-white transition-colors duration-300 group-hover:text-blue-100">{item.title}</h3>
+                <p className="mb-8 text-sm leading-7 text-slate-300/75">{item.copy}</p>
+                <div className="mt-auto flex items-center justify-between gap-3 border-t border-white/10 pt-5">
+                  <span className="text-[10px] font-semibold uppercase tracking-[.14em] text-blue-200/65">{item.detail}</span>
+                  <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full border border-white/10 text-slate-300 transition-all duration-300 group-hover:translate-x-1 group-hover:border-blue-200/40 group-hover:bg-blue-300/10 group-hover:text-white"><ArrowUpRight size={15}/></span>
+                </div>
+                <span aria-hidden="true" className="pointer-events-none absolute -bottom-12 -right-8 h-32 w-32 rounded-full bg-blue-400/0 blur-2xl transition-colors duration-500 group-hover:bg-blue-400/10"/>
+              </article>
+            </Reveal>)}
+          </div>
+          <div className="mt-9 flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-7">
+            <p className="text-sm text-slate-300/65">One focused team. Four connected stages. Better outcomes.</p>
+            <Link href="/contact" className="inline-flex items-center gap-2 text-sm font-semibold text-blue-200 transition-colors hover:text-white">Start a conversation <ArrowUpRight size={16}/></Link>
+          </div>
+        </div>
+      </Container>
+    </section>
     <section className="cta-section"><Container><Reveal><div className="cta-panel"><span className="eyebrow">HAVE SOMETHING IN MIND?</span><h2>Let’s make<br/>something matter.</h2><Link href="/contact" className="button button-motion">Tell us about your project <ArrowUpRight/></Link><span className="cta-decoration">✳</span></div></Reveal></Container></section>
   </>;
 }
