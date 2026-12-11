@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { ArrowDownRight, ArrowUpRight, Instagram, Mail, Sparkles } from "lucide-react";
+import { ArrowUpRight, Facebook, Instagram, Mail, Phone, Sparkles } from "lucide-react";
 import Container from "@/components/Container";
 import { api } from "@/lib/api";
 
@@ -40,33 +40,26 @@ export default function Contact() {
 
   return (
     <main className="ojas-contact-page">
-      <section className="ojas-contact-hero">
-        <div className="ojas-contact-glow ojas-contact-glow-one" />
-        <div className="ojas-contact-glow ojas-contact-glow-two" />
-        <Container>
-          <div className="ojas-contact-heading">
-            <span className="ojas-contact-eyebrow"><Sparkles size={14} /> GOOD THINGS START WITH A CONVERSATION</span>
-            <h1>Have a project<br />in <span>mind?</span></h1>
-            <p>Big idea, fresh challenge, or just exploring what’s possible — tell us a little about it. We’d love to hear from you.</p>
-          </div>
-          <div className="ojas-contact-scroll"><span>LET’S MAKE IT HAPPEN</span><ArrowDownRight size={17}/></div>
-        </Container>
-      </section>
-
       <section className="ojas-contact-main">
         <Container>
           <div className="ojas-contact-layout">
             <aside className="ojas-contact-aside">
-              <span className="ojas-contact-section-label">01 / START HERE</span>
-              <h2>Let’s turn your<br/><span>idea into impact.</span></h2>
+              <span className="ojas-contact-eyebrow"><Sparkles size={14} /> GOOD THINGS START WITH A CONVERSATION</span>
+              <h1>Let’s turn your<br/><span>idea into impact.</span></h1>
               <p className="ojas-contact-aside-copy">A little context goes a long way. Share what you’re working on and our team will be in touch to explore the next steps.</p>
 
+              <div className="ojas-contact-socials" aria-label="Contact and social links">
+                <a href="mailto:hello@ojastechstudio.com" aria-label="Email Ojas Tech Studio"><Mail size={19}/></a>
+                <a href="mailto:hello@ojastechstudio.com?subject=Arrange%20a%20call" aria-label="Arrange a phone call"><Phone size={19}/></a>
+                <a href="https://www.instagram.com/ojastechstudio/" target="_blank" rel="noreferrer" aria-label="Instagram"><Instagram size={19}/></a>
+                <a href="https://www.facebook.com/" target="_blank" rel="noreferrer" aria-label="Facebook"><Facebook size={19}/></a>
+              </div>
               <div className="ojas-contact-direct">
-                <span>WRITE TO US</span>
+                <span><Mail size={14}/> WRITE TO US</span>
                 <a href="mailto:hello@ojastechstudio.com">hello@ojastechstudio.com <ArrowUpRight size={16}/></a>
               </div>
               <div className="ojas-contact-direct">
-                <span>FOLLOW OUR WORK</span>
+                <span><Instagram size={14}/> FOLLOW OUR WORK</span>
                 <a href="https://www.instagram.com/ojastechstudio/" target="_blank" rel="noreferrer">@ojastechstudio <ArrowUpRight size={16}/></a>
               </div>
               <div className="ojas-contact-note">
