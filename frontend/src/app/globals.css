@@ -5572,3 +5572,64 @@ button,a,input,select,textarea{-webkit-tap-highlight-color:transparent}
 
 /* Keep the entire site at a consistent 90% visual scale on desktop and mobile */
 html{zoom:.9}
+
+
+/* Principles section — preserve the desktop visual language on mobile with tighter type and spacing */
+@media(max-width:700px){
+  .ojas-principles-dark{padding:52px 0}
+  .ojas-principles-dark .ojas-timeline-heading{
+    max-width:100%;
+    margin-bottom:30px;
+  }
+  .ojas-principles-dark .ojas-timeline-heading>.eyebrow{
+    font-size:9px;
+    letter-spacing:.15em;
+  }
+  .ojas-principles-dark .ojas-timeline-heading h2{
+    max-width:520px;
+    margin:13px 0 10px;
+    font-size:clamp(24px,6.8vw,34px);
+    line-height:1.12;
+    letter-spacing:-.045em;
+  }
+  .ojas-principles-dark .ojas-timeline-heading>p{
+    max-width:440px;
+    margin:0;
+    font-size:12px;
+    line-height:1.65;
+  }
+  .ojas-principles-vertical{
+    grid-template-columns:24px minmax(0,1fr);
+    grid-template-rows:repeat(4,minmax(0,auto));
+    column-gap:14px;
+  }
+  .ojas-principles-line{left:12px;width:24px}
+  .ojas-principle-row:nth-of-type(n){
+    grid-column:2;
+    justify-content:flex-start;
+    min-height:0;
+    padding:13px 0 24px;
+  }
+  .ojas-principle-copy{max-width:100%}
+  .ojas-principle-copy>span{
+    margin-bottom:8px;
+    font-size:9px;
+    letter-spacing:.15em;
+  }
+  .ojas-principle-copy h3{
+    margin:0 0 8px;
+    font-size:clamp(22px,6vw,29px);
+    line-height:1.08;
+    letter-spacing:-.045em;
+  }
+  .ojas-principle-copy p{
+    max-width:100%;
+    font-size:11px;
+    line-height:1.65;
+  }
+}
+@media(max-width:380px){
+  .ojas-principles-dark .ojas-timeline-heading h2{font-size:24px}
+  .ojas-principle-copy h3{font-size:22px}
+  .ojas-principle-copy p{font-size:10.5px}
+}
