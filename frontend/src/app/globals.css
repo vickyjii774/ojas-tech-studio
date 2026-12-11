@@ -4621,3 +4621,46 @@ button,a,input,select,textarea{-webkit-tap-highlight-color:transparent}
 @media(prefers-reduced-motion:reduce){
   .ojas-case-motion-orbit-one,.ojas-case-motion-orbit-two,.ojas-case-motion-core,.ojas-case-motion-spark{animation:none}
 }
+
+/* Compact project facts: no counters, tighter rows and subtle Ojas-blue hover */
+.ojas-case-fact-panel{
+  position:relative;
+  overflow:hidden;
+  padding:3px 20px;
+  border-radius:8px;
+  box-shadow:0 12px 32px rgba(23,38,83,.05);
+}
+.ojas-case-fact-panel:after{
+  content:"✳";
+  position:absolute;
+  right:13px;
+  top:8px;
+  color:rgba(64,91,208,.07);
+  font-size:62px;
+  line-height:1;
+  pointer-events:none;
+  transition:transform .45s,color .3s;
+}
+.ojas-case-fact-panel:hover:after{transform:rotate(35deg) scale(1.08);color:rgba(64,91,208,.12)}
+.ojas-case-fact{
+  position:relative;
+  z-index:1;
+  display:block;
+  padding:14px 0;
+  transition:padding .25s;
+}
+.ojas-case-fact>div{gap:5px}
+.ojas-case-fact small{font-size:9px}
+.ojas-case-fact b{font-size:13px;line-height:1.65}
+.ojas-case-fact:hover{padding-left:8px}
+.ojas-case-fact:hover b{color:#405bd0}
+.ojas-case-fact+.ojas-case-fact{border-top:1px solid #e7ebf4}
+.ojas-case-fact-panel:hover{border-color:#cbd5f3;box-shadow:0 16px 38px rgba(64,91,208,.10)}
+.ojas-case-live-button{margin-top:20px;padding:12px 16px;font-size:11px;letter-spacing:.04em}
+.ojas-case-overview-heading .ojas-case-live-button{width:max-content}
+@media(max-width:650px){
+  .ojas-case-fact-panel{padding:2px 16px}
+  .ojas-case-fact{padding:12px 0}
+  .ojas-case-fact b{font-size:12px}
+  .ojas-case-live-button{margin-top:16px}
+}
