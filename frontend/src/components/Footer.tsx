@@ -2,8 +2,7 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowUp, ArrowUpRight, Clock3 } from "lucide-react";
-import { useEffect, useState } from "react";
+import { ArrowUp, ArrowUpRight } from "lucide-react";
 import Container from "./Container";
 
 const logo = "https://raw.githubusercontent.com/vickyjii774/ojas-tech-studio/main/public/images/ojas-logo.webp";
@@ -22,26 +21,6 @@ const companyLinks = [
 ];
 
 export default function Footer() {
-  const [kathmanduTime, setKathmanduTime] = useState("");
-
-  useEffect(() => {
-    const updateTime = () => {
-      setKathmanduTime(
-        new Intl.DateTimeFormat("en-GB", {
-          timeZone: "Asia/Kathmandu",
-          hour: "2-digit",
-          minute: "2-digit",
-          second: "2-digit",
-          hour12: true,
-        }).format(new Date())
-      );
-    };
-
-    updateTime();
-    const interval = window.setInterval(updateTime, 1000);
-    return () => window.clearInterval(interval);
-  }, []);
-
   const backToTop = () => {
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
@@ -96,14 +75,6 @@ export default function Footer() {
             </Link>
           </div>
 
-          <div className="ojas-footer-column ojas-footer-location">
-            <h3>STUDIO LOCATION</h3>
-            <p>Kathmandu, Nepal</p>
-            <span className="ojas-footer-time">
-              <Clock3 size={14} />
-              <span>KTM: {kathmanduTime || "—"}</span>
-            </span>
-          </div>
         </div>
 
         <div className="ojas-footer-bottom">
