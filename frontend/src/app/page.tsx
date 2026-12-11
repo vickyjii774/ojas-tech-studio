@@ -33,7 +33,6 @@ export default async function Home(){
             <span className="art-spark spark-one">✳</span><span className="art-spark spark-two">✦</span>
           </div>
         </div>
-        <div className="hero-scroll-cue"><span/> SCROLL TO EXPLORE <b>↓</b></div>
       </Container>
     </section>
     <div className="hero-about-bridge">
