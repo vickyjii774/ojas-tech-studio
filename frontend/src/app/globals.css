@@ -4006,3 +4006,24 @@ button,a,input,select,textarea{-webkit-tap-highlight-color:transparent}
   .strategy-intro h2{font-size:clamp(36px,10vw,48px)}
   .strategy-intro>div>p{font-size:13px}
 }
+
+
+/* Strategy quote-only interlude */
+.strategy-quote-section{
+  padding:clamp(82px,11vw,148px) 0;
+  background:#f5f6fa;
+}
+.strategy-quote-section:before{opacity:.55}
+.strategy-quote{
+  max-width:1000px;
+  margin:0 auto;
+  color:#172653;
+  font:800 clamp(40px,7vw,88px)/1.06 var(--head);
+  letter-spacing:-.07em;
+  text-align:center;
+}
+.strategy-quote em{color:#405bd0;font-style:normal}
+@media(max-width:650px){
+  .strategy-quote-section{padding:82px 0}
+  .strategy-quote{font-size:clamp(38px,10vw,54px);text-align:left}
+}
