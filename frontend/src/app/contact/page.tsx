@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { ArrowUpRight, Facebook, Instagram, Mail, Phone, Sparkles } from "lucide-react";
+import { ArrowUpRight, Facebook, Instagram, Mail, Phone } from "lucide-react";
 import Container from "@/components/Container";
 import { api } from "@/lib/api";
 
@@ -44,7 +44,6 @@ export default function Contact() {
         <Container>
           <div className="ojas-contact-layout">
             <aside className="ojas-contact-aside">
-              <span className="ojas-contact-eyebrow"><Sparkles size={14} /> GOOD THINGS START WITH A CONVERSATION</span>
               <h1>Let’s turn your<br/><span>idea into impact.</span></h1>
               <p className="ojas-contact-aside-copy">A little context goes a long way. Share what you’re working on and our team will be in touch to explore the next steps.</p>
 
@@ -61,10 +60,6 @@ export default function Contact() {
               <div className="ojas-contact-direct">
                 <span><Instagram size={14}/> FOLLOW OUR WORK</span>
                 <a href="https://www.instagram.com/ojastechstudio/" target="_blank" rel="noreferrer">@ojastechstudio <ArrowUpRight size={16}/></a>
-              </div>
-              <div className="ojas-contact-note">
-                <span className="ojas-contact-note-dot" />
-                <p>Based in Nepal. Collaborating with good people, everywhere.</p>
               </div>
             </aside>
 
