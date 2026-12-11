@@ -5400,3 +5400,42 @@ button,a,input,select,textarea{-webkit-tap-highlight-color:transparent}
   .work-section .ojas-home-project-meta h3{font-size:19px}
   .work-section .ojas-project-explore{min-height:40px;padding:9px 12px}
 }
+
+
+/* Mobile project cards: keep the Explore action obvious and always reachable */
+@media(max-width:650px){
+  .work-section .ojas-home-project-card{
+    display:flex;
+    min-height:0;
+    height:100%;
+  }
+  .work-section .ojas-home-project-meta{
+    display:flex;
+    flex:1;
+    min-height:190px;
+  }
+  .work-section .ojas-project-explore{
+    display:flex;
+    width:100%;
+    min-height:46px;
+    margin-top:auto;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+    border:1px solid #b9ccff;
+    border-radius:10px;
+    background:linear-gradient(110deg,#405bd0,#3049ad);
+    color:#fff;
+    box-shadow:0 7px 16px rgba(37,56,149,.17);
+    font-size:13px;
+    font-weight:750;
+    letter-spacing:.01em;
+    -webkit-tap-highlight-color:rgba(64,91,208,.16);
+  }
+  .work-section .ojas-project-explore:active{
+    transform:scale(.985);
+    background:linear-gradient(110deg,#3049ad,#253895);
+    box-shadow:0 3px 9px rgba(37,56,149,.2);
+  }
+  .work-section .ojas-project-explore svg{width:17px;height:17px}
+}
