@@ -1851,3 +1851,37 @@ button,a,input,select,textarea{-webkit-tap-highlight-color:transparent}
 @media(prefers-reduced-motion:reduce){
   .ojas-about-cta:before{animation:none!important}
 }
+
+
+/* About principles — layered card-on-card treatment */
+.ojas-about-values .value-card{
+  z-index:0;
+  margin:0 7px 8px 0;
+  border:1px solid rgba(64,91,208,.24);
+  background:linear-gradient(145deg,#fff 0%,#f5f7ff 100%);
+  box-shadow:0 12px 26px rgba(37,56,149,.075),inset 0 1px 0 #fff;
+}
+.ojas-about-values .value-card:before{
+  z-index:-2;
+  inset:9px -9px -9px 9px;
+  width:auto;
+  height:auto;
+  border:1px solid rgba(64,91,208,.16);
+  border-radius:16px;
+  background:linear-gradient(145deg,#cbd8ff 0%,#e4eaff 55%,#d5e0ff 100%);
+  box-shadow:0 8px 18px rgba(37,56,149,.055);
+  opacity:.9;
+  transform:none;
+}
+.ojas-about-values .value-card:hover{
+  transform:translateY(-7px);
+  box-shadow:0 22px 42px rgba(37,56,149,.14),inset 0 1px 0 #fff;
+}
+.ojas-about-values .value-card:hover:before{
+  transform:translate(3px,3px);
+  opacity:1;
+}
+@media(max-width:600px){
+  .ojas-about-values .values-grid{gap:18px;padding-right:8px}
+  .ojas-about-values .value-card{margin-right:7px;margin-bottom:7px}
+}
