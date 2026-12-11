@@ -2586,3 +2586,45 @@ button,a,input,select,textarea{-webkit-tap-highlight-color:transparent}
 .ojas-anvaya-header .ojas-nav-services:hover:focus-within .ojas-nav-services-menu{
   opacity:1;visibility:visible;pointer-events:auto;transform:translate(-50%,0);
 }
+
+
+/* Richer miniature service artwork — avoid plain placeholder-looking boxes */
+.ojas-nav-service-thumb{
+  width:68px;height:50px;
+  border:1px solid rgba(64,91,208,.12);
+  border-radius:10px;
+  background:
+    radial-gradient(circle at 82% 18%,rgba(201,139,104,.24),transparent 32%),
+    linear-gradient(145deg,#dce6ff 0%,#f8faff 58%,#e9eefb 100%);
+  box-shadow:0 5px 12px rgba(37,56,149,.08),inset 0 1px 0 rgba(255,255,255,.95);
+  transition:transform .28s ease,box-shadow .28s ease;
+}
+.ojas-anvaya-header .ojas-nav-services-menu>a:hover .ojas-nav-service-thumb{
+  transform:translateY(-2px) scale(1.035);
+  box-shadow:0 8px 16px rgba(37,56,149,.13),inset 0 1px 0 #fff;
+}
+.ojas-nav-service-thumb:before{
+  left:7px;top:6px;width:52px;height:36px;
+  border:1px solid rgba(64,91,208,.19);
+  border-radius:5px;
+  background:linear-gradient(180deg,#fff 0 15%,#edf2ff 15% 100%);
+  box-shadow:0 3px 7px rgba(37,56,149,.10);
+}
+.ojas-nav-service-thumb:after{
+  left:12px;top:16px;width:19px;height:17px;
+  border-radius:3px;
+  background:linear-gradient(135deg,#8195ff,#cbd7ff);
+  box-shadow:23px 0 0 -5px #b7c7ee,23px 7px 0 -5px #d4def3,0 22px 0 -7px #405bd0;
+}
+.ojas-nav-service-thumb i{left:12px;top:10px;width:11px;height:2px;background:#405bd0}
+.ojas-nav-service-thumb b{right:12px;bottom:10px;width:13px;height:3px;background:#c98b68}
+.ojas-nav-service-thumb em{left:37px;top:19px;width:10px;height:2px;background:#9aaee8}
+.thumb-web-development:after{background:linear-gradient(135deg,#8195ff,#cbd7ff);box-shadow:23px 0 0 -5px #b7c7ee,23px 7px 0 -5px #d4def3,0 22px 0 -7px #405bd0}
+.thumb-product-ui-ux:before{transform:rotate(-5deg);background:linear-gradient(180deg,#fff 0 15%,#f1edfb 15%)}
+.thumb-product-ui-ux:after{left:12px;top:16px;width:14px;height:17px;background:linear-gradient(135deg,#d2c6ef,#eee8fa);box-shadow:18px -1px 0 -2px #c0d0f1,18px 8px 0 -2px #dce6ff,0 22px 0 -7px #c28d71}
+.thumb-app-development:before{left:15px;top:6px;width:15px;height:36px;border-radius:5px;background:linear-gradient(180deg,#fff 0 12%,#e8efff 12%);box-shadow:19px 0 0 -1px #fff,19px 0 0 0 rgba(64,91,208,.2)}
+.thumb-app-development:after{left:19px;top:15px;width:7px;height:20px;background:linear-gradient(#8195ff,#c5d2f2);box-shadow:19px 0 0 #c5d2f2}
+.thumb-digital-growth:after{left:12px;top:28px;width:7px;height:10px;background:#c98b68;box-shadow:10px -6px 0 #8195ff,20px -13px 0 #405bd0,30px -20px 0 #a9b9e8}
+.thumb-ecommerce-cms:after{left:13px;top:15px;width:29px;height:18px;background:linear-gradient(135deg,#dce6ff,#a9b9e8);box-shadow:9px 14px 0 -6px #c98b68}
+.thumb-branding-identity:after{left:14px;top:15px;width:12px;height:12px;border-radius:50%;background:#c98b68;box-shadow:17px 0 0 #8195ff,8px 13px 0 #405bd0}
+.ojas-nav-service-label{line-height:1.35}
