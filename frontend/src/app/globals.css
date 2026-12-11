@@ -2402,3 +2402,46 @@ button,a,input,select,textarea{-webkit-tap-highlight-color:transparent}
   .ojas-about-values .value-card:hover h3{color:#253895}
   .ojas-about-values .value-card:hover p{color:#53658c}
 }
+
+
+/* Layered backing card for About principles — offset and raised on hover */
+.ojas-about-values .value-card{
+  isolation:isolate;
+  z-index:0;
+  overflow:visible;
+}
+.ojas-about-values .value-card:before{
+  content:"";
+  display:block;
+  position:absolute;
+  z-index:-1;
+  inset:9px -9px -8px 9px;
+  border:1px solid rgba(129,149,255,.18);
+  border-radius:14px;
+  background:linear-gradient(145deg,#e5ebf8 0%,#dce5f5 100%);
+  box-shadow:0 5px 12px rgba(37,56,149,.055);
+  opacity:1;
+  transform:translate(0,0);
+  transition:transform .34s cubic-bezier(.2,.7,.2,1),background .34s ease,border-color .34s ease,box-shadow .34s ease;
+  pointer-events:none;
+}
+.ojas-about-values .value-card:after{
+  z-index:1;
+}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+  .ojas-about-values .value-card:hover{
+    z-index:2;
+    transform:translateY(-3px);
+  }
+  .ojas-about-values .value-card:hover:before{
+    display:block;
+    opacity:1;
+    transform:translate(-7px,-10px);
+    border-color:rgba(129,149,255,.42);
+    background:linear-gradient(145deg,#dce6ff 0%,#e9efff 100%);
+    box-shadow:0 10px 22px rgba(37,56,149,.11);
+  }
+}
+@media(max-width:600px){
+  .ojas-about-values .value-card:before{inset:7px -6px -6px 6px}
+}
