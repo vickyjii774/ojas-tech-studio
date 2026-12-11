@@ -2663,3 +2663,105 @@ button,a,input,select,textarea{-webkit-tap-highlight-color:transparent}
 .ojas-anvaya-header .ojas-nav-services-menu>a:not(.ojas-nav-all-services) .ojas-nav-service-thumb{
   margin-left:2px;
 }
+
+
+/* Service catalogue cards — full image-led cards inspired by the reference */
+.ojas-services-list-section{background:linear-gradient(180deg,#f8faff 0%,#fff 35%,#f7f9ff 100%)}
+.ojas-services-list-intro{margin-bottom:22px}
+.ojas-services-list{
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:26px;
+  border:0;
+}
+.ojas-service-detail.ojas-service-card{
+  display:flex;
+  flex-direction:column;
+  padding:12px;
+  border:1px solid #e3e9f8;
+  border-radius:20px;
+  background:#fff;
+  box-shadow:0 8px 26px rgba(37,56,149,.055),inset 0 1px 0 #fff;
+  transition:transform .32s ease,border-color .32s ease,box-shadow .32s ease;
+}
+.ojas-service-detail.ojas-service-card:hover{
+  transform:translateY(-5px);
+  border-color:rgba(64,91,208,.30);
+  box-shadow:0 18px 40px rgba(37,56,149,.11),inset 0 1px 0 #fff;
+}
+.ojas-service-card .ojas-service-detail-visual{
+  height:260px;
+  flex:none;
+  border-radius:13px;
+  background:
+    radial-gradient(circle at 80% 15%,rgba(201,139,104,.13),transparent 30%),
+    linear-gradient(145deg,#e4ebff 0%,#dce6ff 55%,#f3f6ff 100%);
+}
+.ojas-service-card .ojas-detail-grid{opacity:.28}
+.ojas-service-card .ojas-detail-orbit{border-color:rgba(64,91,208,.17)}
+.ojas-service-card .ojas-detail-device{
+  box-shadow:0 22px 48px rgba(37,56,149,.14);
+}
+.ojas-service-card .ojas-detail-visual-caption{
+  left:18px;bottom:15px;
+  padding:6px 9px;
+  border:1px solid rgba(255,255,255,.72);
+  border-radius:6px;
+  background:rgba(255,255,255,.56);
+  color:#52669e;
+  backdrop-filter:blur(8px);
+}
+.ojas-service-card .ojas-service-detail-copy{
+  display:flex;
+  flex:1;
+  flex-direction:column;
+  align-items:flex-start;
+  padding:22px 14px 15px;
+}
+.ojas-service-card .ojas-service-card-meta{
+  display:flex;
+  width:100%;
+  align-items:center;
+  justify-content:space-between;
+  margin-bottom:13px;
+}
+.ojas-service-card .ojas-service-card-meta span:first-child{
+  color:#405bd0;
+  font:800 11px ui-monospace,monospace;
+  letter-spacing:.12em;
+}
+.ojas-service-card .ojas-service-card-meta span:last-child{
+  color:#9aa5bd;
+  font:700 9px var(--body);
+  letter-spacing:.14em;
+}
+.ojas-service-card .ojas-service-detail-copy h2{
+  margin:0 0 10px;
+  color:#17265f;
+  font-size:clamp(23px,2.5vw,30px);
+}
+.ojas-service-card .ojas-service-detail-lead{
+  max-width:480px;
+  margin:0 0 20px;
+  color:#687590;
+  font-size:13px;
+  font-weight:400;
+  line-height:1.8;
+}
+.ojas-service-card .ojas-service-learn{
+  gap:9px;
+  margin-top:auto;
+  padding:10px 0 2px;
+  color:#405bd0;
+  font-size:12px;
+}
+.ojas-service-card .ojas-service-learn svg{transition:transform .25s ease}
+.ojas-service-card .ojas-service-learn:hover svg{transform:translate(3px,-3px)}
+@media(max-width:650px){
+  .ojas-services-list{grid-template-columns:1fr;gap:18px}
+  .ojas-service-card .ojas-service-detail-visual{height:225px}
+  .ojas-service-card .ojas-service-detail-copy{padding:19px 10px 12px}
+}
+@media(prefers-reduced-motion:reduce){
+  .ojas-service-detail.ojas-service-card,.ojas-service-card .ojas-service-learn svg{transition:none}
+  .ojas-service-detail.ojas-service-card:hover{transform:none}
+}
