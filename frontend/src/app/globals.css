@@ -5707,3 +5707,39 @@ html{zoom:.9}
 /* Align the mission/plan/future icon beside its eyebrow label */
 .ojas-about-direction-icon{display:inline-grid;vertical-align:middle;margin:0 11px 0 0}
 .ojas-about-direction-card>small{display:inline-block;vertical-align:middle}
+
+
+/* Team page refinements: compact hero, animated profile cards and clear metadata */
+.ojas-team-hero{padding-top:28px!important;padding-bottom:52px!important}
+.ojas-team-back{margin-bottom:38px!important}
+.ojas-team-hero-label{margin-top:0}
+.ojas-team-hero .eyebrow{display:inline-block}
+.ojas-team-hero h1{margin-top:15px}
+.ojas-team-card{position:relative;isolation:isolate;overflow:hidden;border-color:#dce5ff;box-shadow:0 12px 32px rgba(31,54,128,.07);transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s,border-color .3s}
+.ojas-team-card:before{content:"";position:absolute;z-index:-1;inset:-1px;background:radial-gradient(circle at 85% 12%,rgba(112,145,255,.23),transparent 34%),linear-gradient(135deg,rgba(255,255,255,.5),transparent 60%);opacity:.65;pointer-events:none}
+.ojas-team-card:after{content:"";position:absolute;z-index:3;top:0;left:-120%;width:65%;height:100%;background:linear-gradient(105deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-18deg);pointer-events:none}
+.ojas-team-card:hover{transform:translateY(-9px) rotate(-.45deg);border-color:#9db5ff;box-shadow:0 24px 55px rgba(45,74,170,.18),0 0 24px rgba(106,139,255,.13)}
+.ojas-team-card:hover:after{animation:ojasTeamCardShine .8s ease forwards}
+.ojas-team-card:nth-child(even):hover{transform:translateY(-9px) rotate(.45deg)}
+@keyframes ojasTeamCardShine{to{left:150%}}
+.ojas-team-avatar{position:relative;overflow:hidden}
+.ojas-team-avatar:before,.ojas-team-avatar:after{content:"";position:absolute;border:1px solid rgba(255,255,255,.58);border-radius:50%;pointer-events:none}
+.ojas-team-avatar:before{width:190px;height:190px;right:-54px;top:-74px;box-shadow:0 0 0 15px rgba(255,255,255,.12),0 0 45px rgba(255,255,255,.45);transition:transform .55s ease}
+.ojas-team-avatar:after{width:95px;height:95px;left:-32px;bottom:-42px;background:rgba(255,255,255,.13);filter:blur(1px)}
+.ojas-team-avatar>span{position:relative;z-index:1;text-shadow:0 8px 25px rgba(38,57,125,.12);transition:transform .4s}
+.ojas-team-avatar>i{position:absolute;right:18%;top:20%;width:9px;height:9px;border-radius:50%;background:#fff;box-shadow:0 0 12px 5px rgba(255,255,255,.8),0 0 32px 12px rgba(255,255,255,.45);animation:ojasTeamGlow 3s ease-in-out infinite}
+.ojas-team-card:hover .ojas-team-avatar:before{transform:scale(1.2) rotate(18deg)}
+.ojas-team-card:hover .ojas-team-avatar>span{transform:scale(1.07) translateY(-3px)}
+@keyframes ojasTeamGlow{0%,100%{opacity:.55;transform:scale(.8)}50%{opacity:1;transform:scale(1.25)}}
+.ojas-team-card-copy{padding:23px 23px 25px}
+.ojas-team-card-meta{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:13px}
+.ojas-team-card-meta>span{max-width:58%;color:#405bd0;font-size:10px;font-weight:850;letter-spacing:.08em;line-height:1.45;text-transform:uppercase}
+.ojas-team-card-meta>small{display:flex;align-items:flex-start;justify-content:flex-end;gap:5px;max-width:45%;color:#77839d;font-size:10px;line-height:1.4;text-align:right}
+.ojas-team-card-meta>small svg{flex:none;margin-top:1px}
+.ojas-team-card-copy h3{margin:0 0 12px;font-size:25px;letter-spacing:-.035em}
+.ojas-team-card-copy p{min-height:88px;margin:0 0 16px;color:#586783;font-size:14px;line-height:1.85}
+.ojas-team-socials{padding-top:13px;border-top:1px solid #edf1fc}
+@media(max-width:800px){.ojas-team-hero{padding-top:24px!important;padding-bottom:42px!important}.ojas-team-back{margin-bottom:30px!important}.ojas-team-card-copy p{min-height:0}}
+@media(max-width:650px){.ojas-team-hero{padding-top:18px!important;padding-bottom:34px!important}.ojas-team-back{margin-bottom:26px!important}.ojas-team-hero h1{margin-top:12px}.ojas-team-card-meta{gap:8px}.ojas-team-card-meta>span{font-size:9px}.ojas-team-card-meta>small{font-size:9px}.ojas-team-card-copy p{font-size:13px;line-height:1.8}}
+@media(hover:none){.ojas-team-card:after{display:none}}
+@media(prefers-reduced-motion:reduce){.ojas-team-card,.ojas-team-card:before,.ojas-team-card:after,.ojas-team-avatar:before,.ojas-team-avatar>span,.ojas-team-avatar>i{animation:none!important;transition:none!important}}
