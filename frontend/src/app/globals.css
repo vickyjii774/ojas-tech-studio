@@ -5820,3 +5820,22 @@ html{zoom:.9}
  .ojas-careers-openings-card{padding:27px 18px}
  .ojas-careers-bottom{padding:34px 0}
 }
+
+
+/* Careers value cards: inline icon/title, graphic accents and tactile hover motion */
+.ojas-careers-value-card{isolation:isolate;transition:transform .28s cubic-bezier(.2,.8,.2,1),box-shadow .28s,border-color .28s}
+.ojas-careers-value-card:before{content:"";position:absolute;z-index:-1;width:155px;height:155px;right:-68px;top:-76px;border:1px solid rgba(82,110,232,.16);border-radius:50%;box-shadow:0 0 0 13px rgba(82,110,232,.035),0 0 0 27px rgba(82,110,232,.025);transition:transform .45s,opacity .3s;opacity:.75}
+.ojas-careers-value-card:after{content:"✳";position:absolute;z-index:-1;right:22px;bottom:10px;color:rgba(82,110,232,.09);font-size:56px;line-height:1;transform:rotate(-15deg);transition:transform .45s,color .3s}
+.ojas-careers-value-heading{position:relative;z-index:1;display:flex;align-items:center;gap:13px;margin-bottom:14px}
+.ojas-careers-value-icon{flex:none;width:43px;height:43px;margin:0;border-radius:14px;box-shadow:0 7px 18px rgba(64,91,208,.1);transition:transform .35s,background .3s,box-shadow .3s}
+.ojas-careers-value-card h3{margin:0;font-size:clamp(18px,2vw,21px);transition:color .25s,transform .25s}
+.ojas-careers-value-card p{position:relative;z-index:1}
+.ojas-careers-value-card:hover{transform:translateY(-6px);animation:ojasCareersCardShake .42s ease-in-out;border-color:#9eb5ff;box-shadow:0 22px 46px rgba(37,56,149,.15),0 0 0 4px rgba(82,110,232,.055)}
+.ojas-careers-value-card:hover:before{transform:scale(1.16) rotate(18deg);opacity:1}
+.ojas-careers-value-card:hover:after{transform:rotate(35deg) scale(1.12);color:rgba(82,110,232,.16)}
+.ojas-careers-value-card:hover .ojas-careers-value-icon{transform:translateY(-3px) rotate(-9deg) scale(1.08);background:#e2eaff;box-shadow:0 10px 22px rgba(64,91,208,.18)}
+.ojas-careers-value-card:hover h3{color:#405bd0;transform:translateX(2px)}
+@keyframes ojasCareersCardShake{0%,100%{translate:0 0}20%{translate:-2px 0}40%{translate:2px 0}60%{translate:-1px 0}80%{translate:1px 0}}
+@media(hover:none){.ojas-careers-value-card:after{opacity:.7}}
+@media(max-width:600px){.ojas-careers-value-heading{gap:11px;margin-bottom:12px}.ojas-careers-value-icon{width:39px;height:39px}.ojas-careers-value-card h3{font-size:19px}}
+@media(prefers-reduced-motion:reduce){.ojas-careers-value-card,.ojas-careers-value-card:before,.ojas-careers-value-card:after,.ojas-careers-value-icon,.ojas-careers-value-card h3{animation:none!important;transition:none!important}}
