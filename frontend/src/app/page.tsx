@@ -36,41 +36,11 @@ export default async function Home(){
         <div className="hero-scroll-cue"><span/> SCROLL TO EXPLORE <b>↓</b></div>
       </Container>
     </section>
-    <section className="strategy-section">
+    <section className="strategy-section strategy-quote-section">
       <Container>
-        <div className="strategy-intro">
-          <Reveal>
-            <span className="eyebrow"><i/> STRATEGY INTO SYSTEMS</span>
-            <h2>Strategy is only valuable <em>when it moves something.</em></h2>
-            <p>Nearly two decades at the intersection of business, marketing, and technology. Translating strategy into commercial systems that scale.</p>
-          </Reveal>
-        </div>
-        <div className="strategy-pillars">
-          <Reveal delay={.06}>
-            <article className="strategy-pillar">
-              <span className="strategy-number">01 / VENTURE STRATEGY</span>
-              <h3>Build<br/><em>Businesses.</em></h3>
-              <p>From positioning and go-to-market to commercial systems that turn a concept into an operating venture.</p>
-              <div className="strategy-tags"><span>Positioning</span><span>GTM</span><span>Commercial Systems</span></div>
-            </article>
-          </Reveal>
-          <Reveal delay={.14}>
-            <article className="strategy-pillar">
-              <span className="strategy-number">02 / PERFORMANCE</span>
-              <h3>Engineer<br/><em>Growth.</em></h3>
-              <p>Performance marketing, search, analytics and conversion systems focused on meaningful business outcomes.</p>
-              <div className="strategy-tags"><span>Search &amp; PPC</span><span>Analytics</span><span>Attribution</span></div>
-            </article>
-          </Reveal>
-          <Reveal delay={.22}>
-            <article className="strategy-pillar">
-              <span className="strategy-number">03 / AUTOMATION</span>
-              <h3>Apply<br/><em>AI.</em></h3>
-              <p>Agentic workflows and automation that help teams deliver more efficiently, consistently and intelligently.</p>
-              <div className="strategy-tags"><span>Autonomous Agents</span><span>Workflows</span><span>Intelligence</span></div>
-            </article>
-          </Reveal>
-        </div>
+        <Reveal>
+          <h2 className="strategy-quote">Strategy is only valuable <em>when it moves something.</em></h2>
+        </Reveal>
       </Container>
     </section>
     <section className="intro-section">
