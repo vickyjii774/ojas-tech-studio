@@ -38,10 +38,20 @@ export default async function WorkDetail({params}:{params:Promise<{slug:string}>
     <section className="ojas-case-detail-hero">
       <Container>
         <Link href="/work" className="ojas-case-back"><ArrowLeft size={15}/> BACK TO WORK</Link>
-        <span className="eyebrow">{p.category||"CONCEPT PROJECT / WEB DESIGN"}</span>
-        <h1>{p.title}</h1>
-        <p>{p.description}</p>
-        {p.projectUrl&&<a className="button" href={p.projectUrl} target="_blank" rel="noreferrer">VISIT LIVE WEBSITE <ExternalLink size={16}/></a>}
+        <div className="ojas-case-hero-layout">
+          <div className="ojas-case-hero-copy">
+            <span className="eyebrow">{p.category||"CONCEPT PROJECT / WEB DESIGN"}</span>
+            <h1>{p.title}</h1>
+            <p>{p.description}</p>
+            {p.projectUrl&&<a className="button" href={p.projectUrl} target="_blank" rel="noreferrer">VISIT LIVE WEBSITE <ExternalLink size={16}/></a>}
+          </div>
+          <div className="ojas-case-motion" aria-hidden="true">
+            <span className="ojas-case-motion-orbit ojas-case-motion-orbit-one"/>
+            <span className="ojas-case-motion-orbit ojas-case-motion-orbit-two"/>
+            <span className="ojas-case-motion-core"><i/></span>
+            <span className="ojas-case-motion-spark">✳</span>
+          </div>
+        </div>
       </Container>
     </section>
 
