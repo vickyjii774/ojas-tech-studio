@@ -60,3 +60,21 @@
 @keyframes marqueeRun{to{transform:translateX(-50%)}}
 @media(max-width:650px){.art-ring{width:330px;height:140px}.ring-three{width:350px;height:160px}.hero-scroll-cue{margin-top:0}.intro-marquee{margin-top:42px}.marquee-track span{font-size:11px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.marquee-track{animation:none}}
+
+
+/* Shared motion language for the existing inner-page layouts */
+.page-hero{position:relative;overflow:hidden}
+.page-hero:after{content:"✳";position:absolute;right:7%;top:-.24em;font-size:clamp(180px,28vw,360px);line-height:1;color:#25389508;pointer-events:none;animation:sparkRotate 55s linear infinite}
+.page-hero .container-shell{position:relative;z-index:1}
+.page-hero .eyebrow{display:inline-block;animation:pageRise .65s both}
+.page-hero h1{animation:pageRise .85s .08s both}
+.page-hero p{animation:pageRise .85s .18s both}
+.service-row,.value-card,.contact-info,.contact-form,.empty-card{animation:pageRise .75s both}
+.service-row{transition:padding .35s,background .35s}
+.service-row:hover{padding-left:12px;background:linear-gradient(90deg,#f5f7fc,transparent)}
+.value-card{transition:transform .4s,box-shadow .4s}
+.value-card:hover{transform:translateY(-5px);box-shadow:0 18px 40px #1e326012}
+.contact-form input:focus,.contact-form select:focus,.contact-form textarea:focus{outline:0;border-color:var(--blue2);box-shadow:0 0 0 3px #526ee81c;transition:box-shadow .2s,border-color .2s}
+.contact-form button{transition:transform .25s,box-shadow .25s}
+.contact-form button:hover{transform:translateY(-3px);box-shadow:0 12px 28px #25389530}
+@keyframes pageRise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
