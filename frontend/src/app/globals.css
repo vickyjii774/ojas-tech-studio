@@ -4051,22 +4051,16 @@ button,a,input,select,textarea{-webkit-tap-highlight-color:transparent}
   box-shadow:0 20px 55px rgba(24,39,91,.14);
   backdrop-filter:blur(16px);
 }
-.hero-quote-card>span{
-  display:block;
-  margin-bottom:9px;
-  color:#75809a;
-  font-size:9px;
-  font-weight:800;
-  letter-spacing:.17em;
-}
 .hero-quote-card p{
   margin:0;
-  color:#172653;
-  font:750 clamp(20px,3vw,32px)/1.2 var(--head);
-  letter-spacing:-.05em;
+  color:#d52f3b;
+  font:900 italic clamp(22px,3.2vw,36px)/1.18 var(--head);
+  letter-spacing:-.065em;
   text-align:center;
+  transform:rotate(-2deg);
+  text-shadow:0 1px 0 rgba(140,20,30,.08);
 }
-.hero-quote-card em{color:#405bd0;font-style:normal}
+.hero-quote-card em{color:#d52f3b;font-style:inherit}
 .intro-section{padding-top:150px}
 @media(max-width:650px){
   .hero-about-bridge .hero-quote-card{
@@ -4074,6 +4068,6 @@ button,a,input,select,textarea{-webkit-tap-highlight-color:transparent}
     margin-top:-38px;
     padding:19px 18px 20px;
   }
-  .hero-quote-card p{font-size:21px;text-align:left}
+  .hero-quote-card p{font-size:23px;text-align:left;transform:rotate(-1.5deg)}
   .intro-section{padding-top:115px}
 }
