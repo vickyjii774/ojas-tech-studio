@@ -29,6 +29,13 @@ async function bootstrap() {
   server.use("/api/public", rateLimit({ windowMs: 15 * 60 * 1000, limit: 100 }), publicRoutes);
   server.use("/api/admin/upload", uploadRoutes);
   server.use("/api/admin", adminRoutes);
+  server.use((error: any, _request: any, response: any, _next: any) => {
+    console.error(error);
+    if (error?.name === "ZodError") {
+      return response.status(400).json({ message: "Invalid input", issues: error.issues });
+    }
+    return response.status(500).json({ message: "Internal server error" });
+  });
 
   const port = Number(process.env.PORT || 5000);
   await app.listen(port, "0.0.0.0");
