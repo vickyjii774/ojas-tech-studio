@@ -16,8 +16,8 @@ export default function TeamPage(){
   return <>
     <section className="page-hero ojas-team-hero">
       <Container>
-        <Link href="/about" className="ojas-team-back"><ArrowLeft size={15}/> ABOUT OJAS</Link>
-        <span className="eyebrow">THE PEOPLE BEHIND THE WORK</span>
+        <Link href="/about" className="ojas-team-back"><ArrowLeft size={15}/> BACK TO ABOUT</Link>
+        <div className="ojas-team-hero-label"><span className="eyebrow">THE PEOPLE BEHIND THE WORK</span></div>
         <h1>Meet the minds<br/><span>behind Ojas.</span></h1>
         <p>Good work comes from different perspectives working toward the same purpose. Get to know the people who make the studio what it is.</p>
       </Container>
@@ -28,13 +28,12 @@ export default function TeamPage(){
           <div><span className="eyebrow">OUR PEOPLE</span><h2>People make<br/><em>the difference.</em></h2></div>
           <p>We value curiosity, care and collaboration. Every profile shares a role, location and introduction to the work they do.</p>
         </div>
-        <div className="ojas-team-demo-note"><strong>DEMO PROFILES</strong><span>These four profiles are fictional examples to preview the team layout. Names, roles, locations and biographies must be replaced with confirmed team information.</span></div>
+        <div className="ojas-team-demo-note"><strong>DEMO TEAM</strong><span>These are fictional sample profiles for design preview only. Replace them with verified team details before publishing.</span></div>
         <div className="ojas-team-grid">
           {teamMembers.map(person=><article className="ojas-team-card" key={person.name}>
-            <div className={`ojas-team-photo ojas-team-avatar ojas-team-avatar-${person.tone}`}><span>{person.initials}</span><small>SAMPLE PROFILE</small></div>
+            <div className={`ojas-team-photo ojas-team-avatar ojas-team-avatar-${person.tone}`}><span>{person.initials}</span><i aria-hidden="true"/></div>
             <div className="ojas-team-card-copy">
-              <span>{person.role}</span><h3>{person.name}</h3><p>{person.bio}</p>
-              <small><MapPin size={14}/>{person.location}</small>
+              <div className="ojas-team-card-meta"><span>{person.role}</span><small><MapPin size={13}/>{person.location}</small></div><h3>{person.name}</h3><p>{person.bio}</p>
               <div className="ojas-team-socials">
                 <a href="https://www.linkedin.com/" target="_blank" rel="noreferrer" aria-label="LinkedIn (demo link)"><Linkedin size={16}/></a>
                 <a href="https://www.instagram.com/" target="_blank" rel="noreferrer" aria-label="Instagram (demo link)"><Instagram size={16}/></a>
