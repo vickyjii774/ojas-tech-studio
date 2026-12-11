@@ -1769,3 +1769,85 @@ button,a,input,select,textarea{-webkit-tap-highlight-color:transparent}
 @media(prefers-reduced-motion:reduce){
   .ojas-about-hero,.ojas-about-hero:before,.ojas-about-hero:after{animation:none!important}
 }
+
+
+/* Ojas About page — cohesive, vibrant blue theme across all sections */
+.ojas-about-content{
+  position:relative;
+  overflow:hidden;
+  background:linear-gradient(135deg,#f8faff 0%,#edf2ff 52%,#f4f6ff 100%);
+}
+.ojas-about-content:before{
+  content:"";
+  position:absolute;
+  width:420px;height:420px;
+  left:-260px;bottom:-260px;
+  border:1px solid rgba(64,91,208,.12);
+  border-radius:50%;
+  box-shadow:0 0 0 32px rgba(129,149,255,.035),0 0 0 68px rgba(64,91,208,.025);
+  pointer-events:none;
+}
+.ojas-about-content .container-shell{position:relative;z-index:1}
+.ojas-about-content .eyebrow{color:#405bd0}
+.ojas-about-content .section-heading h2,
+.ojas-about-content h2{color:#17265f}
+.ojas-about-content .rich-copy p{
+  color:#526184;
+  font-size:15px;
+  line-height:1.95;
+}
+.ojas-about-values{
+  background:
+    radial-gradient(ellipse at 90% 10%,rgba(129,149,255,.18),transparent 32%),
+    linear-gradient(145deg,#e5ecff 0%,#dce6ff 48%,#eef2ff 100%);
+}
+.ojas-about-values .section-heading .eyebrow{color:#405bd0}
+.ojas-about-values .section-heading h2{color:#17265f}
+.ojas-about-values .value-card{
+  border-color:rgba(64,91,208,.2);
+  background:linear-gradient(145deg,rgba(255,255,255,.98),rgba(241,245,255,.96));
+}
+.ojas-about-values .value-card:hover{
+  background:linear-gradient(145deg,#fff,#dce6ff);
+  border-color:rgba(64,91,208,.42);
+}
+.ojas-about-cta{
+  position:relative;
+  overflow:hidden;
+  background:
+    radial-gradient(circle at 88% 50%,rgba(129,149,255,.22),transparent 24%),
+    linear-gradient(120deg,#253895 0%,#314db5 55%,#405bd0 100%);
+}
+.ojas-about-cta:before{
+  content:"✳";
+  position:absolute;
+  right:7%;
+  top:50%;
+  transform:translateY(-50%);
+  color:rgba(255,255,255,.075);
+  font-size:clamp(180px,25vw,320px);
+  line-height:1;
+  animation:ojasAboutStarSpin 55s linear infinite;
+  pointer-events:none;
+}
+.ojas-about-cta .container-shell{position:relative;z-index:1}
+.ojas-about-cta h2{color:#fff}
+.ojas-about-cta h2 span{color:#b9ccff}
+.ojas-about-cta .button{
+  color:#253895;
+  background:#fff;
+  border:1px solid rgba(255,255,255,.7);
+  box-shadow:0 12px 30px rgba(9,22,80,.18);
+}
+.ojas-about-cta .button:hover{
+  color:#fff;
+  background:#526ee8;
+  border-color:#8195ff;
+}
+@media(max-width:650px){
+  .ojas-about-content .rich-copy p{font-size:14px}
+  .ojas-about-cta:before{right:-75px;font-size:210px}
+}
+@media(prefers-reduced-motion:reduce){
+  .ojas-about-cta:before{animation:none!important}
+}
