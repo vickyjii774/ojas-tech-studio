@@ -5166,3 +5166,60 @@ button,a,input,select,textarea{-webkit-tap-highlight-color:transparent}
   .ojas-mobile-nav-grid{gap:5px 6px}
   .ojas-mobile-nav-grid>.ojas-mobile-nav-link,.ojas-mobile-services-toggle{font-size:13px;padding:9px 6px!important}
 }
+
+
+/* Mobile nav tiles — light-blue outlined cards with left-aligned labels */
+@media(max-width:900px){
+  .ojas-mobile-nav-grid>.ojas-mobile-nav-link,
+  .ojas-mobile-service-accordion{
+    box-sizing:border-box;
+    min-height:48px;
+    border:1px solid #cbdcff!important;
+    border-radius:12px!important;
+    background:linear-gradient(145deg,rgba(255,255,255,.98),rgba(239,244,255,.92))!important;
+    box-shadow:0 3px 10px rgba(64,91,208,.055),inset 0 1px 0 rgba(255,255,255,.9);
+  }
+  .ojas-mobile-nav-grid>.ojas-mobile-nav-link{
+    justify-content:flex-start!important;
+    text-align:left;
+    padding:11px 12px!important;
+  }
+  .ojas-mobile-nav-grid>.ojas-mobile-nav-link svg{
+    width:15px;
+    height:15px;
+    margin-right:2px;
+  }
+  .ojas-mobile-service-accordion{
+    overflow:hidden;
+    align-self:start;
+  }
+  .ojas-mobile-services-toggle{
+    box-sizing:border-box;
+    min-height:48px;
+    padding:11px 12px!important;
+    border:0!important;
+    border-radius:11px!important;
+    background:transparent!important;
+    box-shadow:none!important;
+    justify-content:space-between!important;
+  }
+  .ojas-mobile-services-toggle>span{
+    justify-content:flex-start;
+    text-align:left;
+  }
+  .ojas-mobile-service-accordion:has(.ojas-mobile-service-links){
+    border-color:#a9c4ff!important;
+    box-shadow:0 5px 16px rgba(64,91,208,.10);
+  }
+  .ojas-mobile-service-links{
+    margin:0 10px 10px!important;
+    padding:7px 0 4px 9px!important;
+    border-top:1px solid #dce7ff;
+    border-left:2px solid #b7ccff!important;
+    background:transparent!important;
+  }
+  .ojas-mobile-service-links a{
+    justify-content:flex-start!important;
+    text-align:left;
+  }
+}
