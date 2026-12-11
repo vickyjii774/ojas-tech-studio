@@ -38,7 +38,6 @@ export default async function Home(){
     <div className="hero-about-bridge">
       <Container>
         <div className="hero-quote-card">
-          <span>OUR POINT OF VIEW</span>
           <p>Strategy is only valuable <em>when it moves something.</em></p>
         </div>
       </Container>
