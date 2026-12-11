@@ -4961,3 +4961,63 @@ button,a,input,select,textarea{-webkit-tap-highlight-color:transparent}
     font-size:clamp(15px,4.2vw,25px);
   }
 }
+
+
+/* Services navigation polish: clean labels, clear desktop hover and touch feedback */
+.ojas-anvaya-header .ojas-nav-services-menu>a:not(.ojas-nav-all-services){
+  grid-template-columns:minmax(0,1fr) 16px;
+  gap:12px;
+  min-height:56px;
+  padding:10px 13px;
+  color:#293b67;
+  border:1px solid transparent;
+  border-radius:11px;
+  background:transparent;
+  transition:background .2s ease,color .2s ease,border-color .2s ease,transform .2s ease,box-shadow .2s ease;
+}
+.ojas-nav-service-number{display:none!important}
+.ojas-anvaya-header .ojas-nav-services-menu>a:not(.ojas-nav-all-services):hover,
+.ojas-anvaya-header .ojas-nav-services-menu>a:not(.ojas-nav-all-services):focus-visible{
+  color:#253895;
+  border-color:rgba(64,91,208,.16);
+  background:linear-gradient(100deg,#edf2ff,#f8faff);
+  box-shadow:0 5px 14px rgba(37,56,149,.07);
+  transform:translateX(3px);
+  outline:none;
+}
+.ojas-anvaya-header .ojas-nav-services-menu>a:not(.ojas-nav-all-services) svg{
+  color:#7188d8;
+  transition:transform .2s ease,color .2s ease;
+}
+.ojas-anvaya-header .ojas-nav-services-menu>a:not(.ojas-nav-all-services):hover svg,
+.ojas-anvaya-header .ojas-nav-services-menu>a:not(.ojas-nav-all-services):focus-visible svg{
+  color:#253895;
+  transform:translate(2px,-2px);
+}
+.ojas-mobile-service-links a{
+  min-height:44px!important;
+  margin:3px 0;
+  padding:11px 13px!important;
+  border:1px solid transparent!important;
+  border-radius:10px!important;
+  color:#4d5b78!important;
+  font-weight:600;
+  transition:background .18s ease,color .18s ease,border-color .18s ease,transform .18s ease!important;
+  -webkit-tap-highlight-color:rgba(64,91,208,.12);
+}
+.ojas-mobile-service-links a:focus-visible,
+.ojas-mobile-service-links a:active{
+  background:#edf2ff!important;
+  border-color:rgba(64,91,208,.18)!important;
+  color:#253895!important;
+  transform:translateX(3px);
+  outline:none;
+}
+@media(hover:hover) and (pointer:fine){
+  .ojas-mobile-service-links a:hover{
+    background:#edf2ff!important;
+    border-color:rgba(64,91,208,.18)!important;
+    color:#253895!important;
+    transform:translateX(3px);
+  }
+}
