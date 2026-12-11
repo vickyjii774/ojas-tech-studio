@@ -18,7 +18,13 @@ const services = [
 ];
 
 export default function Contact() {
-  const [status, setStatus] = useState("");\n  const [settings, setSettings] = useState<Record<string,string>>({});\n  useEffect(() => { api<Record<string,string>>("/public/settings").then(setSettings).catch(() => undefined); }, []);\n  const contactEmail = settings.contactEmail || settings.inquiryEmail || settings.companyEmail || "hello@ojastechstudio.com";\n  const instagramUrl = settings.instagramUrl || "https://www.instagram.com/ojastechstudio/";\n  const facebookUrl = settings.facebookUrl || "https://www.facebook.com/";\n  const linkedinUrl = settings.linkedinUrl || "https://www.linkedin.com/";
+  const [status, setStatus] = useState("");
+  const [settings, setSettings] = useState<Record<string,string>>({});
+  useEffect(() => { api<Record<string,string>>("/public/settings").then(setSettings).catch(() => undefined); }, []);
+  const contactEmail = settings.contactEmail || settings.inquiryEmail || settings.companyEmail || "hello@ojastechstudio.com";
+  const instagramUrl = settings.instagramUrl || "https://www.instagram.com/ojastechstudio/";
+  const facebookUrl = settings.facebookUrl || "https://www.facebook.com/";
+  const linkedinUrl = settings.linkedinUrl || "https://www.linkedin.com/";
 
   async function submit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -55,11 +61,11 @@ export default function Contact() {
               </div>
               <div className="ojas-contact-direct">
                 <span><Mail size={14}/> WRITE TO US</span>
-                <a href="mailto:hello@ojastechstudio.com">{contactEmail} <ArrowUpRight size={16}/></a>
+                <a href={`mailto:${contactEmail}`}>{contactEmail} <ArrowUpRight size={16}/></a>
               </div>
               <div className="ojas-contact-direct">
                 <span><Instagram size={14}/> FOLLOW OUR WORK</span>
-                <a href="https://www.instagram.com/ojastechstudio/" target="_blank" rel="noreferrer">@ojastechstudio <ArrowUpRight size={16}/></a>
+                <a href={instagramUrl} target="_blank" rel="noreferrer">{settings.instagramHandle || "Instagram"} <ArrowUpRight size={16}/></a>
               </div>
             </aside>
 
