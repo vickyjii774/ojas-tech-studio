@@ -90,7 +90,7 @@ export default async function Home(){
               <SectionHeading light eyebrow="HOW WE WORK" title="From first thought to finished product." text="A clear, collaborative process that turns ambitious ideas into meaningful digital experiences."/>
             </div>
           </Reveal>
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+          <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
             {[
               {title:"Discover",copy:"We listen, ask the right questions and get to the heart of your goals, audience and challenges.",detail:"Research · Insights · Direction",icon:<><path d="M10.5 18a7.5 7.5 0 1 1 5.3-2.2"/><path d="m16 16 5 5"/><path d="M8 10h5M8 13h3"/></>},
               {title:"Define",copy:"We shape the strategy, priorities and roadmap so everyone knows what success looks like.",detail:"Strategy · Scope · Roadmap",icon:<><path d="M4 5.5h16M4 12h10M4 18.5h7"/><circle cx="18" cy="12" r="2"/><circle cx="14" cy="18.5" r="2"/></>},
