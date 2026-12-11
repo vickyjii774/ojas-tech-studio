@@ -41,10 +41,31 @@ export default async function Home(){
         <Reveal delay={.12}><div className="intro-marquee" aria-label="Design, develop, grow"><div className="marquee-track"><span>DESIGN WITH PURPOSE <i>✳</i> BUILD WITH CLARITY <i>✳</i> MAKE IT MATTER <i>✳</i> DESIGN WITH PURPOSE <i>✳</i> BUILD WITH CLARITY <i>✳</i> MAKE IT MATTER <i>✳</i></span></div></div></Reveal>
       </Container>
     </section>
-    <section className="services-section">
-      <Container><Reveal><SectionHeading eyebrow="WHAT WE DO" title="Digital services to help your business grow." text="We build websites, design user-friendly experiences, develop software and mobile apps, create online stores, and improve your digital marketing. One team, everything you need to grow online."/></Reveal>
-        <div className="service-grid service-grid-premium">{services.map((s,i)=><Reveal key={s.id} delay={i*.09}><Link href="/services" className="service-card service-card-premium"><div className="service-card-top"><span className="service-number">0{i+1} <i> / 06</i></span><span className="service-icon">{icons[i%icons.length]}</span></div><div className="service-card-copy"><h3>{s.title}</h3><p>{s.description}</p></div><div className="service-card-bottom"><span>EXPLORE SERVICE</span><span className="service-arrow"><ArrowUpRight size={19}/></span></div><span className="service-card-watermark">0{i+1}</span></Link></Reveal>)}</div><div className="services-section-footer"><span>HAVE A PROJECT IN MIND?</span><Link href="/contact">Let’s talk about it <ArrowUpRight size={17}/></Link></div>
-        {!services.length&&<p className="empty-note">Services are being prepared in the studio dashboard.</p>}
+    <section className="services-section ojas-services-section">
+      <Container>
+        <Reveal><SectionHeading eyebrow="OUR CAPABILITIES" title="From first idea to long-term growth." text="From first idea to long-term growth, we build the systems your brand needs to move forward."/></Reveal>
+        <div className="ojas-services-grid">
+          {[
+            {number:"01",title:"Web development",description:"Fast, scalable websites engineered to turn attention into meaningful action.",icon:icons[0],visual:"web"},
+            {number:"02",title:"Product & UI/UX",description:"Clear, intuitive digital experiences shaped around real people and real goals.",icon:icons[1],visual:"design"},
+            {number:"03",title:"App development",description:"Purpose-built mobile products that keep your business close to your customers.",icon:icons[3],visual:"app"},
+            {number:"04",title:"Digital growth",description:"Connected campaigns and brand systems designed to compound over time.",icon:icons[5],visual:"growth"},
+            {number:"05",title:"E-commerce & CMS",description:"Online stores and content systems you can run yourself, from first product to growing catalogue.",icon:icons[4],visual:"commerce"},
+            {number:"06",title:"Branding & identity",description:"A distinct, consistent identity so people recognise you everywhere they meet you.",icon:icons[2],visual:"brand"}
+          ].map((s,i)=><Reveal key={s.number} delay={i*.07}>
+            <Link href="/services" className={`ojas-service-card ojas-service-${s.visual}`}>
+              <div className="ojas-service-card-head"><span>{s.number}</span><ArrowUpRight size={19}/></div>
+              <div className="ojas-service-visual" aria-hidden="true">
+                <div className="ojas-service-visual-orbit orbit-a"/><div className="ojas-service-visual-orbit orbit-b"/>
+                <div className="ojas-service-visual-core">{s.icon}</div>
+                <span className="ojas-service-visual-label">{s.visual==="web"?"WEB / DIGITAL":s.visual==="design"?"THINK / DESIGN":s.visual==="app"?"MOBILE / PRODUCT":s.visual==="growth"?"REACH / GROW":s.visual==="commerce"?"SELL / MANAGE":"IDENTITY / SYSTEM"}</span>
+              </div>
+              <div className="ojas-service-card-copy"><h3>{s.title}</h3><p>{s.description}</p></div>
+              <div className="ojas-service-card-foot"><span>EXPLORE CAPABILITY</span><span className="ojas-service-card-arrow"><ArrowUpRight size={17}/></span></div>
+            </Link>
+          </Reveal>)}
+        </div>
+        <div className="services-section-footer"><span>HAVE A PROJECT IN MIND?</span><Link href="/contact">Let’s talk about it <ArrowUpRight size={17}/></Link></div>
       </Container>
     </section>
     <section className="work-section">
