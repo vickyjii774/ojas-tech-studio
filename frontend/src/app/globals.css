@@ -319,3 +319,22 @@
  .ojas-anvaya-header .mobile-toggle{display:block}
  .ojas-mobile-nav{top:74px}
 }
+
+
+/* Header final adjustment: no Home text link, rounded rectangular Let's Talk CTA */
+.ojas-anvaya-header .ojas-lets-talk{
+  border-radius:14px;
+  padding:15px 22px;
+}
+.ojas-anvaya-header .desktop-nav{
+  justify-content:flex-end;
+}
+.ojas-anvaya-header .desktop-nav a:last-child{
+  margin-right:2px;
+}
+.ojas-mobile-nav .ojas-mobile-lets-talk{
+  border-radius:12px;
+}
+@media(max-width:850px){
+  .ojas-anvaya-header .ojas-lets-talk{border-radius:12px;padding:13px 16px}
+}
