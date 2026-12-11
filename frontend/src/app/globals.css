@@ -3485,3 +3485,92 @@ button,a,input,select,textarea{-webkit-tap-highlight-color:transparent}
  .ojas-admin-editor-backdrop .ojas-admin-editor{width:100%;max-height:92dvh;padding:20px 17px calc(22px + env(safe-area-inset-bottom));border-radius:18px 18px 0 0;border-bottom:0;overflow-y:auto}
  .ojas-admin-editor-backdrop .ojas-admin-panel-head{top:-1px}
 }
+
+
+/* Admin content library: full-width desktop layout and contained project cards */
+.ojas-admin-workspace{
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  width:100%;
+  min-width:0;
+  gap:18px;
+}
+.ojas-admin-list-panel{
+  width:100%;
+  min-width:0;
+  padding:clamp(18px,2.2vw,30px);
+  overflow:hidden;
+}
+.ojas-admin-list-panel .ojas-admin-panel-head,
+.ojas-admin-search,
+.ojas-admin-records{
+  width:100%;
+  min-width:0;
+}
+.ojas-admin-records{gap:0}
+.ojas-admin-record{
+  display:grid;
+  grid-template-columns:minmax(120px,170px) minmax(0,1fr) auto;
+  align-items:center;
+  gap:clamp(14px,2vw,24px);
+  width:100%;
+  min-width:0;
+  padding:20px 0;
+}
+.ojas-admin-record-thumb{
+  width:100%;
+  height:104px;
+  min-width:0;
+  border-radius:10px;
+  flex:none;
+}
+.ojas-admin-record-thumb img{
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+.ojas-admin-record-copy{
+  min-width:0;
+  width:100%;
+}
+.ojas-admin-record-copy>b{
+  overflow:visible;
+  white-space:normal;
+  font-size:14px;
+  line-height:1.4;
+}
+.ojas-admin-record-copy p{
+  display:-webkit-box;
+  overflow:hidden;
+  white-space:normal;
+  overflow-wrap:anywhere;
+  -webkit-box-orient:vertical;
+  -webkit-line-clamp:3;
+  line-height:1.6;
+  font-size:12px;
+  text-overflow:clip;
+}
+.ojas-admin-record-copy>div{margin-top:8px;font-size:10px}
+.ojas-admin-record-actions{flex:0 0 auto;white-space:nowrap}
+.ojas-admin-record-actions button{min-height:36px;padding:8px 13px;font-size:11px}
+.ojas-admin-record select{max-width:100%;font-size:11px}
+@media(max-width:900px){
+  .ojas-admin-record{grid-template-columns:112px minmax(0,1fr) auto;gap:14px}
+  .ojas-admin-record-thumb{height:84px}
+}
+@media(max-width:700px){
+  .ojas-admin-list-panel{padding:17px}
+  .ojas-admin-record{grid-template-columns:76px minmax(0,1fr);align-items:start;gap:10px;padding:15px 0}
+  .ojas-admin-record-thumb{width:76px;height:70px;min-width:0}
+  .ojas-admin-record-copy>b{font-size:12px}
+  .ojas-admin-record-copy p{font-size:10px;-webkit-line-clamp:3}
+  .ojas-admin-record-actions{grid-column:2;justify-self:start;margin-top:-2px}
+  .ojas-admin-record-actions button{min-height:34px}
+  .ojas-admin-record select{grid-column:2;justify-self:start}
+}
+@media(max-width:380px){
+  .ojas-admin-list-panel{padding:13px}
+  .ojas-admin-record{grid-template-columns:64px minmax(0,1fr);gap:9px}
+  .ojas-admin-record-thumb{width:64px;height:62px}
+}
