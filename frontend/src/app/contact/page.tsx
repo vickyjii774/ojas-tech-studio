@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { ArrowUpRight, Facebook, Instagram, Mail, Phone } from "lucide-react";
 import Container from "@/components/Container";
 import { api } from "@/lib/api";
@@ -18,7 +18,7 @@ const services = [
 ];
 
 export default function Contact() {
-  const [status, setStatus] = useState("");
+  const [status, setStatus] = useState("");\n  const [settings, setSettings] = useState<Record<string,string>>({});\n  useEffect(() => { api<Record<string,string>>("/public/settings").then(setSettings).catch(() => undefined); }, []);\n  const contactEmail = settings.contactEmail || settings.inquiryEmail || settings.companyEmail || "hello@ojastechstudio.com";\n  const instagramUrl = settings.instagramUrl || "https://www.instagram.com/ojastechstudio/";\n  const facebookUrl = settings.facebookUrl || "https://www.facebook.com/";\n  const linkedinUrl = settings.linkedinUrl || "https://www.linkedin.com/";
 
   async function submit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -48,14 +48,14 @@ export default function Contact() {
               <p className="ojas-contact-aside-copy">A little context goes a long way. Share what you’re working on and our team will be in touch to explore the next steps.</p>
 
               <div className="ojas-contact-socials" aria-label="Contact and social links">
-                <a href="mailto:hello@ojastechstudio.com" aria-label="Email Ojas Tech Studio"><Mail size={19}/></a>
-                <a href="mailto:hello@ojastechstudio.com?subject=Arrange%20a%20call" aria-label="Arrange a phone call"><Phone size={19}/></a>
-                <a href="https://www.instagram.com/ojastechstudio/" target="_blank" rel="noreferrer" aria-label="Instagram"><Instagram size={19}/></a>
-                <a href="https://www.facebook.com/" target="_blank" rel="noreferrer" aria-label="Facebook"><Facebook size={19}/></a>
+                <a href={`mailto:${contactEmail}`} aria-label="Email Ojas Tech Studio"><Mail size={19}/></a>
+                <a href={`mailto:${contactEmail}?subject=Arrange%20a%20call`} aria-label="Arrange a phone call"><Phone size={19}/></a>
+                <a href={instagramUrl} target="_blank" rel="noreferrer" aria-label="Instagram"><Instagram size={19}/></a>
+                <a href={facebookUrl} target="_blank" rel="noreferrer" aria-label="Facebook"><Facebook size={19}/></a>
               </div>
               <div className="ojas-contact-direct">
                 <span><Mail size={14}/> WRITE TO US</span>
-                <a href="mailto:hello@ojastechstudio.com">hello@ojastechstudio.com <ArrowUpRight size={16}/></a>
+                <a href="mailto:hello@ojastechstudio.com">{contactEmail} <ArrowUpRight size={16}/></a>
               </div>
               <div className="ojas-contact-direct">
                 <span><Instagram size={14}/> FOLLOW OUR WORK</span>
