@@ -3415,3 +3415,60 @@ button,a,input,select,textarea{-webkit-tap-highlight-color:transparent}
 @media(max-width:1050px){.ojas-admin-shell{grid-template-columns:215px minmax(0,1fr)}.ojas-admin-metrics{grid-template-columns:repeat(3,1fr)}.ojas-admin-workspace{grid-template-columns:1fr}.ojas-admin-editor{max-width:none}.ojas-admin-sidebar{padding-inline:12px}}
 @media(max-width:700px){.ojas-admin-login{grid-template-columns:1fr}.ojas-login-art{min-height:220px}.ojas-login-mark{font-size:100px}.ojas-login-art p{margin-top:14px;font-size:8px}.ojas-login-orbit{width:240px}.ojas-login-card{padding:36px 0}.ojas-admin-shell{display:block}.ojas-admin-sidebar{position:relative;height:auto;padding:12px}.ojas-admin-brand{padding:5px 8px 15px}.ojas-admin-brand>span{font-size:29px}.ojas-admin-sidebar nav{display:flex;overflow-x:auto;padding-bottom:4px}.ojas-admin-sidebar nav button{flex:0 0 auto;width:auto;padding:10px;font-size:10px}.ojas-admin-sidebar nav button i{display:none}.ojas-admin-side-label,.ojas-admin-sidebar-bottom{display:none}.ojas-admin-header{height:60px;padding:0 16px}.ojas-admin-header-right a{font-size:0}.ojas-admin-content{padding:28px 15px 50px}.ojas-admin-welcome{align-items:flex-start}.ojas-admin-welcome h1{font-size:29px}.ojas-admin-welcome p{max-width:280px;font-size:11px;line-height:1.6}.ojas-admin-refresh{font-size:0;padding:9px}.ojas-admin-metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.ojas-admin-metrics article{padding:14px}.ojas-admin-metrics strong{font-size:25px}.ojas-admin-overview-grid{grid-template-columns:1fr}.ojas-admin-quick,.ojas-admin-note,.ojas-admin-list-panel,.ojas-admin-editor{padding:17px}.ojas-admin-quick-links{grid-template-columns:1fr}.ojas-admin-record{gap:8px}.ojas-admin-record-thumb{flex-basis:38px;width:38px;height:38px}.ojas-admin-record-actions button{padding:6px}.ojas-admin-record-copy p{max-width:170px}.ojas-admin-workspace{gap:12px}}
 @media(prefers-reduced-motion:reduce){.ojas-admin-primary,.ojas-admin-sidebar nav button{transition:none}}
+
+
+/* Admin dashboard refinements: metric label alignment and mobile usability */
+.ojas-admin-metric-heading{display:flex;align-items:center;gap:11px;min-width:0}
+.ojas-admin-metric-heading small{margin:0;color:#34415f;font-size:12px;font-weight:700;line-height:1.3}
+.ojas-admin-metrics article{padding:18px}
+.ojas-admin-metric-icon{flex:0 0 36px;width:36px;height:36px}
+@media(max-width:700px){
+  .ojas-admin-sidebar{padding:12px 10px 10px}
+  .ojas-admin-brand{padding:4px 8px 13px}
+  .ojas-admin-sidebar nav{gap:6px;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+  .ojas-admin-sidebar nav button{flex:0 0 auto;min-height:42px;white-space:nowrap;padding:10px 12px;font-size:11px;font-weight:700}
+  .ojas-admin-sidebar nav button svg{width:16px;height:16px;flex:0 0 16px}
+  .ojas-admin-sidebar-bottom{display:flex;align-items:center;justify-content:flex-end;margin-top:8px;padding-top:7px;border-top:1px solid #ffffff1b}
+  .ojas-admin-sidebar-bottom .ojas-admin-online{display:none}
+  .ojas-admin-sidebar-bottom button{width:auto;padding:8px 10px;font-size:11px}
+  .ojas-admin-header{position:sticky;top:0;z-index:30}
+  .ojas-admin-header-right{gap:10px}
+  .ojas-admin-content{padding:22px 13px 40px}
+  .ojas-admin-welcome{gap:10px;margin-bottom:20px}
+  .ojas-admin-welcome>div{min-width:0}
+  .ojas-admin-welcome h1{font-size:clamp(25px,7vw,31px)}
+  .ojas-admin-welcome p{max-width:100%;font-size:11px}
+  .ojas-admin-metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .ojas-admin-metrics article{padding:12px;min-height:122px}
+  .ojas-admin-metric-heading{gap:8px}
+  .ojas-admin-metric-heading small{font-size:11px}
+  .ojas-admin-metric-icon{flex-basis:32px;width:32px;height:32px}
+  .ojas-admin-metrics strong{margin-top:13px;font-size:24px}
+  .ojas-admin-metric-foot{font-size:9px}
+  .ojas-admin-overview-grid{gap:12px}
+  .ojas-admin-quick-links button{min-height:46px}
+  .ojas-admin-workspace{grid-template-columns:minmax(0,1fr)}
+  .ojas-admin-list-panel,.ojas-admin-editor{padding:14px}
+  .ojas-admin-panel-head{align-items:center}
+  .ojas-admin-panel-head h2{font-size:17px}
+  .ojas-admin-primary.compact{white-space:nowrap;padding:9px 10px}
+  .ojas-admin-search{margin:14px 0 10px}
+  .ojas-admin-record{align-items:flex-start;flex-wrap:wrap;padding:13px 0}
+  .ojas-admin-record-copy{flex:1 1 calc(100% - 52px);min-width:0}
+  .ojas-admin-record-copy p{max-width:100%;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+  .ojas-admin-record-actions{margin-left:46px}
+  .ojas-admin-record select{max-width:100%;margin-left:46px}
+  .ojas-admin-editor .ojas-admin-primary{width:100%;min-height:46px}
+  .ojas-admin-field input,.ojas-admin-field textarea{font-size:16px}
+  .ojas-admin-search input{font-size:16px}
+  .ojas-admin-record select{min-height:40px;font-size:13px}
+}
+@media(max-width:380px){
+  .ojas-admin-header>div:first-child span{font-size:8px}
+  .ojas-admin-header-right a{display:none}
+  .ojas-admin-metrics article{padding:10px}
+  .ojas-admin-metric-heading{gap:6px}
+  .ojas-admin-metric-heading small{font-size:10px}
+  .ojas-admin-metric-icon{flex-basis:29px;width:29px;height:29px}
+  .ojas-admin-metric-icon svg{width:15px;height:15px}
+}
