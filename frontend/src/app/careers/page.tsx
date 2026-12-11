@@ -42,8 +42,10 @@ export default function CareersPage() {
           </div>
           <div className="ojas-careers-values-grid">
             {values.map(({icon:Icon,title,text})=><article className="ojas-careers-value-card" key={title}>
-              <span className="ojas-careers-value-icon"><Icon size={21}/></span>
-              <h3>{title}</h3>
+              <div className="ojas-careers-value-heading flex items-center gap-3">
+                <span className="ojas-careers-value-icon"><Icon size={21}/></span>
+                <h3>{title}</h3>
+              </div>
               <p>{text}</p>
             </article>)}
           </div>
