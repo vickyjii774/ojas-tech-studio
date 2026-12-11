@@ -4234,10 +4234,11 @@ button,a,input,select,textarea{-webkit-tap-highlight-color:transparent}
 /* Lakeer-inspired mixed typography for the homepage strategy quote */
 @import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&display=swap');
 .hero-quote-card p{
-  font-family:var(--head);
-  font-style:normal;
-  font-weight:800;
-  letter-spacing:-.045em;
+  font-family:'Instrument Serif',Georgia,serif;
+  font-size:1.22em;
+  font-style:italic;
+  font-weight:400;
+  letter-spacing:-.035em;
   text-transform:none;
   transform:rotate(-1.2deg);
 }
@@ -4245,7 +4246,7 @@ button,a,input,select,textarea{-webkit-tap-highlight-color:transparent}
   display:inline-block;
   color:#d52f3b;
   font-family:'Instrument Serif',Georgia,serif;
-  font-size:1.22em;
+  font-size:1em;
   font-style:italic;
   font-weight:400;
   letter-spacing:-.035em;
