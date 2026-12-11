@@ -1356,3 +1356,12 @@ button,a,input,select,textarea{-webkit-tap-highlight-color:transparent}
     outline:none;
   }
 }
+
+
+/* Tighter spacing between desktop navigation items */
+.ojas-anvaya-header .desktop-nav{gap:8px}
+.ojas-anvaya-header .desktop-nav a{padding-left:14px;padding-right:14px}
+@media(max-width:850px){
+  .ojas-anvaya-header .desktop-nav{gap:4px}
+  .ojas-anvaya-header .desktop-nav a{padding-left:11px;padding-right:11px}
+}
