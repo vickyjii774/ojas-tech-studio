@@ -39,7 +39,7 @@ export default function Services() {
         <div className="ojas-breadcrumb"><Link href="/">Home</Link><span>/</span><span>Services</span></div>
         <div className="ojas-services-hero-grid">
           <div>
-            <span className="eyebrow"><i/> WHAT WE DO</span>
+            <span className="eyebrow" aria-hidden="true"></span>
             <h1>One studio for every <span>digital capability.</span></h1>
           </div>
           <div className="ojas-services-hero-aside">
@@ -53,7 +53,7 @@ export default function Services() {
 
     <section className="ojas-services-list-section">
       <Container>
-        <div className="ojas-services-list-intro"><span>OUR CAPABILITIES</span><p>Thoughtful strategy, considered design and dependable technology — connected under one roof.</p></div>
+        <div className="ojas-services-list-intro"></div>
         <div className="ojas-services-list">
           {services.map((service) => {
             const Icon = service.icon;
@@ -83,7 +83,7 @@ export default function Services() {
 
     <section className="ojas-service-finder-section">
       <Container>
-        <div className="ojas-service-finder-heading"><span className="eyebrow"><i/> FIND YOUR STARTING POINT</span><h2>Which service do <span>you need?</span></h2><p>Not sure where to start? Find the line that sounds like you.</p></div>
+        <div className="ojas-service-finder-heading"><span className="eyebrow" aria-hidden="true"></span><h2>Which service do <span>you need?</span></h2><p>Not sure where to start? Find the line that sounds like you.</p></div>
         <div className="ojas-service-finder-grid">
           {finder.map((item,index)=><Link href={`#${item.id}`} className="ojas-service-finder-item" key={item.id}><div className="ojas-finder-copy"><b>{item.prompt}</b><small>{item.service}</small></div><span className="ojas-finder-arrow"><ArrowUpRight size={17}/></span></Link>)}
         </div>
@@ -93,7 +93,7 @@ export default function Services() {
     <section className="ojas-services-faq-section">
       <Container>
         <div className="ojas-services-faq-grid">
-          <div className="ojas-services-faq-intro"><span className="eyebrow"><i/> GOOD TO KNOW</span><h2>A few things you might be <span>wondering.</span></h2><p>Quick answers about what we do and how we work.</p><Link href="/contact" className="button">Start a project <ArrowUpRight size={17}/></Link></div>
+          <div className="ojas-services-faq-intro"><span className="eyebrow" aria-hidden="true"></span><h2>A few things you might be <span>wondering.</span></h2><p>Quick answers about what we do and how we work.</p><Link href="/contact" className="button">Start a project <ArrowUpRight size={17}/></Link></div>
           <div className="ojas-services-faq-list">
             {faqs.map((faq,index)=><details className="ojas-services-faq" key={faq.q} open={index===0}><summary><span>{faq.q}</span><i/></summary><p>{faq.a}</p></details>)}
           </div>
