@@ -2063,3 +2063,74 @@ button,a,input,select,textarea{-webkit-tap-highlight-color:transparent}
   color:#fff;
   background:rgba(255,255,255,.14);
 }
+
+
+/* Final refinement: clean, believable cards for the About principles section */
+.ojas-about-values{
+  background:linear-gradient(135deg,#edf2fb 0%,#e4ebf8 52%,#f1f4fa 100%);
+}
+.ojas-about-values:before{
+  width:480px;height:480px;
+  right:-210px;top:-300px;
+  border-color:rgba(37,56,149,.08);
+  box-shadow:0 0 0 32px rgba(37,56,149,.025),0 0 0 70px rgba(37,56,149,.018);
+  animation:none!important;
+}
+.ojas-about-values:after{
+  width:340px;height:340px;
+  left:-210px;bottom:-230px;
+  background:radial-gradient(circle,rgba(129,149,255,.12),transparent 70%);
+}
+.ojas-about-values .values-grid{gap:22px}
+.ojas-about-values .value-card{
+  min-height:225px;
+  margin:0;
+  padding:28px 26px;
+  border:1px solid rgba(255,255,255,.16);
+  border-radius:13px;
+  background:linear-gradient(160deg,#2b417f 0%,#24366e 100%);
+  box-shadow:0 1px 2px rgba(18,31,76,.08),0 8px 18px rgba(18,31,76,.13);
+  transition:transform .22s ease,box-shadow .22s ease,background .22s ease;
+}
+.ojas-about-values .value-card:before{display:none}
+.ojas-about-values .value-card:after{
+  width:3px;
+  border-radius:13px 0 0 13px;
+  background:#91a9ed;
+  opacity:.85;
+}
+.ojas-about-values .value-card>span{
+  width:34px;height:34px;
+  border:1px solid rgba(226,235,255,.2);
+  border-radius:9px;
+  background:rgba(255,255,255,.09);
+  color:#dce6ff;
+  box-shadow:none;
+}
+.ojas-about-values .value-card h3{
+  margin:25px 0 9px;
+  color:#fff;
+  text-shadow:none;
+}
+.ojas-about-values .value-card p{
+  color:#d2dbf2;
+  line-height:1.75;
+}
+.ojas-about-values .value-card:hover{
+  transform:translateY(-4px);
+  border-color:rgba(220,230,255,.24);
+  background:linear-gradient(160deg,#304989 0%,#293d79 100%);
+  box-shadow:0 3px 7px rgba(18,31,76,.09),0 14px 25px rgba(18,31,76,.17);
+}
+.ojas-about-values .value-card:hover:before{display:none}
+.ojas-about-values .value-card:hover>span{
+  color:#fff;
+  background:rgba(255,255,255,.13);
+}
+@media(max-width:850px){
+  .ojas-about-values .values-grid{gap:16px}
+}
+@media(max-width:600px){
+  .ojas-about-values .values-grid{gap:14px;padding-right:0}
+  .ojas-about-values .value-card{min-height:190px;padding:23px}
+}
