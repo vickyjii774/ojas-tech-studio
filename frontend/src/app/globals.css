@@ -2899,3 +2899,113 @@ button,a,input,select,textarea{-webkit-tap-highlight-color:transparent}
   .ojas-service-finder-item,.ojas-service-finder-item:before,.ojas-service-finder-item:after,.ojas-finder-number,.ojas-finder-arrow{transition:none}
   .ojas-service-finder-item:hover{transform:none}
 }
+
+
+/* Services FAQ — editorial split layout with refined accordion rows */
+.ojas-services-faq-section{
+  position:relative;
+  overflow:hidden;
+  padding:112px 0 118px;
+  background:
+    radial-gradient(ellipse at 8% 12%,rgba(220,230,255,.72),transparent 34%),
+    linear-gradient(115deg,#f8faff 0%,#fff 52%,#f7f9ff 100%);
+}
+.ojas-services-faq-section:before{
+  content:"FAQ / OJAS";
+  position:absolute;
+  right:-18px;
+  top:38px;
+  color:rgba(37,56,149,.035);
+  font:800 clamp(65px,12vw,160px)/1 var(--head);
+  letter-spacing:-.09em;
+  pointer-events:none;
+}
+.ojas-services-faq-grid{
+  position:relative;
+  z-index:1;
+  grid-template-columns:minmax(250px,.78fr) minmax(0,1.22fr);
+  align-items:start;
+  gap:clamp(45px,8vw,112px);
+}
+.ojas-services-faq-intro{position:sticky;top:125px}
+.ojas-services-faq-intro h2{
+  max-width:430px;
+  margin:22px 0 17px;
+  color:#172653;
+  font:800 clamp(38px,4.5vw,58px)/1.08 var(--head);
+  letter-spacing:-.065em;
+}
+.ojas-services-faq-intro h2 span{color:#405bd0}
+.ojas-services-faq-intro>p{
+  max-width:330px;
+  margin:0 0 27px;
+  color:#75809a;
+  font-size:14px;
+  line-height:1.85;
+}
+.ojas-services-faq-intro .button{
+  min-height:48px;
+  padding:0 19px;
+  border-radius:7px;
+  box-shadow:0 9px 22px rgba(37,56,149,.14);
+}
+.ojas-services-faq-list{
+  border-top:1px solid rgba(64,91,208,.16);
+}
+.ojas-services-faq{
+  position:relative;
+  border-bottom:1px solid rgba(64,91,208,.16);
+  transition:background .25s ease;
+}
+.ojas-services-faq summary{
+  min-height:76px;
+  padding:20px 15px 20px 2px;
+  color:#24345f;
+  font-size:14px;
+  line-height:1.55;
+  transition:color .2s,padding .25s;
+}
+.ojas-services-faq summary:hover{color:#405bd0;padding-left:8px}
+.ojas-services-faq summary i{
+  width:30px;height:30px;flex-basis:30px;
+  border-color:#dbe3fb;
+  background:#f1f4ff;
+  transition:background .25s,border-color .25s,transform .25s;
+}
+.ojas-services-faq summary i:before,.ojas-services-faq summary i:after{
+  left:9px;top:14px;width:10px;background:#405bd0;
+}
+.ojas-services-faq[open]{
+  background:linear-gradient(100deg,rgba(237,242,255,.78),rgba(255,255,255,.22));
+}
+.ojas-services-faq[open] summary{color:#253895;padding-left:12px}
+.ojas-services-faq[open] summary i{
+  background:#405bd0;border-color:#405bd0;transform:rotate(180deg);
+}
+.ojas-services-faq[open] summary i:before,.ojas-services-faq[open] summary i:after{background:#fff}
+.ojas-services-faq>p{
+  max-width:590px;
+  margin:-2px 48px 25px 12px;
+  color:#6f7b96;
+  font-size:13px;
+  line-height:1.9;
+  animation:ojasFaqReveal .28s ease both;
+}
+@keyframes ojasFaqReveal{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:850px){
+  .ojas-services-faq-intro{position:relative;top:auto}
+  .ojas-services-faq-grid{grid-template-columns:1fr;gap:35px}
+  .ojas-services-faq-intro h2{max-width:560px}
+  .ojas-services-faq-intro>p{max-width:520px}
+}
+@media(max-width:650px){
+  .ojas-services-faq-section{padding:76px 0 82px}
+  .ojas-services-faq-section:before{top:20px;font-size:64px}
+  .ojas-services-faq-intro h2{font-size:clamp(37px,10vw,48px)}
+  .ojas-services-faq summary{min-height:68px;padding:17px 3px;font-size:13px}
+  .ojas-services-faq>p{margin:0 12px 20px;font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){
+  .ojas-services-faq,.ojas-services-faq summary,.ojas-services-faq summary i{transition:none}
+  .ojas-services-faq>p{animation:none}
+}
