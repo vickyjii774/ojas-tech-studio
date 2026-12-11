@@ -47,7 +47,8 @@ export default function Footer() {
           </button>
         </div>
 
-        <div className="ojas-footer-directory">
+        <div className="ojas-footer-nav-card">
+          <div className="ojas-footer-directory">
           <div className="ojas-footer-column">
             <h3>QUICK LINKS</h3>
             {quickLinks.map(([href, label]) => (
@@ -75,6 +76,7 @@ export default function Footer() {
             </Link>
           </div>
 
+          </div>
         </div>
 
         <div className="ojas-footer-bottom">
