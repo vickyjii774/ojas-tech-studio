@@ -4840,3 +4840,58 @@ button,a,input,select,textarea{-webkit-tap-highlight-color:transparent}
  .ojas-breadcrumb{margin-bottom:28px}
  .ojas-services-list-section,.ojas-service-finder-section,.ojas-services-faq-section{padding:48px 0}
 }
+
+
+/* Project cards — premium bordered tile with blue light, lift and shimmer */
+.ojas-case-card{
+  position:relative;
+  isolation:isolate;
+  border-radius:20px;
+  transition:transform .45s cubic-bezier(.2,.8,.2,1),border-color .35s,box-shadow .45s;
+}
+.ojas-case-card:before{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  inset:-1px;
+  border-radius:inherit;
+  background:linear-gradient(135deg,rgba(129,149,255,.24),transparent 38%,rgba(64,91,208,.12));
+  opacity:0;
+  transition:opacity .4s;
+  pointer-events:none;
+}
+.ojas-case-card:after{
+  content:"✳";
+  position:absolute;
+  z-index:2;
+  top:19px;
+  right:20px;
+  color:rgba(129,149,255,0);
+  font-size:22px;
+  transform:rotate(-35deg) scale(.6);
+  transition:transform .45s,color .35s;
+  pointer-events:none;
+}
+.ojas-case-card:hover:before{opacity:1}
+.ojas-case-card:hover:after{color:rgba(64,91,208,.78);transform:rotate(35deg) scale(1)}
+.ojas-case-card-main{display:block}
+.ojas-case-visual{height:clamp(245px,27vw,365px);border-radius:13px;box-shadow:none}
+.ojas-case-visual:after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(135deg,rgba(37,56,149,.02),rgba(37,56,149,.17));
+  opacity:0;
+  transition:opacity .45s;
+  pointer-events:none;
+}
+.ojas-case-card:hover .ojas-case-visual:after{opacity:1}
+.ojas-case-open{border-radius:7px;background:#fff;box-shadow:0 8px 24px rgba(12,24,73,.13)}
+.ojas-case-meta{padding-top:19px;padding-bottom:13px}
+.ojas-case-meta h3{transition:color .25s}
+.ojas-case-card:hover .ojas-case-meta h3{color:#405bd0}
+.ojas-case-meta p{max-width:520px}
+@media(max-width:650px){
+ .ojas-case-card{padding:9px}
+ .ojas-case-visual{height:260px}
+}
