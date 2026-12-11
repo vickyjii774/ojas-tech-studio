@@ -109,8 +109,9 @@ export default function Footer() {
         <div className="ojas-footer-bottom">
           <span>© {new Date().getFullYear()} Ojas Tech Studio. All rights reserved.</span>
           <div className="ojas-footer-legal">
-            <span>Designed &amp; developed in Nepal</span>
-            <span>DESIGN. DEVELOP. EXPERIENCE.</span>
+            <Link href="/privacy">Privacy Policy</Link>
+            <Link href="/terms">Terms of Engagement</Link>
+            <Link href="/accessibility">Accessibility</Link>
           </div>
         </div>
       </Container>
