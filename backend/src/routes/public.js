@@ -1,0 +1,8 @@
+import {Router} from "express";import {z} from "zod";import {prisma} from "../config/prisma.js";import {Resend} from "resend";
+const router=Router();
+router.get("/home",async(req,res,next)=>{try{const [services,projects]=await Promise.all([prisma.service.findMany({where:{published:true},orderBy:{order:"asc"}}),prisma.project.findMany({where:{published:true,featured:true},orderBy:{createdAt:"desc"},take:6})]);res.json({services,projects})}catch(e){next(e)}});
+router.get("/services",async(req,res,next)=>{try{res.json(await prisma.service.findMany({where:{published:true},orderBy:{order:"asc"}}))}catch(e){next(e)}});
+router.get("/projects",async(req,res,next)=>{try{res.json(await prisma.project.findMany({where:{published:true},orderBy:{createdAt:"desc"}}))}catch(e){next(e)}});
+router.get("/insights",async(req,res,next)=>{try{res.json(await prisma.insight.findMany({where:{published:true},orderBy:{publishedAt:"desc"}}))}catch(e){next(e)}});
+router.post("/inquiries",async(req,res,next)=>{try{const data=z.object({name:z.string().trim().min(2).max(100),email:z.string().email().max(254),service:z.string().min(2).max(100),message:z.string().trim().min(10).max(5000)}).parse(req.body);const inquiry=await prisma.inquiry.create({data});if(process.env.RESEND_API_KEY&&process.env.CONTACT_TO_EMAIL&&process.env.CONTACT_FROM_EMAIL){const mailer=new Resend(process.env.RESEND_API_KEY);await mailer.emails.send({from:process.env.CONTACT_FROM_EMAIL,to:process.env.CONTACT_TO_EMAIL,replyTo:data.email,subject:"New Ojas enquiry: "+data.name,text:"Name: "+data.name+"\nEmail: "+data.email+"\nService: "+data.service+"\n\n"+data.message})}res.status(201).json({ok:true,id:inquiry.id,message:"Enquiry received"})}catch(e){next(e)}});
+export default router;
