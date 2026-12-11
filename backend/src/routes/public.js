@@ -1,5 +1,7 @@
 import {Router} from "express";import {z} from "zod";import {Resend} from "resend";import {readStore,writeStore,makeId,timestamp} from "../db.js";
 const router=Router();const newest=(a,b)=>String(b.createdAt||b.publishedAt||"").localeCompare(String(a.createdAt||a.publishedAt||""));
+router.get("/settings",async(req,res,next)=>{try{const db=await readStore();const settings=Object.fromEntries(db.siteSettings.map(x=>[x.key,x.value]));res.json(settings)}catch(e){next(e)}});
+router.get("/team",async(req,res,next)=>{try{const db=await readStore();res.json(db.team.filter(x=>x.published!==false).sort((a,b)=>(a.order||0)-(b.order||0)))}catch(e){next(e)}});
 router.get("/home",async(req,res,next)=>{try{const db=await readStore();res.json({services:db.services.filter(x=>x.published!==false).sort((a,b)=>(a.order||0)-(b.order||0)),projects:db.projects.filter(x=>x.published!==false&&x.featured===true).sort(newest).slice(0,6)})}catch(e){next(e)}});
 router.get("/services",async(req,res,next)=>{try{const db=await readStore();res.json(db.services.filter(x=>x.published!==false).sort((a,b)=>(a.order||0)-(b.order||0)))}catch(e){next(e)}});
 router.get("/projects",async(req,res,next)=>{try{const db=await readStore();res.json(db.projects.filter(x=>x.published!==false).sort(newest))}catch(e){next(e)}});
