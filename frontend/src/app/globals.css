@@ -5570,10 +5570,5 @@ button,a,input,select,textarea{-webkit-tap-highlight-color:transparent}
 }
 
 
-/* Keep the desktop site at a consistent 90% visual scale; preserve native mobile sizing */
-@media(min-width:651px){
-  html{zoom:.9}
-}
-@media(max-width:650px){
-  html{zoom:1}
-}
+/* Keep the entire site at a consistent 90% visual scale on desktop and mobile */
+html{zoom:.9}
