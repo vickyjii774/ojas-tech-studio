@@ -1,5 +1,5 @@
 import Link from "next/link";
-import {ArrowRight,ArrowUpRight,Code2,Layers3,MonitorSmartphone,MousePointer2,Sparkles} from "lucide-react";
+import {ArrowRight,ArrowUpRight,Code2,Globe2,Palette,Smartphone,ShoppingBag,TrendingUp} from "lucide-react";
 import Container from "@/components/Container";
 import SectionHeading from "@/components/SectionHeading";
 import {Reveal,HeroMotion,Drift,KineticWord} from "@/components/Motion";
@@ -10,7 +10,7 @@ async function getContent(){try{return await api<{services:Item[];projects:Item[
 
 export default async function Home(){
   const {services,projects}=await getContent();
-  const icons=[<MonitorSmartphone key="1"/>,<MousePointer2 key="2"/>,<Code2 key="3"/>,<Layers3 key="4"/>,<Sparkles key="5"/>];
+  const icons=[<Globe2 key="1"/>,<Palette key="2"/>,<Code2 key="3"/>,<Smartphone key="4"/>,<ShoppingBag key="5"/>,<TrendingUp key="6"/>];
   return <>
     <section className="hero">
       <Container>
@@ -43,7 +43,7 @@ export default async function Home(){
     </section>
     <section className="services-section">
       <Container><Reveal><SectionHeading eyebrow="WHAT WE DO" title="Digital services to help your business grow." text="We build websites, design user-friendly experiences, develop software and mobile apps, create online stores, and improve your digital marketing. One team, everything you need to grow online."/></Reveal>
-        <div className="service-grid">{services.map((s,i)=><Reveal key={s.id} delay={i*.07}><Link href="/services" className="service-card"><div className="service-card-top"><span>0{i+1}</span><span className="service-icon">{icons[i%icons.length]}</span></div><h3>{s.title}</h3><p>{s.description}</p><span className="service-arrow"><ArrowUpRight/></span><span className="service-card-index">0{i+1}</span></Link></Reveal>)}</div>
+        <div className="service-grid service-grid-premium">{services.map((s,i)=><Reveal key={s.id} delay={i*.09}><Link href="/services" className="service-card service-card-premium"><div className="service-card-top"><span className="service-number">0{i+1} <i> / 06</i></span><span className="service-icon">{icons[i%icons.length]}</span></div><div className="service-card-copy"><h3>{s.title}</h3><p>{s.description}</p></div><div className="service-card-bottom"><span>EXPLORE SERVICE</span><span className="service-arrow"><ArrowUpRight size={19}/></span></div><span className="service-card-watermark">0{i+1}</span></Link></Reveal>)}</div><div className="services-section-footer"><span>HAVE A PROJECT IN MIND?</span><Link href="/contact">Let’s talk about it <ArrowUpRight size={17}/></Link></div>
         {!services.length&&<p className="empty-note">Services are being prepared in the studio dashboard.</p>}
       </Container>
     </section>
