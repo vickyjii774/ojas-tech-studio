@@ -4916,3 +4916,35 @@ button,a,input,select,textarea{-webkit-tap-highlight-color:transparent}
     font-size:clamp(30px,8vw,42px);
   }
 }
+
+
+/* Services hero — trim excess gradient background around the content */
+.ojas-services-hero{
+  padding-top:18px;
+  padding-bottom:40px;
+}
+.ojas-services-hero .ojas-breadcrumb{
+  margin-bottom:30px;
+}
+.ojas-services-hero-grid{
+  gap:42px;
+}
+.ojas-services-hero h1{
+  margin-top:12px;
+}
+.ojas-services-hero-aside{
+  padding-bottom:2px;
+}
+.ojas-services-hero-mark{
+  bottom:10px;
+}
+@media(max-width:800px){
+  .ojas-services-hero{padding:18px 0 34px}
+  .ojas-services-hero .ojas-breadcrumb{margin-bottom:28px}
+  .ojas-services-hero-grid{gap:22px}
+}
+@media(max-width:650px){
+  .ojas-services-hero{padding:14px 0 30px}
+  .ojas-services-hero .ojas-breadcrumb{margin-bottom:22px}
+  .ojas-services-hero h1{margin-top:10px}
+}
