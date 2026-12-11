@@ -1686,3 +1686,12 @@ button,a,input,select,textarea{-webkit-tap-highlight-color:transparent}
   .value-card,.value-card:before,.value-card:after,.value-card>span,.value-card h3{transition:none!important}
   .value-card:hover{transform:none}
 }
+
+
+/* About hero — slightly dimmed blue atmosphere behind the rotating mark */
+.ojas-about-hero{
+  background:
+    radial-gradient(ellipse at 82% 46%,rgba(64,91,208,.13),transparent 36%),
+    radial-gradient(ellipse at 18% 8%,rgba(255,255,255,.42),transparent 48%),
+    linear-gradient(118deg,#e7ecf8 0%,#dce4f5 52%,#e5eafb 100%);
+}
