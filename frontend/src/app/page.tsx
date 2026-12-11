@@ -42,7 +42,7 @@ export default async function Home(){
       </Container>
     </section>
     <section className="services-section">
-      <Container><Reveal><SectionHeading eyebrow="WHAT WE DO" title="Connected capabilities. One thoughtful team." text="From a first sketch to a production-ready platform, we connect the right skills to solve business challenges."/></Reveal>
+      <Container><Reveal><SectionHeading eyebrow="WHAT WE DO" title="Digital services to help your business grow." text="We build websites, design user-friendly experiences, develop software and mobile apps, create online stores, and improve your digital marketing. One team, everything you need to grow online."/></Reveal>
         <div className="service-grid">{services.map((s,i)=><Reveal key={s.id} delay={i*.07}><Link href="/services" className="service-card"><div className="service-card-top"><span>0{i+1}</span><span className="service-icon">{icons[i%icons.length]}</span></div><h3>{s.title}</h3><p>{s.description}</p><span className="service-arrow"><ArrowUpRight/></span><span className="service-card-index">0{i+1}</span></Link></Reveal>)}</div>
         {!services.length&&<p className="empty-note">Services are being prepared in the studio dashboard.</p>}
       </Container>
