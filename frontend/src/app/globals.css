@@ -5703,3 +5703,7 @@ html{zoom:.9}
 .ojas-team-avatar-green{background:radial-gradient(circle at 25% 20%,#fff,transparent 42%),linear-gradient(135deg,#e2f0e5,#b5d3bf)}
 .ojas-team-avatar-violet{background:radial-gradient(circle at 25% 20%,#fff,transparent 42%),linear-gradient(135deg,#eee5ff,#c8b6ed)}
 @media(max-width:650px){.ojas-team-demo-note{flex-direction:column;gap:6px;padding:12px}.ojas-team-demo-note span{font-size:10px}.ojas-team-avatar>span{font-size:65px}}
+
+/* Align the mission/plan/future icon beside its eyebrow label */
+.ojas-about-direction-icon{display:inline-grid;vertical-align:middle;margin:0 11px 0 0}
+.ojas-about-direction-card>small{display:inline-block;vertical-align:middle}
