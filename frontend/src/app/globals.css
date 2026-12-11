@@ -4257,3 +4257,46 @@ button,a,input,select,textarea{-webkit-tap-highlight-color:transparent}
   .hero-quote-card p{transform:rotate(-1deg)}
   .hero-quote-card em{font-size:1.16em}
 }
+
+ 
+/* Side-to-side black rope with alternating knots, matching the supplied reference */
+.ojas-rope-story{--rope-red:#17191d;--rope-dark:#050608;--rope-light:#8d9299}
+.ojas-rope-track{column-gap:clamp(70px,12vw,180px)}
+.ojas-rope-line{
+  left:0;
+  width:100%;
+  height:100%;
+  transform:none;
+}
+.ojas-rope-shadow{stroke:#050608;stroke-width:14;opacity:.9}
+.ojas-rope-strand{
+  stroke:#34383e;
+  stroke-width:9;
+  stroke-dasharray:2 3;
+  filter:drop-shadow(1px 1px 1px rgba(0,0,0,.45));
+}
+.ojas-rope-point:nth-of-type(1) .ojas-rope-knot,
+.ojas-rope-point:nth-of-type(3) .ojas-rope-knot{left:20%}
+.ojas-rope-point:nth-of-type(2) .ojas-rope-knot,
+.ojas-rope-point:nth-of-type(4) .ojas-rope-knot{left:80%}
+.ojas-rope-knot{
+  width:82px;
+  height:82px;
+  filter:drop-shadow(0 4px 3px rgba(0,0,0,.4));
+}
+.ojas-rope-knot i{
+  border-color:#15171b;
+  border-width:9px;
+  box-shadow:inset 2px 1px 0 #777d85,2px 2px 0 #030405;
+}
+.ojas-rope-knot b{
+  border-color:#050608;
+  background:#252930;
+  box-shadow:inset 2px 2px 0 #858b94;
+}
+@media(max-width:700px){
+  .ojas-rope-track{grid-template-columns:70px minmax(0,1fr)}
+  .ojas-rope-line{left:0;width:70px}
+  .ojas-rope-point:nth-of-type(n) .ojas-rope-knot{left:-35px}
+  .ojas-rope-point:nth-of-type(n){grid-column:2}
+}
