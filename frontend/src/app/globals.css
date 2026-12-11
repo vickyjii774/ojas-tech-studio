@@ -3574,3 +3574,77 @@ button,a,input,select,textarea{-webkit-tap-highlight-color:transparent}
   .ojas-admin-record{grid-template-columns:64px minmax(0,1fr);gap:9px}
   .ojas-admin-record-thumb{width:64px;height:62px}
 }
+
+
+/* About principles — grounded editorial presentation, static foreground */
+.ojas-about-values{
+  background:
+    radial-gradient(ellipse at 12% 18%,rgba(129,149,255,.11),transparent 34%),
+    radial-gradient(ellipse at 88% 82%,rgba(37,56,149,.07),transparent 36%),
+    #f7f8fc;
+}
+.ojas-about-values:before{
+  content:"";
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  opacity:.34;
+  background-image:radial-gradient(rgba(37,56,149,.18) .7px,transparent .7px);
+  background-size:19px 19px;
+  mask-image:linear-gradient(110deg,transparent 0%,#000 45%,transparent 100%);
+}
+.ojas-about-values>.container-shell{position:relative;z-index:1}
+.ojas-about-values .ojas-principle-card,
+.ojas-about-values .ojas-principle-card:hover{
+  transform:none;
+  transition:none;
+  border-color:#e1e6f0;
+  background:#fff;
+  box-shadow:0 10px 30px rgba(25,40,85,.055);
+}
+.ojas-about-values .ojas-principle-card:after{display:none}
+.ojas-about-values .ojas-principle-visual{
+  height:210px;
+  background:
+    linear-gradient(115deg,rgba(255,255,255,.10),transparent 50%),
+    radial-gradient(ellipse at 75% 22%,rgba(255,255,255,.28),transparent 38%),
+    linear-gradient(135deg,#dfe5f1 0%,#cbd5e8 52%,#e9edf4 100%);
+}
+.ojas-about-values .ojas-principle-visual:before{
+  opacity:.2;
+  background-image:linear-gradient(135deg,rgba(37,56,149,.11) 1px,transparent 1px);
+  background-size:18px 18px;
+  mask-image:linear-gradient(90deg,#000,transparent 85%);
+}
+.ojas-about-values .ojas-principle-visual:after{
+  content:"";
+  position:absolute;
+  right:9%;
+  bottom:-42%;
+  width:55%;
+  aspect-ratio:1;
+  border:1px solid rgba(37,56,149,.16);
+  border-radius:50%;
+  box-shadow:0 0 0 18px rgba(255,255,255,.12),0 0 0 38px rgba(37,56,149,.035);
+}
+.ojas-about-values .ojas-principle-icon{
+  width:76px;height:76px;
+  border:1px solid rgba(255,255,255,.85);
+  border-radius:20px;
+  background:rgba(255,255,255,.88);
+  color:#344fae;
+  box-shadow:0 12px 28px rgba(37,56,149,.12);
+  backdrop-filter:none;
+  animation:none;
+}
+.ojas-about-values .ojas-principle-visual-number,
+.ojas-about-values .ojas-principle-visual-mark{z-index:1}
+.ojas-about-values .ojas-principle-copy{padding:22px 16px 18px}
+.ojas-about-values .ojas-principle-copy p{max-width:560px;line-height:1.85}
+.ojas-about-values .ojas-principle-orbit{display:none!important}
+.ojas-about-values .ojas-principle-card *{animation:none!important}
+.ojas-about-values .ojas-principle-card:hover .ojas-principle-icon{transform:none}
+@media(max-width:650px){
+  .ojas-about-values .ojas-principle-visual{height:185px}
+  .ojas-about-values .ojas-principle-copy{padding:18px 10px 14px}
+}
