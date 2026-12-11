@@ -1,8 +1,8 @@
 # Ojas Tech Studio
 
-Premium technology website starter built with Next.js App Router, TypeScript, Tailwind CSS v4, Framer Motion dependency, and Lucide icons.
+Premium, responsive website for Ojas Tech Studio, built with Next.js, React, TypeScript and Tailwind CSS.
 
-## Getting started
+## Development
 
 ```bash
 npm install
@@ -11,34 +11,27 @@ npm run dev
 
 Open http://localhost:3000.
 
-## Build
+## Production checks
 
 ```bash
+npm run lint
 npm run build
-npm start
 ```
 
-## Deploy to Vercel
+## Contact form setup
 
-1. Push this project to a GitHub repository.
-2. Import the repository into Vercel.
-3. Keep the framework preset as Next.js.
-4. Deploy with the default build command.
-5. Add your production domain after deployment.
+The contact form uses the Resend email API.
 
-## Before launch
+1. Create a Resend account and verify a domain you control.
+2. Copy `.env.example` to `.env.local`.
+3. Set `RESEND_API_KEY`, `CONTACT_TO_EMAIL`, and `CONTACT_FROM_EMAIL`.
+4. Use a verified sender address for `CONTACT_FROM_EMAIL`.
+5. Add the same variables in your Vercel project settings before deployment.
 
-- Confirm the final business email and replace `hello@ojastechstudio.com` in `src/lib/site.ts` and the contact page.
-- Connect the contact form to Resend, Formspree, or another email/form service. The current form is a frontend demonstration and does not send messages.
-- Replace illustrative project cards and placeholder descriptions with approved screenshots, accurate project roles, outcomes and live URLs.
-- Add final privacy policy, terms, social links and real testimonials only with permission.
-- Confirm the domain before changing `metadataBase` in `src/app/layout.tsx`.
-- Review accessibility, SEO, analytics and production performance before launch.
+Without these variables the API returns a service-not-configured response; enquiries are not silently treated as sent.
 
-## Brand tokens
+## Notes
 
-- Primary blue: `#253895`
-- Deep navy: `#172554`
-- Soft background: `#F5F7FC`
-- Display font: Manrope
-- Body font: DM Sans
+- The portfolio entries are labelled as concepts. Replace them with real, approved projects before representing them as completed client work.
+- Update the canonical domain in `src/app/layout.tsx` once the official domain is confirmed.
+- The website does not need a database for this initial marketing-site release.
