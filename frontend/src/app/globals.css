@@ -4239,17 +4239,20 @@ button,a,input,select,textarea{-webkit-tap-highlight-color:transparent}
   font-weight:800;
   letter-spacing:-.045em;
   text-transform:none;
-  transform:none;
+  transform:rotate(-1.2deg);
 }
 .hero-quote-card em{
   display:inline-block;
   color:#d52f3b;
   font-family:'Instrument Serif',Georgia,serif;
-  font-size:.94em;
+  font-size:1.22em;
   font-style:italic;
   font-weight:400;
-  letter-spacing:-.025em;
+  letter-spacing:-.035em;
+  transform:rotate(-2deg);
+  transform-origin:center;
 }
 @media(max-width:650px){
-  .hero-quote-card p{transform:none}
+  .hero-quote-card p{transform:rotate(-1deg)}
+  .hero-quote-card em{font-size:1.16em}
 }
