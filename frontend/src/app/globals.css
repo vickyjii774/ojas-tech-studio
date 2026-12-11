@@ -4231,17 +4231,25 @@ button,a,input,select,textarea{-webkit-tap-highlight-color:transparent}
 }
 
  
-/* Editorial serif accent for the homepage strategy quote */
+/* Lakeer-inspired mixed typography for the homepage strategy quote */
 @import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&display=swap');
 .hero-quote-card p{
+  font-family:var(--head);
+  font-style:normal;
+  font-weight:800;
+  letter-spacing:-.045em;
+  text-transform:none;
+  transform:none;
+}
+.hero-quote-card em{
+  display:inline-block;
+  color:#d52f3b;
   font-family:'Instrument Serif',Georgia,serif;
+  font-size:.94em;
   font-style:italic;
   font-weight:400;
   letter-spacing:-.025em;
-  text-transform:none;
 }
-.hero-quote-card em{
-  font-family:'Instrument Serif',Georgia,serif;
-  font-style:italic;
-  font-weight:400;
+@media(max-width:650px){
+  .hero-quote-card p{transform:none}
 }
