@@ -4895,3 +4895,24 @@ button,a,input,select,textarea{-webkit-tap-highlight-color:transparent}
  .ojas-case-card{padding:9px}
  .ojas-case-visual{height:260px}
 }
+
+
+/* Homepage selected-work title: keep the phrase on one line where space allows */
+.work-section > .container-shell > .section-heading{
+  max-width:100%;
+}
+.work-section > .container-shell > .section-heading h2{
+  width:max-content;
+  max-width:100%;
+  white-space:nowrap;
+  font-size:clamp(30px,4.1vw,52px);
+  letter-spacing:-.055em;
+  line-height:1.08;
+}
+@media(max-width:620px){
+  .work-section > .container-shell > .section-heading h2{
+    width:auto;
+    white-space:normal;
+    font-size:clamp(30px,8vw,42px);
+  }
+}
