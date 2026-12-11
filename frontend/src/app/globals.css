@@ -3088,3 +3088,74 @@ button,a,input,select,textarea{-webkit-tap-highlight-color:transparent}
 @media(max-width:650px){
   .ojas-services-faq-section:before{top:24px;right:-4px;font-size:64px}
 }
+
+
+/* Service illustrations — restrained motion graphics */
+.ojas-service-card .ojas-service-detail-visual{
+  isolation:isolate;
+}
+.ojas-service-card .ojas-detail-grid{
+  animation:ojasGridDrift 18s linear infinite;
+}
+.ojas-service-card .ojas-detail-orbit{
+  transform-origin:50% 50%;
+  animation:ojasOrbitFloat 12s ease-in-out infinite;
+}
+.ojas-service-card .detail-orbit-two{
+  animation:ojasOrbitFloatReverse 15s ease-in-out infinite;
+}
+.ojas-service-card .detail-device-back{
+  animation:ojasDeviceFloat 5.5s ease-in-out infinite;
+}
+.ojas-service-card .detail-device-front{
+  transform-origin:50% 50%;
+}
+.ojas-service-card .ojas-detail-device-symbol{
+  animation:ojasSymbolPulse 4s ease-in-out infinite;
+}
+.ojas-service-card .ojas-detail-visual-caption{
+  animation:ojasCaptionFloat 6s ease-in-out infinite;
+}
+.ojas-service-card:nth-child(2n) .detail-device-back{animation-delay:-2.2s}
+.ojas-service-card:nth-child(3n) .ojas-detail-orbit{animation-delay:-4s}
+.ojas-service-card:nth-child(3n) .ojas-detail-device-symbol{animation-delay:-1.5s}
+.ojas-service-card:hover .detail-device-back{
+  animation-duration:3.2s;
+}
+.ojas-service-card:hover .ojas-detail-grid{
+  animation-duration:9s;
+}
+@keyframes ojasGridDrift{
+  from{background-position:0 0,0 0}
+  to{background-position:28px 28px,-28px 28px}
+}
+@keyframes ojasOrbitFloat{
+  0%,100%{transform:rotate(-24deg) translateY(0)}
+  50%{transform:rotate(-18deg) translateY(-8px)}
+}
+@keyframes ojasOrbitFloatReverse{
+  0%,100%{transform:rotate(32deg) translateY(0)}
+  50%{transform:rotate(25deg) translateY(9px)}
+}
+@keyframes ojasDeviceFloat{
+  0%,100%{transform:translate(52px,-9px) rotate(8deg)}
+  50%{transform:translate(52px,-16px) rotate(5deg)}
+}
+@keyframes ojasSymbolPulse{
+  0%,100%{transform:translateY(0) scale(1);filter:drop-shadow(0 0 0 rgba(64,91,208,0))}
+  50%{transform:translateY(-4px) scale(1.06);filter:drop-shadow(0 7px 9px rgba(64,91,208,.18))}
+}
+@keyframes ojasCaptionFloat{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-3px)}
+}
+@media(prefers-reduced-motion:reduce){
+  .ojas-service-card .ojas-detail-grid,
+  .ojas-service-card .ojas-detail-orbit,
+  .ojas-service-card .detail-orbit-two,
+  .ojas-service-card .detail-device-back,
+  .ojas-service-card .ojas-detail-device-symbol,
+  .ojas-service-card .ojas-detail-visual-caption{
+    animation:none!important;
+  }
+}
