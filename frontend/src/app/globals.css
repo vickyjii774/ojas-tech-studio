@@ -4558,3 +4558,16 @@ button,a,input,select,textarea{-webkit-tap-highlight-color:transparent}
   .ojas-case-story-card h3{font-size:20px}
   .ojas-case-story-card p{font-size:12px}
 }
+
+/* Case-study story cards: clear labels, larger headings and readable bullet points */
+.ojas-case-story-card-top{justify-content:flex-start;padding-bottom:18px}
+.ojas-case-story-card-top small{font-size:12px;letter-spacing:.16em;color:#405bd0}
+.ojas-case-story-card h3{font-size:clamp(23px,2.2vw,29px);line-height:1.2;margin:25px 0 18px}
+.ojas-case-story-card ul{display:flex;flex-direction:column;gap:13px;margin:0;padding:0 0 0 19px;list-style:disc}
+.ojas-case-story-card li{padding-left:3px;color:#697795;font-size:15px;line-height:1.85}
+.ojas-case-story-card li::marker{color:#405bd0;font-size:.85em}
+@media(max-width:650px){
+  .ojas-case-story-card-top small{font-size:11px}
+  .ojas-case-story-card h3{font-size:24px}
+  .ojas-case-story-card li{font-size:14px;line-height:1.8}
+}
