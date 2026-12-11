@@ -2,7 +2,8 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect,useState } from "react";\nimport { api } from "@/lib/api";
+import { useEffect,useState } from "react";
+import { api } from "@/lib/api";
 import { ArrowUpRight, ChevronDown, Menu, X } from "lucide-react";
 
 const defaultLogo = "https://raw.githubusercontent.com/vickyjii774/ojas-tech-studio/main/public/images/ojas-logo.webp";
@@ -22,7 +23,9 @@ const serviceLinks = [
 
 export default function Header() {
   const [open, setOpen] = useState(false);
-  const [servicesOpen, setServicesOpen] = useState(false);\n  const [logo,setLogo]=useState(defaultLogo);\n  useEffect(()=>{api<Record<string,string>>("/public/settings").then(s=>{if(s.logoUrl)setLogo(s.logoUrl)}).catch(()=>undefined)},[]);
+  const [servicesOpen, setServicesOpen] = useState(false);
+  const [logo,setLogo]=useState(defaultLogo);
+  useEffect(()=>{api<Record<string,string>>("/public/settings").then(s=>{if(s.logoUrl)setLogo(s.logoUrl)}).catch(()=>undefined)},[]);
 
   return (
     <header className="site-header ojas-anvaya-header">
