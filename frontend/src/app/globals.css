@@ -2313,3 +2313,71 @@ button,a,input,select,textarea{-webkit-tap-highlight-color:transparent}
 @media(prefers-reduced-motion:reduce){
   .ojas-about-values .value-card:before{display:none}
 }
+
+
+/* About principles — airy light blue with restrained warm orange accents */
+.ojas-about-values{
+  background:
+    radial-gradient(ellipse at 88% 14%,rgba(222,155,112,.12),transparent 30%),
+    radial-gradient(ellipse at 10% 82%,rgba(166,185,218,.18),transparent 36%),
+    linear-gradient(135deg,#f5f7fb 0%,#edf1f7 52%,#f7f5f2 100%);
+}
+.ojas-about-values:before{
+  border-color:rgba(68,86,125,.07);
+  box-shadow:0 0 0 34px rgba(68,86,125,.018),0 0 0 76px rgba(68,86,125,.012);
+}
+.ojas-about-values:after{
+  background:radial-gradient(circle,rgba(206,143,105,.10),transparent 70%);
+}
+.ojas-about-values .section-heading .eyebrow:before{
+  background:#c58b68;
+  box-shadow:0 0 0 4px rgba(197,139,104,.12);
+}
+.ojas-about-values .value-card{
+  border:1px solid rgba(92,111,151,.13);
+  background:linear-gradient(155deg,#fff 0%,#f5f7fb 100%);
+  box-shadow:0 2px 5px rgba(36,52,86,.035),0 9px 22px rgba(36,52,86,.07),inset 0 1px 0 rgba(255,255,255,.95);
+}
+.ojas-about-values .value-card:before{
+  display:block;
+  inset:0;
+  border:0;
+  border-radius:inherit;
+  background:linear-gradient(115deg,transparent 15%,rgba(255,255,255,.75) 48%,transparent 78%);
+  opacity:0;
+  transform:translateX(-35%);
+  transition:opacity .35s ease,transform .65s cubic-bezier(.2,.7,.2,1);
+}
+.ojas-about-values .value-card:after{
+  width:3px;
+  background:linear-gradient(180deg,#d6a17e,#b97854);
+  opacity:.82;
+}
+.ojas-about-values .value-card>span{
+  color:#8b654f;
+  background:linear-gradient(145deg,#f8eee7,#f2e5dc);
+  border:1px solid rgba(190,137,105,.20);
+}
+.ojas-about-values .value-card h3{color:#293958}
+.ojas-about-values .value-card p{color:#69758a}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+  .ojas-about-values .value-card:hover{
+    transform:translateY(-6px);
+    border-color:rgba(194,137,102,.30);
+    background:linear-gradient(155deg,#fff 0%,#f8f6f3 100%);
+    box-shadow:0 4px 9px rgba(36,52,86,.045),0 18px 30px rgba(36,52,86,.11),inset 0 1px 0 #fff;
+  }
+  .ojas-about-values .value-card:hover:before{
+    opacity:1;
+    transform:translateX(35%);
+  }
+  .ojas-about-values .value-card:hover:after{opacity:1}
+  .ojas-about-values .value-card:hover>span{
+    color:#fff;
+    background:#bd805d;
+    border-color:rgba(189,128,93,.35);
+    transform:translateY(-2px);
+  }
+  .ojas-about-values .value-card:hover h3{color:#263b65}
+  .ojas-about-values .value-card:hover p{color:#58677f}
+}
