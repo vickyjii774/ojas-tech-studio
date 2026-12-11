@@ -1272,3 +1272,46 @@ button,a,input,select,textarea{-webkit-tap-highlight-color:transparent}
   .ojas-service-card-copy{padding:10px 0 18px}
 }
 @media(prefers-reduced-motion:reduce){.ojas-service-card,.ojas-service-visual:after,.ojas-service-visual-core,.ojas-service-card-arrow{transition:none!important}}
+
+
+/* Refine service cards: light surfaces with Ojas-blue illustration panels */
+.ojas-service-card{
+  color:#17265f;
+  background:linear-gradient(145deg,#fff 0%,#f8faff 100%);
+  border-color:rgba(37,56,149,.14);
+  box-shadow:0 12px 34px rgba(37,56,149,.07);
+}
+.ojas-service-card:before{
+  border-color:rgba(64,91,208,.14);
+  box-shadow:0 0 0 24px rgba(129,149,255,.035),0 0 0 48px rgba(129,149,255,.025);
+}
+.ojas-service-card:hover{
+  background:linear-gradient(145deg,#fff 0%,#f0f4ff 100%);
+  border-color:rgba(64,91,208,.32);
+  box-shadow:0 22px 48px rgba(37,56,149,.12);
+}
+.ojas-service-card-head{color:#405bd0}
+.ojas-service-card-head>svg{color:#526ee8}
+.ojas-service-visual{
+  border-color:rgba(64,91,208,.13);
+  background:
+    radial-gradient(circle at 50% 45%,rgba(185,204,255,.65),transparent 45%),
+    linear-gradient(135deg,#eaf0ff 0%,#dce6ff 55%,#f3f6ff 100%);
+}
+.ojas-service-visual-orbit{border-color:rgba(37,56,149,.32)}
+.ojas-service-visual-orbit.orbit-b{border-color:rgba(64,91,208,.35)}
+.ojas-service-visual-core{
+  color:#253895;
+  background:linear-gradient(145deg,#fff 0%,#dce6ff 100%);
+  box-shadow:0 12px 30px rgba(37,56,149,.14),inset 0 1px 0 #fff;
+}
+.ojas-service-visual-label{color:#4053a0}
+.ojas-service-card-copy h3{color:#17265f}
+.ojas-service-card-copy p{color:#64708c}
+.ojas-service-card-foot{color:#4053a0;border-color:rgba(37,56,149,.13)}
+.ojas-service-card-arrow{
+  color:#253895;
+  background:#e3eaff;
+  border-color:rgba(37,56,149,.18);
+}
+.ojas-service-card:hover .ojas-service-card-arrow{background:#253895;color:#fff}
