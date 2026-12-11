@@ -5743,3 +5743,49 @@ html{zoom:.9}
 @media(max-width:650px){.ojas-team-hero{padding-top:18px!important;padding-bottom:34px!important}.ojas-team-back{margin-bottom:26px!important}.ojas-team-hero h1{margin-top:12px}.ojas-team-card-meta{gap:8px}.ojas-team-card-meta>span{font-size:9px}.ojas-team-card-meta>small{font-size:9px}.ojas-team-card-copy p{font-size:13px;line-height:1.8}}
 @media(hover:none){.ojas-team-card:after{display:none}}
 @media(prefers-reduced-motion:reduce){.ojas-team-card,.ojas-team-card:before,.ojas-team-card:after,.ojas-team-avatar:before,.ojas-team-avatar>span,.ojas-team-avatar>i{animation:none!important;transition:none!important}}
+
+
+/* Careers page */
+.ojas-careers-page{overflow:hidden;background:#fff}
+.ojas-careers-hero{position:relative;overflow:hidden;padding:28px 0 95px;background:radial-gradient(ellipse at 83% 43%,rgba(105,133,255,.17),transparent 32%),linear-gradient(135deg,#f7f9ff 0%,#fff 58%,#f0f3ff 100%)}
+.ojas-careers-back{display:inline-flex;align-items:center;gap:8px;margin-bottom:50px;color:#405bd0;font-size:10px;font-weight:800;letter-spacing:.13em}
+.ojas-careers-hero-grid{display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:40px}
+.ojas-careers-hero h1{margin:18px 0 20px;color:#172653;font:800 clamp(48px,6.4vw,82px)/.99 var(--head);letter-spacing:-.075em}
+.ojas-careers-hero h1 em,.ojas-careers-section-heading h2 em,.ojas-careers-openings-card h2 em,.ojas-careers-bottom h2 em{color:#526ee8;font-style:normal}
+.ojas-careers-hero-grid>div:first-child>p{max-width:570px;color:#687590;font-size:16px;line-height:1.85}
+.ojas-careers-primary{display:inline-flex;align-items:center;gap:13px;margin-top:18px;padding:15px 20px;border:1px solid #405bd0;border-radius:10px;background:linear-gradient(110deg,#526ee8,#253895);color:#fff;font-size:13px;font-weight:750;box-shadow:0 12px 26px rgba(37,56,149,.2);transition:transform .25s,box-shadow .25s}
+.ojas-careers-primary:hover{transform:translateY(-3px);box-shadow:0 18px 34px rgba(37,56,149,.27)}
+.ojas-careers-art{position:relative;display:grid;min-height:390px;place-items:center}
+.ojas-careers-orbit{position:absolute;width:300px;height:300px;border:1px solid rgba(82,110,232,.22);border-radius:50%;box-shadow:0 0 0 25px rgba(82,110,232,.035),0 0 0 55px rgba(82,110,232,.025);animation:ojasCareerOrbit 22s linear infinite}
+.ojas-careers-orbit-two{width:220px;height:220px;border-style:dashed;animation-direction:reverse;animation-duration:30s}
+.ojas-careers-art-core{position:relative;display:flex;width:190px;height:190px;align-items:center;justify-content:center;flex-direction:column;gap:14px;border:1px solid #d8e1ff;border-radius:38px;background:linear-gradient(145deg,#fff,#edf2ff);color:#405bd0;box-shadow:0 25px 70px rgba(49,73,165,.16),inset 0 0 30px rgba(255,255,255,.9);transform:rotate(-7deg);animation:ojasCareerFloat 5s ease-in-out infinite}
+.ojas-careers-art-core span{color:#1b2c60;font:800 19px/.98 var(--head);letter-spacing:.02em;text-align:center}
+.ojas-careers-star{position:absolute;width:9px;height:9px;border-radius:50%;background:#718dff;box-shadow:0 0 17px 5px rgba(113,141,255,.45);animation:ojasCareerPulse 3s ease-in-out infinite}
+.ojas-careers-star.star-one{top:16%;right:25%}.ojas-careers-star.star-two{bottom:20%;left:17%;animation-delay:.8s}.ojas-careers-star.star-three{top:38%;left:8%;width:6px;height:6px;animation-delay:1.4s}
+@keyframes ojasCareerOrbit{to{transform:rotate(360deg)}}@keyframes ojasCareerFloat{0%,100%{transform:translateY(0) rotate(-7deg)}50%{transform:translateY(-12px) rotate(-3deg)}}@keyframes ojasCareerPulse{0%,100%{opacity:.45;transform:scale(.8)}50%{opacity:1;transform:scale(1.35)}}
+.ojas-careers-values{padding:95px 0}
+.ojas-careers-section-heading{margin-bottom:38px}
+.ojas-careers-section-heading h2{margin:14px 0 0;color:#172653;font:800 clamp(36px,4.8vw,58px)/1.05 var(--head);letter-spacing:-.06em}
+.ojas-careers-values-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.ojas-careers-value-card{position:relative;overflow:hidden;min-height:235px;padding:27px;border:1px solid #e1e8fb;border-radius:18px;background:linear-gradient(145deg,#fff,#f7f9ff);box-shadow:0 12px 35px rgba(37,56,149,.05);transition:transform .3s,box-shadow .3s,border-color .3s}
+.ojas-careers-value-card:hover{transform:translateY(-7px);border-color:#b9caff;box-shadow:0 20px 42px rgba(37,56,149,.12)}
+.ojas-careers-value-number{position:absolute;top:15px;right:19px;color:#e8edfb;font:800 38px var(--head)}
+.ojas-careers-value-icon{display:grid;width:44px;height:44px;place-items:center;margin-bottom:22px;border:1px solid #dce5ff;border-radius:13px;background:#eff3ff;color:#405bd0}
+.ojas-careers-value-card h3{margin:0 0 10px;color:#172653;font:800 21px var(--head);letter-spacing:-.04em}
+.ojas-careers-value-card p{margin:0;color:#687590;font-size:13px;line-height:1.8}
+.ojas-careers-openings{padding:10px 0 95px}
+.ojas-careers-openings-card{position:relative;overflow:hidden;max-width:900px;margin:auto;padding:55px;border:1px solid #dce5ff;border-radius:24px;background:radial-gradient(circle at 100% 0,rgba(112,145,255,.17),transparent 36%),linear-gradient(135deg,#f7f9ff,#fff);text-align:center}
+.ojas-careers-openings-icon{display:grid;width:56px;height:56px;place-items:center;margin:0 auto 20px;border:1px solid #dce5ff;border-radius:17px;background:#edf2ff;color:#405bd0}
+.ojas-careers-openings-card h2{margin:15px 0;color:#172653;font:800 clamp(34px,4.5vw,52px)/1.05 var(--head);letter-spacing:-.06em}
+.ojas-careers-openings-card>p{max-width:620px;margin:0 auto 24px;color:#687590;font-size:14px;line-height:1.85}
+.ojas-careers-email{display:inline-flex;align-items:center;gap:10px;color:#405bd0;font-size:13px;font-weight:800}
+.ojas-careers-email:hover{text-decoration:underline}
+.ojas-careers-bottom{padding:65px 0;background:#111d43;color:#fff}
+.ojas-careers-bottom>.container-shell{display:flex;align-items:center;justify-content:space-between;gap:30px}
+.ojas-careers-bottom .eyebrow{color:#a9b9f4}
+.ojas-careers-bottom h2{margin:14px 0 0;color:#fff;font:800 clamp(36px,4.8vw,58px)/1.03 var(--head);letter-spacing:-.06em}
+.ojas-careers-contact{display:inline-flex;align-items:center;gap:12px;padding:15px 20px;border:1px solid #8199ed;border-radius:10px;background:linear-gradient(110deg,#526ee8,#3049ad);color:#fff;font-size:13px;font-weight:750;transition:transform .25s}
+.ojas-careers-contact:hover{transform:translateY(-3px)}
+@media(max-width:850px){.ojas-careers-hero-grid{grid-template-columns:1fr}.ojas-careers-art{min-height:300px}.ojas-careers-values-grid{grid-template-columns:1fr}.ojas-careers-value-card{min-height:0}.ojas-careers-bottom>.container-shell{align-items:flex-start;flex-direction:column}}
+@media(max-width:600px){.ojas-careers-hero{padding:18px 0 55px}.ojas-careers-back{margin-bottom:32px}.ojas-careers-hero h1{font-size:clamp(42px,11vw,58px)}.ojas-careers-hero-grid>div:first-child>p{font-size:13px}.ojas-careers-art{min-height:260px}.ojas-careers-orbit{width:220px;height:220px}.ojas-careers-orbit-two{width:165px;height:165px}.ojas-careers-art-core{width:145px;height:145px;border-radius:30px}.ojas-careers-art-core span{font-size:16px}.ojas-careers-values{padding:58px 0}.ojas-careers-section-heading h2{font-size:34px}.ojas-careers-openings{padding-bottom:58px}.ojas-careers-openings-card{padding:34px 20px;border-radius:18px}.ojas-careers-openings-card>p{font-size:12px}.ojas-careers-bottom{padding:48px 0}.ojas-careers-bottom h2{font-size:38px}.ojas-careers-contact{width:100%;justify-content:center}}
+@media(prefers-reduced-motion:reduce){.ojas-careers-orbit,.ojas-careers-art-core,.ojas-careers-star{animation:none!important;transition:none!important}}
