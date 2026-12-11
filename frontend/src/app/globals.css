@@ -1695,3 +1695,77 @@ button,a,input,select,textarea{-webkit-tap-highlight-color:transparent}
     radial-gradient(ellipse at 18% 8%,rgba(255,255,255,.42),transparent 48%),
     linear-gradient(118deg,#e7ecf8 0%,#dce4f5 52%,#e5eafb 100%);
 }
+
+
+/* Creative motion atmosphere for the About hero — decorative layers only */
+.ojas-about-hero{
+  isolation:isolate;
+  background-color:#dce4f5;
+  background-image:
+    radial-gradient(circle at 78% 48%,rgba(129,149,255,.25),transparent 24%),
+    radial-gradient(circle at 88% 22%,rgba(255,255,255,.72),transparent 25%),
+    radial-gradient(circle at 63% 86%,rgba(64,91,208,.10),transparent 30%),
+    linear-gradient(118deg,#e7ecf8 0%,#dce4f5 52%,#e5eafb 100%);
+  background-size:150% 150%,140% 140%,160% 160%,100% 100%;
+  animation:ojasAboutAtmosphere 18s ease-in-out infinite alternate;
+}
+.ojas-about-hero:before{
+  content:"";
+  position:absolute;
+  z-index:0;
+  pointer-events:none;
+  width:clamp(300px,42vw,590px);
+  height:clamp(300px,42vw,590px);
+  right:clamp(-120px,2vw,45px);
+  top:50%;
+  transform:translateY(-50%);
+  border:1px solid rgba(64,91,208,.15);
+  border-radius:50%;
+  background:
+    radial-gradient(circle at 50% 50%,transparent 43%,rgba(255,255,255,.34) 43.3%,transparent 43.8%),
+    radial-gradient(circle at 50% 50%,transparent 61%,rgba(64,91,208,.12) 61.3%,transparent 61.8%);
+  box-shadow:0 0 0 24px rgba(129,149,255,.035),0 0 0 58px rgba(64,91,208,.025),inset 0 0 55px rgba(255,255,255,.25);
+  animation:ojasAboutOrbit 32s linear infinite;
+}
+.ojas-about-hero:after{
+  content:"✳";
+  position:absolute;
+  z-index:0;
+  right:clamp(30px,12vw,190px);
+  top:50%;
+  font-size:clamp(180px,28vw,360px);
+  line-height:1;
+  color:rgba(37,56,149,.075);
+  pointer-events:none;
+  transform-origin:center;
+  animation:ojasAboutStarSpin 46s linear infinite;
+  text-shadow:0 0 55px rgba(129,149,255,.18);
+}
+.ojas-about-hero .container-shell{position:relative;z-index:1}
+@keyframes ojasAboutAtmosphere{
+  0%{background-position:0% 50%,100% 0%,20% 100%,center}
+  100%{background-position:100% 45%,65% 100%,85% 0%,center}
+}
+@keyframes ojasAboutOrbit{
+  from{rotate:0deg}
+  to{rotate:360deg}
+}
+@keyframes ojasAboutStarSpin{
+  from{transform:translateY(-50%) rotate(0deg)}
+  to{transform:translateY(-50%) rotate(360deg)}
+}
+@media(max-width:650px){
+  .ojas-about-hero:before{
+    width:300px;height:300px;
+    right:-150px;top:60%;
+    opacity:.75;
+  }
+  .ojas-about-hero:after{
+    right:-28px;top:60%;
+    font-size:210px;
+    opacity:.8;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  .ojas-about-hero,.ojas-about-hero:before,.ojas-about-hero:after{animation:none!important}
+}
