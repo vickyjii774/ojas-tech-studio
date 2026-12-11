@@ -5021,3 +5021,34 @@ button,a,input,select,textarea{-webkit-tap-highlight-color:transparent}
     transform:translateX(3px);
   }
 }
+
+
+/* Keep the floating strategy quote fully visible on phones and narrow screens */
+@media(max-width:650px){
+  .hero-about-bridge>.container-shell{padding-left:14px;padding-right:14px}
+  .hero-about-bridge .hero-quote-card{
+    box-sizing:border-box;
+    width:100%;
+    max-width:100%;
+    margin-top:-34px;
+    padding:15px 14px 16px;
+    overflow:hidden;
+  }
+  .hero-quote-card p{
+    width:100%;
+    max-width:100%;
+    font-size:clamp(18px,5.1vw,24px);
+    line-height:1.18;
+    letter-spacing:-.025em;
+    text-align:center;
+    white-space:normal;
+    text-wrap:balance;
+    transform:none;
+  }
+  .hero-quote-card em{font-size:1em;white-space:normal}
+  .intro-section{padding-top:112px}
+}
+@media(max-width:380px){
+  .hero-about-bridge .hero-quote-card{padding:13px 11px}
+  .hero-quote-card p{font-size:18px;line-height:1.2}
+}
