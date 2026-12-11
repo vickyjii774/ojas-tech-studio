@@ -4948,3 +4948,16 @@ button,a,input,select,textarea{-webkit-tap-highlight-color:transparent}
   .ojas-services-hero .ojas-breadcrumb{margin-bottom:22px}
   .ojas-services-hero h1{margin-top:10px}
 }
+
+/* Keep the services section topic heading on a single line */
+.ojas-services-section > .container-shell > .section-heading h2{
+  width:max-content;
+  max-width:none;
+  white-space:nowrap;
+  font-size:clamp(16px,3.7vw,48px);
+}
+@media(max-width:650px){
+  .ojas-services-section > .container-shell > .section-heading h2{
+    font-size:clamp(15px,4.2vw,25px);
+  }
+}
