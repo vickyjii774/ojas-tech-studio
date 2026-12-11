@@ -1885,3 +1885,40 @@ button,a,input,select,textarea{-webkit-tap-highlight-color:transparent}
   .ojas-about-values .values-grid{gap:18px;padding-right:8px}
   .ojas-about-values .value-card{margin-right:7px;margin-bottom:7px}
 }
+
+
+/* About principles — richer atmospheric backdrop */
+.ojas-about-values{
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  background:
+    radial-gradient(ellipse at 12% 18%,rgba(255,255,255,.96) 0%,rgba(255,255,255,0) 34%),
+    radial-gradient(ellipse at 88% 22%,rgba(129,149,255,.34) 0%,rgba(129,149,255,0) 35%),
+    radial-gradient(ellipse at 55% 100%,rgba(64,91,208,.15) 0%,rgba(64,91,208,0) 48%),
+    linear-gradient(128deg,#edf2ff 0%,#dce6ff 48%,#f3f6ff 100%);
+}
+.ojas-about-values:before,
+.ojas-about-values:after{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  pointer-events:none;
+  border-radius:50%;
+}
+.ojas-about-values:before{
+  width:560px;height:560px;
+  right:-190px;top:-300px;
+  border:1px solid rgba(64,91,208,.13);
+  box-shadow:0 0 0 28px rgba(129,149,255,.045),0 0 0 64px rgba(64,91,208,.035),0 0 0 108px rgba(129,149,255,.025);
+}
+.ojas-about-values:after{
+  width:390px;height:390px;
+  left:-220px;bottom:-245px;
+  background:radial-gradient(circle,rgba(129,149,255,.19),rgba(129,149,255,0) 70%);
+}
+.ojas-about-values .container-shell{position:relative;z-index:1}
+@media(prefers-reduced-motion:no-preference){
+  .ojas-about-values:before{animation:ojasValuesAura 32s linear infinite}
+}
+@keyframes ojasValuesAura{to{transform:rotate(360deg)}}
