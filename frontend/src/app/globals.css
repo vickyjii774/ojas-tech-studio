@@ -4069,7 +4069,7 @@ button,a,input,select,textarea{-webkit-tap-highlight-color:transparent}
     margin-top:-38px;
     padding:19px 18px 20px;
   }
-  .hero-quote-card p{font-size:clamp(12px,3.45vw,21px);text-align:center;transform:rotate(-1deg)}
+  .hero-quote-card p{font-size:clamp(21px,5.5vw,32px);text-align:center;transform:rotate(-1deg)}
   .intro-section{padding-top:115px}
 }
 
@@ -4234,24 +4234,23 @@ button,a,input,select,textarea{-webkit-tap-highlight-color:transparent}
 /* Lakeer-inspired mixed typography for the homepage strategy quote */
 @import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&display=swap');
 .hero-quote-card p{
+  color:#d52f3b;
   font-family:'Instrument Serif',Georgia,serif;
-  font-size:1.22em;
+  font-size:clamp(30px,4.2vw,52px);
   font-style:italic;
   font-weight:400;
   letter-spacing:-.035em;
+  line-height:1.08;
   text-transform:none;
+  white-space:nowrap;
   transform:rotate(-1.2deg);
 }
 .hero-quote-card em{
-  display:inline-block;
-  color:#d52f3b;
-  font-family:'Instrument Serif',Georgia,serif;
-  font-size:1em;
-  font-style:italic;
-  font-weight:400;
-  letter-spacing:-.035em;
-  transform:rotate(-2deg);
-  transform-origin:center;
+  display:inline;
+  color:inherit;
+  font:inherit;
+  letter-spacing:inherit;
+  transform:none;
 }
 @media(max-width:650px){
   .hero-quote-card p{transform:rotate(-1deg)}
