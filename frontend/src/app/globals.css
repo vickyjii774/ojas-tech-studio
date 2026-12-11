@@ -3472,3 +3472,16 @@ button,a,input,select,textarea{-webkit-tap-highlight-color:transparent}
   .ojas-admin-metric-icon{flex-basis:29px;width:29px;height:29px}
   .ojas-admin-metric-icon svg{width:15px;height:15px}
 }
+
+
+/* Admin content editor modal — opened only from Add new or Edit */
+.ojas-admin-editor-backdrop{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(12,22,55,.58);backdrop-filter:blur(7px);overflow-y:auto}
+.ojas-admin-editor-backdrop .ojas-admin-editor{width:min(620px,100%);max-height:min(88vh,900px);overflow-y:auto;padding:clamp(20px,3vw,30px);box-shadow:0 28px 90px rgba(9,20,56,.28);animation:ojasAdminModalIn .2s ease-out}
+.ojas-admin-editor-backdrop .ojas-admin-panel-head{position:sticky;top:-1px;z-index:2;padding:2px 0 14px;background:#fff;border-bottom:1px solid #edf0f6}
+.ojas-admin-editor-backdrop .ojas-admin-icon-button{width:36px;height:36px;flex:0 0 36px}
+@keyframes ojasAdminModalIn{from{opacity:0;transform:translateY(10px) scale(.99)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(max-width:700px){
+ .ojas-admin-editor-backdrop{align-items:flex-end;padding:0}
+ .ojas-admin-editor-backdrop .ojas-admin-editor{width:100%;max-height:92dvh;padding:20px 17px calc(22px + env(safe-area-inset-bottom));border-radius:18px 18px 0 0;border-bottom:0;overflow-y:auto}
+ .ojas-admin-editor-backdrop .ojas-admin-panel-head{top:-1px}
+}
