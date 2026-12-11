@@ -229,3 +229,63 @@
   .ojas-footer-column>a{font-size:13px}
   .ojas-footer-bottom,.ojas-footer-legal a{font-size:10px}
 }
+
+
+/* Footer navigation clarity and stronger branded background artwork */
+.ojas-reference-footer{
+  background-image:
+    linear-gradient(115deg,rgba(240,243,255,.70),rgba(240,243,255,.67)),
+    url("https://raw.githubusercontent.com/vickyjii774/ojas-tech-studio/main/public/images/ojas-logo.webp");
+  background-repeat:no-repeat;
+  background-position:center 48%;
+  background-size:min(92vw,1080px) auto;
+}
+.ojas-footer-nav-card .ojas-footer-directory{
+  grid-template-columns:1.15fr .85fr;
+  gap:clamp(35px,8vw,110px);
+  padding:34px 8px;
+}
+.ojas-footer-quick-links{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  align-content:start;
+  column-gap:35px;
+  row-gap:15px;
+}
+.ojas-footer-quick-links h3{grid-column:1/-1;margin-bottom:5px}
+.ojas-footer-connect{align-content:start}
+.ojas-footer-nav-card .ojas-footer-column>a{
+  display:flex;
+  flex-direction:row;
+  align-items:center;
+  justify-content:flex-start;
+  gap:11px;
+  width:fit-content;
+  max-width:100%;
+  color:#293b9b;
+  font-size:16px;
+  font-weight:600;
+  line-height:1.55;
+}
+.ojas-footer-nav-card .ojas-footer-column>a svg{
+  flex:none;
+  color:#526ee8;
+  transition:transform .25s ease;
+}
+.ojas-footer-nav-card .ojas-footer-column>a:hover svg{transform:translateX(5px)}
+.ojas-footer-nav-card .ojas-footer-column>a:hover{color:#526ee8;transform:translateX(2px)}
+.ojas-footer-nav-card .ojas-footer-column h3{font-size:14px;color:#293b9b}
+.ojas-footer-description{color:#293b9b;font-size:18px}
+.ojas-footer-tagline{color:#293b9b;font-size:20px}
+@media(max-width:850px){
+ .ojas-footer-nav-card .ojas-footer-directory{grid-template-columns:1fr 1fr;gap:30px}
+ .ojas-footer-quick-links{column-gap:18px}
+}
+@media(max-width:600px){
+ .ojas-reference-footer{background-size:145% auto;background-position:center 52%;background-image:linear-gradient(115deg,rgba(240,243,255,.77),rgba(240,243,255,.74)),url("https://raw.githubusercontent.com/vickyjii774/ojas-tech-studio/main/public/images/ojas-logo.webp")}
+ .ojas-footer-nav-card .ojas-footer-directory{grid-template-columns:1fr;gap:28px;padding:24px 0}
+ .ojas-footer-quick-links{grid-template-columns:1fr 1fr;column-gap:14px;row-gap:13px}
+ .ojas-footer-nav-card .ojas-footer-column>a{font-size:14px}
+ .ojas-footer-nav-card .ojas-footer-column h3{font-size:12px}
+ .ojas-footer-description{font-size:15px}
+}
