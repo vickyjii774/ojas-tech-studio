@@ -31,7 +31,7 @@ export default function Header() {
         </Link>
 
         <nav className="desktop-nav" aria-label="Main navigation">
-          <div className="ojas-nav-services"><Link href="/services" className="ojas-nav-services-trigger" aria-haspopup="true">Services <ChevronDown size={14} /></Link><div className="ojas-nav-services-menu"><div className="ojas-nav-services-menu-head"><span>WHAT WE DO</span><small>Digital services, thoughtfully connected.</small></div>{serviceLinks.map(([id, label], index) => (<Link key={id} href={"/services#" + id}><span className={"ojas-nav-service-thumb thumb-" + id} aria-hidden="true"><i/><b/><em/></span><span className="ojas-nav-service-label">{label}</span><ArrowUpRight size={14} /></Link>))}<Link href="/services" className="ojas-nav-all-services">Explore all services <ArrowUpRight size={15}/></Link></div></div>
+          <div className="ojas-nav-services"><Link href="/services" className="ojas-nav-services-trigger" aria-haspopup="true">Services <ChevronDown size={14} /></Link><div className="ojas-nav-services-menu"><div className="ojas-nav-services-menu-head"><span>WHAT WE DO</span><small>Digital services, thoughtfully connected.</small></div>{serviceLinks.map(([id, label], index) => (<Link key={id} href={"/services#" + id}><span className="ojas-nav-service-label">{label}</span><ArrowUpRight size={14} /></Link>))}<Link href="/services" className="ojas-nav-all-services">Explore all services <ArrowUpRight size={15}/></Link></div></div>
           {links.map(([href, label]) => (
             <Link key={href} href={href}>{label}</Link>
           ))}
