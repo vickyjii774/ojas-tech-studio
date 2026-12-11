@@ -1,10 +1,11 @@
 node_modules
 .next
+out
 dist
 .env
 .env.*
 !.env.example
-coverage
-uploads
-.DS_Store
+backend/data/
+backend/uploads/
 *.log
+.DS_Store
