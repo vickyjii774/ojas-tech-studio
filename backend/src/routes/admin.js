@@ -1,6 +1,6 @@
 import {Router} from "express";import {z} from "zod";import {readStore,writeStore,makeId,timestamp} from "../db.js";import {requireAuth} from "../middleware/auth.js";
 const router=Router();router.use(requireAuth);
-const collections={services:"services",projects:"projects",testimonials:"testimonials",insights:"insights",inquiries:"inquiries",settings:"siteSettings"};
+const collections={services:"services",projects:"projects",testimonials:"testimonials",insights:"insights",inquiries:"inquiries",team:"team",settings:"siteSettings"};
 router.get("/dashboard",async(req,res,next)=>{try{const db=await readStore();res.json({services:db.services.length,projects:db.projects.length,insights:db.insights.length,inquiries:db.inquiries.length,testimonials:db.testimonials.length})}catch(e){next(e)}});
 router.get("/:resource",async(req,res,next)=>{try{const key=collections[req.params.resource];if(!key)return res.status(404).json({message:"Unknown resource"});const db=await readStore();res.json([...db[key]].sort((a,b)=>String(b.createdAt||"").localeCompare(String(a.createdAt||""))))}catch(e){next(e)}});
 router.post("/:resource",async(req,res,next)=>{try{const key=collections[req.params.resource];if(!key||key==="inquiries")return res.status(404).json({message:"Resource cannot be created"});const db=await readStore();const now=timestamp();const item={...req.body,id:makeId(),createdAt:now,updatedAt:now};delete item.passwordHash;db[key].unshift(item);await writeStore(db);res.status(201).json(item)}catch(e){next(e)}});
