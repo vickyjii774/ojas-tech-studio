@@ -31,15 +31,19 @@ export default async function Home(){
             <Drift className="art-chip chip-top" duration={6}>DIGITAL EXPERIENCES</Drift>
             <Drift className="art-chip chip-bottom" duration={7} delay={1}>DESIGN × TECHNOLOGY</Drift>
             <span className="art-spark spark-one">✳</span><span className="art-spark spark-two">✦</span>
-            <div className="hero-quote-card">
-              <span>OUR POINT OF VIEW</span>
-              <p>Strategy is only valuable <em>when it moves something.</em></p>
-            </div>
           </div>
         </div>
         <div className="hero-scroll-cue"><span/> SCROLL TO EXPLORE <b>↓</b></div>
       </Container>
     </section>
+    <div className="hero-about-bridge">
+      <Container>
+        <div className="hero-quote-card">
+          <span>OUR POINT OF VIEW</span>
+          <p>Strategy is only valuable <em>when it moves something.</em></p>
+        </div>
+      </Container>
+    </div>
     <section className="intro-section">
       <Container><Reveal><SectionHeading eyebrow="A LITTLE ABOUT US" title="Good ideas deserve great execution." text="Ojas Tech Studio brings creative thinking and engineering together to build useful digital products, brands and experiences."/></Reveal>
         <Reveal delay={.12}><div className="intro-marquee" aria-label="Design, develop, grow"><div className="marquee-track"><span>DESIGN WITH PURPOSE <i>✳</i> BUILD WITH CLARITY <i>✳</i> MAKE IT MATTER <i>✳</i> DESIGN WITH PURPOSE <i>✳</i> BUILD WITH CLARITY <i>✳</i> MAKE IT MATTER <i>✳</i></span></div></div></Reveal>
