@@ -55,10 +55,14 @@ export default function CareersPage() {
       <section className="ojas-careers-openings">
         <Container>
           <div className="ojas-careers-openings-card">
-            <div className="ojas-careers-openings-icon"><BriefcaseBusiness size={24}/></div>
-            <h2>No listed openings<br/><em>at the moment.</em></h2>
-            <p>Even when a specific role isn’t listed, we’re happy to hear from thoughtful designers, developers and digital creatives. Tell us what you do well and what you’d love to work on.</p>
-            <a href="mailto:hello@ojastechstudio.com?subject=Open%20Application%20%E2%80%94%20Ojas%20Tech%20Studio" className="ojas-careers-email"><Mail size={17}/> hello@ojastechstudio.com <ArrowUpRight size={16}/></a>
+            <div className="ojas-careers-openings-orbit" aria-hidden="true"><span/><span/><i/></div>
+            <div className="ojas-careers-openings-content">
+              <div className="ojas-careers-openings-icon"><BriefcaseBusiness size={23}/></div>
+              <span className="ojas-careers-openings-status"><i/> CURRENTLY HIRING: NOT OPEN</span>
+              <h2>Nothing open<br/><em>just yet.</em></h2>
+              <p>We don’t have any listed roles right now, but great connections can start before a job opening does. If you’re a thoughtful designer, developer or digital creative, tell us what you’d love to bring to the studio.</p>
+              <a href="mailto:hello@ojastechstudio.com?subject=Open%20Application%20%E2%80%94%20Ojas%20Tech%20Studio" className="ojas-careers-email"><span className="ojas-careers-email-icon"><Mail size={17}/></span><span className="ojas-careers-email-label">Send an open application<small>hello@ojastechstudio.com</small></span><span className="ojas-careers-email-arrow"><ArrowUpRight size={19}/></span></a>
+            </div>
           </div>
         </Container>
       </section>
