@@ -31,7 +31,7 @@ export default function Header() {
         </Link>
 
         <nav className="desktop-nav" aria-label="Main navigation">
-          <div className="ojas-nav-services"><Link href="/services" className="ojas-nav-services-trigger" aria-haspopup="true">Services <ChevronDown size={14} /></Link><div className="ojas-nav-services-menu"><div className="ojas-nav-services-menu-head"><span>WHAT WE DO</span><small>Digital services, thoughtfully connected.</small></div>{serviceLinks.map(([id, label]) => (<Link key={id} href={"/services#" + id}><span className="ojas-nav-service-label">{label}</span><ArrowUpRight size={14} /></Link>))}<Link href="/services" className="ojas-nav-all-services">Explore all services <ArrowUpRight size={15}/></Link></div></div>
+          <div className="ojas-nav-services"><Link href="/services" className="ojas-nav-services-trigger" aria-haspopup="true">Services <ChevronDown size={14} /></Link><div className="ojas-nav-services-menu"><div className="ojas-nav-services-menu-head"><span>WHAT WE DO</span><small>Digital services, thoughtfully connected.</small></div>{serviceLinks.map(([id, label]) => (<Link key={id} href={"/services#" + id}><span className="ojas-nav-service-label">{label}</span><ArrowUpRight size={14} aria-hidden="true" /></Link>))}<Link href="/services" className="ojas-nav-all-services">Explore all services <ArrowUpRight size={15}/></Link></div></div>
           {links.map(([href, label]) => (
             <Link key={href} href={href}>{label}</Link>
           ))}
@@ -48,7 +48,7 @@ export default function Header() {
 
       {open && (
         <nav className="mobile-nav ojas-mobile-nav" aria-label="Mobile navigation">
-          <Link href="/services" onClick={() => setOpen(false)}>Services <ArrowUpRight size={15}/></Link><div className="ojas-mobile-service-links">{serviceLinks.map(([id, label], index) => (<Link key={id} href={"/services#" + id} onClick={() => setOpen(false)}>{label}</Link>))}</div>
+          <Link href="/services" onClick={() => setOpen(false)}>Services <ArrowUpRight size={15}/></Link><div className="ojas-mobile-service-links">{serviceLinks.map(([id, label]) => (<Link key={id} href={"/services#" + id} onClick={() => setOpen(false)}>{label}</Link>))}</div>
           {links.map(([href, label]) => (
             <Link key={href} href={href} onClick={() => setOpen(false)}>{label}</Link>
           ))}
