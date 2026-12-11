@@ -5872,3 +5872,16 @@ html{zoom:.9}
 @media(max-width:600px){.ojas-careers-openings-card{min-height:0;padding:34px 22px;border-radius:20px}.ojas-careers-openings-card:before{inset:8px;border-radius:14px}.ojas-careers-openings-orbit{right:-100px;top:14%;width:185px;height:185px;opacity:.32}.ojas-careers-openings-content{width:100%}.ojas-careers-openings-card h2{font-size:clamp(36px,10vw,46px)}.ojas-careers-openings-card>.ojas-careers-openings-content>p{font-size:12px;line-height:1.75}.ojas-careers-email{width:100%;min-width:0;gap:9px;padding:9px}.ojas-careers-email-label{font-size:11px}.ojas-careers-email-label small{font-size:9px}.ojas-careers-email-icon{width:35px;height:35px}.ojas-careers-email-arrow{width:31px;height:31px}}
 @media(hover:none){.ojas-careers-openings-card:hover{transform:none}.ojas-careers-email:hover{transform:none}}
 @media(prefers-reduced-motion:reduce){.ojas-careers-openings-card,.ojas-careers-openings-icon,.ojas-careers-email,.ojas-careers-email-icon,.ojas-careers-email-arrow,.ojas-careers-openings-orbit{animation:none!important;transition:none!important}}
+
+/* Admin editor: clear image upload and obvious record actions */
+.ojas-admin-image-field{display:flex;flex-direction:column;align-items:flex-start;gap:9px;width:100%}
+.ojas-admin-upload-button{display:inline-flex!important;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border:1px solid #cbd5e1;border-radius:9px;background:#f8fafc;color:#263895;font-size:13px;font-weight:700;cursor:pointer}
+.ojas-admin-upload-button:hover{border-color:#526ee8;background:#f1f5ff}
+.ojas-admin-upload-button input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.ojas-admin-image-field>small{font-size:11px;color:#7b8497}
+.ojas-admin-image-preview{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:10px;border:1px solid #e5eaf2;border-radius:10px;background:#fafbfe}
+.ojas-admin-image-preview img{width:104px;height:82px;object-fit:cover;border-radius:7px;background:#eef1f7}
+.ojas-admin-image-preview button{display:inline-flex;align-items:center;gap:5px;padding:8px 10px;border:1px solid #fecaca;border-radius:7px;background:#fff7f7;color:#b42318;font-size:12px;font-weight:700;cursor:pointer}
+.ojas-admin-delete-button{display:inline-flex!important;align-items:center;justify-content:center;gap:6px;min-height:34px;padding:0 10px!important;border:1px solid #fecaca!important;border-radius:7px;background:#fff7f7!important;color:#b42318!important;font-size:12px;font-weight:700}
+.ojas-admin-delete-button:hover{background:#fee2e2!important}
+.ojas-admin-record-actions{display:flex;align-items:center;gap:8px}
