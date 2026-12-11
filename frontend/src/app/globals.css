@@ -2765,3 +2765,137 @@ button,a,input,select,textarea{-webkit-tap-highlight-color:transparent}
   .ojas-service-detail.ojas-service-card,.ojas-service-card .ojas-service-learn svg{transition:none}
   .ojas-service-detail.ojas-service-card:hover{transform:none}
 }
+
+
+/* Find your starting point — polished individual service-choice cards */
+.ojas-service-finder-section{
+  position:relative;
+  overflow:hidden;
+  background:
+    radial-gradient(ellipse at 92% 8%,rgba(129,149,255,.12),transparent 34%),
+    linear-gradient(135deg,#f2f5fc 0%,#eaf0fc 52%,#f5f7fb 100%);
+}
+.ojas-service-finder-section:before{
+  content:"";
+  position:absolute;
+  width:460px;height:460px;
+  right:-250px;bottom:-260px;
+  border:1px solid rgba(64,91,208,.11);
+  border-radius:50%;
+  box-shadow:0 0 0 28px rgba(64,91,208,.025),0 0 0 58px rgba(64,91,208,.018);
+  pointer-events:none;
+}
+.ojas-service-finder-section>.container-shell{position:relative;z-index:1}
+.ojas-service-finder-heading{margin-bottom:42px}
+.ojas-service-finder-heading h2{max-width:620px}
+.ojas-service-finder-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:14px;
+  border:0;
+}
+.ojas-service-finder-item{
+  position:relative;
+  isolation:isolate;
+  display:flex;
+  align-items:center;
+  gap:17px;
+  min-height:106px;
+  padding:19px 20px;
+  overflow:hidden;
+  border:1px solid rgba(64,91,208,.14);
+  border-radius:14px;
+  background:linear-gradient(145deg,rgba(255,255,255,.96),rgba(248,250,255,.94));
+  box-shadow:0 5px 16px rgba(37,56,149,.045),inset 0 1px 0 #fff;
+  transition:transform .32s cubic-bezier(.2,.75,.2,1),border-color .32s,box-shadow .32s,background .32s;
+}
+.ojas-service-finder-item:before{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  left:0;top:14px;bottom:14px;
+  width:3px;
+  border-radius:0 3px 3px 0;
+  background:linear-gradient(180deg,#8195ff,#405bd0);
+  opacity:.82;
+  transition:top .3s,bottom .3s,width .3s;
+}
+.ojas-service-finder-item:after{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  width:150px;height:150px;
+  right:-88px;top:-92px;
+  border-radius:50%;
+  background:radial-gradient(circle,rgba(129,149,255,.15),transparent 70%);
+  opacity:0;
+  transform:scale(.7);
+  transition:opacity .35s,transform .45s;
+}
+.ojas-finder-number{
+  display:grid;
+  flex:0 0 42px;
+  width:42px;height:42px;
+  place-items:center;
+  border:1px solid rgba(64,91,208,.15);
+  border-radius:11px;
+  background:#edf2ff;
+  color:#405bd0;
+  font:800 11px ui-monospace,monospace;
+  letter-spacing:.06em;
+  transition:background .3s,color .3s,transform .3s,border-color .3s;
+}
+.ojas-finder-copy{display:flex;flex:1;min-width:0;flex-direction:column;gap:7px}
+.ojas-finder-copy b{
+  color:#24345f;
+  font-size:13px;
+  font-weight:700;
+  line-height:1.5;
+  transition:color .25s;
+}
+.ojas-finder-copy small{
+  color:#7180a1;
+  font-size:11px;
+  font-weight:600;
+  letter-spacing:.015em;
+}
+.ojas-finder-arrow{
+  display:grid;
+  flex:0 0 32px;
+  width:32px;height:32px;
+  place-items:center;
+  border:1px solid #e0e7fb;
+  border-radius:50%;
+  background:#f7f9ff;
+  color:#526ee8;
+  transition:transform .3s,background .3s,color .3s,border-color .3s;
+}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+  .ojas-service-finder-item:hover{
+    z-index:2;
+    padding-left:20px;
+    transform:translateY(-4px);
+    border-color:rgba(64,91,208,.34);
+    background:linear-gradient(145deg,#fff 0%,#f0f4ff 100%);
+    box-shadow:0 15px 28px rgba(37,56,149,.10),inset 0 1px 0 #fff;
+  }
+  .ojas-service-finder-item:hover:before{top:8px;bottom:8px;width:4px}
+  .ojas-service-finder-item:hover:after{opacity:1;transform:scale(1)}
+  .ojas-service-finder-item:hover .ojas-finder-number{
+    color:#fff;background:#405bd0;border-color:#405bd0;transform:translateY(-2px);
+  }
+  .ojas-service-finder-item:hover .ojas-finder-copy b{color:#253895}
+  .ojas-service-finder-item:hover .ojas-finder-arrow{
+    color:#fff;background:#405bd0;border-color:#405bd0;transform:translate(2px,-2px);
+  }
+}
+@media(max-width:650px){
+  .ojas-service-finder-grid{grid-template-columns:1fr;gap:11px}
+  .ojas-service-finder-item{min-height:88px;padding:15px 16px;gap:13px}
+  .ojas-finder-number{flex-basis:38px;width:38px;height:38px}
+  .ojas-finder-copy b{font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){
+  .ojas-service-finder-item,.ojas-service-finder-item:before,.ojas-service-finder-item:after,.ojas-finder-number,.ojas-finder-arrow{transition:none}
+  .ojas-service-finder-item:hover{transform:none}
+}
