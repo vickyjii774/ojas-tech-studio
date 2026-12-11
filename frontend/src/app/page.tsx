@@ -16,7 +16,7 @@ export default async function Home(){
       <Container>
         <div className="hero-grid">
           <div className="hero-copy">
-            <HeroMotion><span className="eyebrow"><i/> CREATIVE TECHNOLOGY STUDIO</span></HeroMotion>
+            
             <h1 className="hero-title"><KineticWord>Ideas into</KineticWord><br/><KineticWord className="hero-title-accent">digital impact</KineticWord><b className="hero-title-dot">.</b></h1>
             <HeroMotion><p className="hero-description">We combine thoughtful design, dependable technology and digital strategy to help ambitious businesses move forward.</p>
               <div className="hero-actions"><Link className="button button-motion" href="/contact">Start a project <ArrowUpRight size={17}/></Link><Link className="text-link" href="/work">Explore our work <ArrowRight size={16}/></Link></div>
@@ -52,15 +52,15 @@ export default async function Home(){
         <Reveal><SectionHeading eyebrow="OUR CAPABILITIES" title="From first idea to long-term growth." text="From first idea to long-term growth, we build the systems your brand needs to move forward."/></Reveal>
         <div className="ojas-services-grid">
           {[
-            {number:"01",title:"Web development",description:"Fast, scalable websites engineered to turn attention into meaningful action.",icon:icons[0],visual:"web"},
-            {number:"02",title:"Product & UI/UX",description:"Clear, intuitive digital experiences shaped around real people and real goals.",icon:icons[1],visual:"design"},
-            {number:"03",title:"App development",description:"Purpose-built mobile products that keep your business close to your customers.",icon:icons[3],visual:"app"},
-            {number:"04",title:"Digital growth",description:"Connected campaigns and brand systems designed to compound over time.",icon:icons[5],visual:"growth"},
-            {number:"05",title:"E-commerce & CMS",description:"Online stores and content systems you can run yourself, from first product to growing catalogue.",icon:icons[4],visual:"commerce"},
-            {number:"06",title:"Branding & identity",description:"A distinct, consistent identity so people recognise you everywhere they meet you.",icon:icons[2],visual:"brand"}
-          ].map((s,i)=><Reveal key={s.number} delay={i*.07}>
+            {title:"Web development",description:"Fast, scalable websites engineered to turn attention into meaningful action.",icon:icons[0],visual:"web"},
+            {title:"Product & UI/UX",description:"Clear, intuitive digital experiences shaped around real people and real goals.",icon:icons[1],visual:"design"},
+            {title:"App development",description:"Purpose-built mobile products that keep your business close to your customers.",icon:icons[3],visual:"app"},
+            {title:"Digital growth",description:"Connected campaigns and brand systems designed to compound over time.",icon:icons[5],visual:"growth"},
+            {title:"E-commerce & CMS",description:"Online stores and content systems you can run yourself, from first product to growing catalogue.",icon:icons[4],visual:"commerce"},
+            {title:"Branding & identity",description:"A distinct, consistent identity so people recognise you everywhere they meet you.",icon:icons[2],visual:"brand"}
+          ].map((s,i)=><Reveal key={s.title} delay={i*.07}>
             <Link href="/services" className={`ojas-service-card ojas-service-${s.visual}`}>
-              <div className="ojas-service-card-head"><span>{s.number}</span><ArrowUpRight size={19}/></div>
+              <div className="ojas-service-card-head"><ArrowUpRight size={19}/></div>
               <div className="ojas-service-visual" aria-hidden="true">
                 <div className="ojas-service-visual-orbit orbit-a"/><div className="ojas-service-visual-orbit orbit-b"/>
                 <div className="ojas-service-visual-core">{s.icon}</div>
@@ -75,12 +75,12 @@ export default async function Home(){
       </Container>
     </section>
     <section className="work-section">
-      <Container><Reveal><SectionHeading eyebrow="SELECTED WORK" title="Thoughtful work, made tangible." text="Explore selected projects and digital experiences from our studio."/></Reveal>
-        <div className="project-grid">{projects.map((p,i)=><Reveal key={p.id} delay={i*.1}><article className="project-card"><div className="project-visual">{p.coverImage?<img src={p.coverImage} alt={p.title||p.name||"Project"} style={{width:"100%",height:"100%",objectFit:"cover"}}/>:<div className="project-window"><span>{p.category||"DIGITAL PROJECT"}</span><h3>{p.title||p.name}</h3><p>{p.description}</p></div>}<small>0{i+1}</small><span className="project-view">VIEW PROJECT ↗</span></div><div className="project-meta"><h3>{p.title||p.name}</h3><p>{p.description}</p></div></article></Reveal>)}</div>
+      <Container><Reveal><SectionHeading eyebrow="" title="Thoughtful work, made tangible." text="Explore selected projects and digital experiences from our studio."/></Reveal>
+        <div className="project-grid">{projects.map((p,i)=><Reveal key={p.id} delay={i*.1}><article className="project-card"><div className="project-visual">{p.coverImage?<img src={p.coverImage} alt={p.title||p.name||"Project"} style={{width:"100%",height:"100%",objectFit:"cover"}}/>:<div className="project-window"><span>{p.category||"DIGITAL PROJECT"}</span><h3>{p.title||p.name}</h3><p>{p.description}</p></div>}<span className="project-view">VIEW PROJECT ↗</span></div><div className="project-meta"><h3>{p.title||p.name}</h3><p>{p.description}</p></div></article></Reveal>)}</div>
         {!projects.length&&<p className="empty-note">Our portfolio is being prepared. Check back soon.</p>}<Link href="/work" className="text-link">View all work <ArrowRight/></Link>
       </Container>
     </section>
-    <section className="approach-section"><Container><div className="approach-grid"><Reveal><SectionHeading light eyebrow="HOW WE WORK" title="From first thought to finished product." text="Discover. Define. Create. Launch and grow."/></Reveal><div className="steps-list">{["Discover","Define","Design & develop","Launch & grow"].map((s,i)=><Reveal key={s} delay={i*.1}><div className="step"><span>0{i+1}</span><h3>{s}</h3><ArrowUpRight/></div></Reveal>)}</div></div></Container></section>
+    <section className="approach-section"><Container><div className="approach-grid"><Reveal><SectionHeading light eyebrow="HOW WE WORK" title="From first thought to finished product." text="Discover. Define. Create. Launch and grow."/></Reveal><div className="steps-list">{["Discover","Define","Design & develop","Launch & grow"].map((s,i)=><Reveal key={s} delay={i*.1}><div className="step"><h3>{s}</h3><ArrowUpRight/></div></Reveal>)}</div></div></Container></section>
     <section className="cta-section"><Container><Reveal><div className="cta-panel"><span className="eyebrow">HAVE SOMETHING IN MIND?</span><h2>Let’s make<br/>something matter.</h2><Link href="/contact" className="button button-motion">Tell us about your project <ArrowUpRight/></Link><span className="cta-decoration">✳</span></div></Reveal></Container></section>
   </>;
 }
