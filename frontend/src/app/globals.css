@@ -3074,3 +3074,17 @@ button,a,input,select,textarea{-webkit-tap-highlight-color:transparent}
     font-size:clamp(28px,8vw,48px);
   }
 }
+
+
+/* FAQ watermark: OJAS only */
+.ojas-services-faq-section:before{
+  content:"OJAS";
+  right:0;
+  top:44px;
+  color:rgba(37,56,149,.045);
+  font-size:clamp(64px,11vw,150px);
+  letter-spacing:-.08em;
+}
+@media(max-width:650px){
+  .ojas-services-faq-section:before{top:24px;right:-4px;font-size:64px}
+}
