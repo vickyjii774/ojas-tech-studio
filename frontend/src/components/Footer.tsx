@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowRight, ArrowUp } from "lucide-react";
+import { ArrowRight, ArrowUp, Instagram, Facebook, Linkedin } from "lucide-react";\nimport { useEffect, useState } from "react";\nimport { api } from "@/lib/api";
 import Container from "./Container";
 
 const logo = "https://raw.githubusercontent.com/vickyjii774/ojas-tech-studio/main/public/images/ojas-logo.webp";
@@ -29,7 +29,7 @@ export default function Footer() {
             <Link href="/" className="ojas-footer-logo" aria-label="Ojas Tech Studio home">
               <Image src={logo} alt="Ojas Tech Studio" width={230} height={90} unoptimized />
             </Link>
-            <p className="ojas-footer-tagline">Design. Develop. Experience.</p>
+            <p className="ojas-footer-tagline">{settings.footerTagline || "Design. Develop. Experience."}</p>
           </div>
 
           <p className="ojas-footer-description">
@@ -57,13 +57,13 @@ export default function Footer() {
 
             <div className="ojas-footer-column ojas-footer-connect">
               <h3>CONNECT WITH US</h3>
-              <a href="mailto:hello@ojastechstudio.com">
+              <a href={`mailto:${contactEmail}`}>
                 <ArrowRight size={14} strokeWidth={2} aria-hidden="true" />
-                <span>hello@ojastechstudio.com</span>
+                <span>{contactEmail}</span>
               </a>
-              <a href="https://www.instagram.com/ojastechstudio/" target="_blank" rel="noreferrer">
+              <a href={instagramUrl} target="_blank" rel="noreferrer">
                 <ArrowRight size={14} strokeWidth={2} aria-hidden="true" />
-                <span>Instagram</span>
+                <span>{settings.instagramHandle || "Instagram"}</span>
               </a>
               <Link href="/contact">
                 <ArrowRight size={14} strokeWidth={2} aria-hidden="true" />
