@@ -4131,10 +4131,10 @@ button,a,input,select,textarea{-webkit-tap-highlight-color:transparent}
 }
 .ojas-rope-point:nth-of-type(even){grid-column:1}
 .ojas-rope-point:nth-of-type(odd){grid-column:2}
-.ojas-rope-point:nth-of-type(2){grid-row:1}
-.ojas-rope-point:nth-of-type(3){grid-row:2}
-.ojas-rope-point:nth-of-type(4){grid-row:3}
-.ojas-rope-point:nth-of-type(5){grid-row:4}
+.ojas-rope-point:nth-of-type(1){grid-row:1}
+.ojas-rope-point:nth-of-type(2){grid-row:2}
+.ojas-rope-point:nth-of-type(3){grid-row:3}
+.ojas-rope-point:nth-of-type(4){grid-row:4}
 .ojas-rope-point:nth-of-type(2),
 .ojas-rope-point:nth-of-type(4){justify-content:flex-end;text-align:right}
 .ojas-rope-copy{max-width:390px}
@@ -4212,10 +4212,10 @@ button,a,input,select,textarea{-webkit-tap-highlight-color:transparent}
     text-align:left;
     padding:12px 0 34px;
   }
-  .ojas-rope-point:nth-of-type(2){grid-row:1}
-  .ojas-rope-point:nth-of-type(3){grid-row:2}
-  .ojas-rope-point:nth-of-type(4){grid-row:3}
-  .ojas-rope-point:nth-of-type(5){grid-row:4}
+  .ojas-rope-point:nth-of-type(1){grid-row:1}
+  .ojas-rope-point:nth-of-type(2){grid-row:2}
+  .ojas-rope-point:nth-of-type(3){grid-row:3}
+  .ojas-rope-point:nth-of-type(4){grid-row:4}
   .ojas-rope-knot{
     left:-35px;
     width:62px;
