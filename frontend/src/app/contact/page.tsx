@@ -24,7 +24,7 @@ export default function Contact() {
   const contactEmail = settings.contactEmail || settings.inquiryEmail || settings.companyEmail || "hello@ojastechstudio.com";
   const instagramUrl = settings.instagramUrl || "https://www.instagram.com/ojastechstudio/";
   const facebookUrl = settings.facebookUrl || "https://www.facebook.com/";
-  const linkedinUrl = settings.linkedinUrl || "https://www.linkedin.com/";
+  const linkedinUrl = settings.linkedinUrl || "";
 
   async function submit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
