@@ -13,7 +13,7 @@ export function HeroMotion({children, className}: {children:ReactNode; className
   return <motion.div className={className} initial={reduce?false:{opacity:0,y:34}} animate={{opacity:1,y:0}} transition={{duration:1,ease:[0.22,1,0.36,1]}}>{children}</motion.div>;
 }
 
-export function Drift({children, className, duration=8, delay=0}: {children:ReactNode; className?:string; duration?:number; delay?:number}) {
+export function Drift({children, className, duration=8, delay=0}: {children?:ReactNode; className?:string; duration?:number; delay?:number}) {
   const reduce = useReducedMotion();
   return <motion.div className={className} animate={reduce?undefined:{y:[0,-13,0],rotate:[0,2,0]}} transition={{duration,delay,repeat:Infinity,ease:"easeInOut"}}>{children}</motion.div>;
 }
