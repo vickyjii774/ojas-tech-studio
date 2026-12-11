@@ -36,6 +36,43 @@ export default async function Home(){
         <div className="hero-scroll-cue"><span/> SCROLL TO EXPLORE <b>↓</b></div>
       </Container>
     </section>
+    <section className="strategy-section">
+      <Container>
+        <div className="strategy-intro">
+          <Reveal>
+            <span className="eyebrow"><i/> STRATEGY INTO SYSTEMS</span>
+            <h2>Strategy is only valuable <em>when it moves something.</em></h2>
+            <p>Nearly two decades at the intersection of business, marketing, and technology. Translating strategy into commercial systems that scale.</p>
+          </Reveal>
+        </div>
+        <div className="strategy-pillars">
+          <Reveal delay={.06}>
+            <article className="strategy-pillar">
+              <span className="strategy-number">01 / VENTURE STRATEGY</span>
+              <h3>Build<br/><em>Businesses.</em></h3>
+              <p>From positioning and go-to-market to commercial systems that turn a concept into an operating venture.</p>
+              <div className="strategy-tags"><span>Positioning</span><span>GTM</span><span>Commercial Systems</span></div>
+            </article>
+          </Reveal>
+          <Reveal delay={.14}>
+            <article className="strategy-pillar">
+              <span className="strategy-number">02 / PERFORMANCE</span>
+              <h3>Engineer<br/><em>Growth.</em></h3>
+              <p>Performance marketing, search, analytics and conversion systems focused on meaningful business outcomes.</p>
+              <div className="strategy-tags"><span>Search &amp; PPC</span><span>Analytics</span><span>Attribution</span></div>
+            </article>
+          </Reveal>
+          <Reveal delay={.22}>
+            <article className="strategy-pillar">
+              <span className="strategy-number">03 / AUTOMATION</span>
+              <h3>Apply<br/><em>AI.</em></h3>
+              <p>Agentic workflows and automation that help teams deliver more efficiently, consistently and intelligently.</p>
+              <div className="strategy-tags"><span>Autonomous Agents</span><span>Workflows</span><span>Intelligence</span></div>
+            </article>
+          </Reveal>
+        </div>
+      </Container>
+    </section>
     <section className="intro-section">
       <Container><Reveal><SectionHeading eyebrow="A LITTLE ABOUT US" title="Good ideas deserve great execution." text="Ojas Tech Studio brings creative thinking and engineering together to build useful digital products, brands and experiences."/></Reveal>
         <Reveal delay={.12}><div className="intro-marquee" aria-label="Design, develop, grow"><div className="marquee-track"><span>DESIGN WITH PURPOSE <i>✳</i> BUILD WITH CLARITY <i>✳</i> MAKE IT MATTER <i>✳</i> DESIGN WITH PURPOSE <i>✳</i> BUILD WITH CLARITY <i>✳</i> MAKE IT MATTER <i>✳</i></span></div></div></Reveal>
