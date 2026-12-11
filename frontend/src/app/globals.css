@@ -1971,3 +1971,39 @@ button,a,input,select,textarea{-webkit-tap-highlight-color:transparent}
   background:linear-gradient(135deg,#718bd7,#987dbd);
 }
 .ojas-about-values .value-card:hover h3{color:#4b5790}
+
+
+/* About principles — deep Ojas-blue card surfaces */
+.ojas-about-values .value-card{
+  border-color:rgba(37,56,149,.32);
+  background:linear-gradient(145deg,#253895 0%,#3049ad 58%,#405bd0 100%);
+  box-shadow:0 14px 30px rgba(25,43,119,.20),inset 0 1px 0 rgba(255,255,255,.16);
+}
+.ojas-about-values .value-card:before{
+  border-color:rgba(129,149,255,.38);
+  background:linear-gradient(145deg,#17286f 0%,#253895 55%,#354fb4 100%);
+  box-shadow:0 10px 22px rgba(16,29,69,.18);
+}
+.ojas-about-values .value-card:after{
+  background:linear-gradient(180deg,#b9ccff 0%,#8195ff 55%,#dce6ff 100%);
+}
+.ojas-about-values .value-card>span{
+  color:#dce6ff;
+  border-color:rgba(220,230,255,.28);
+  background:rgba(255,255,255,.12);
+}
+.ojas-about-values .value-card h3{color:#fff}
+.ojas-about-values .value-card p{color:rgba(235,240,255,.82)}
+.ojas-about-values .value-card:hover{
+  border-color:rgba(185,204,255,.62);
+  background:linear-gradient(145deg,#1d2e80 0%,#253895 52%,#526ee8 100%);
+  box-shadow:0 24px 48px rgba(20,35,105,.28),inset 0 1px 0 rgba(255,255,255,.2);
+}
+.ojas-about-values .value-card:hover:before{
+  background:linear-gradient(145deg,#101d55 0%,#1c2d7d 55%,#3049a8 100%);
+}
+.ojas-about-values .value-card:hover>span{
+  color:#253895;
+  background:#dce6ff;
+}
+.ojas-about-values .value-card:hover h3{color:#fff}
