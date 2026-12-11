@@ -19,7 +19,7 @@ export default function Header() {
   return (
     <header className="site-header ojas-anvaya-header">
       <div className="container-shell header-inner">
-        <Link href="/" className="brand" aria-label="Ojas Tech Studio home" onClick={() => setOpen(false)}>
+        <Link href="/" className="brand" aria-label="Ojas Tech Studio home" title="Go to homepage" onClick={() => setOpen(false)}>
           <Image src={logo} alt="Ojas Tech Studio" width={220} height={91} priority unoptimized />
         </Link>
 
