@@ -129,3 +129,52 @@
 .ojas-footer-legal a{color:#85857f;text-decoration:none;transition:color .2s}
 .ojas-footer-legal a:hover{color:#2860d8}
 @media(max-width:650px){.legal-hero{padding:42px 0}.legal-back{margin-bottom:38px}.legal-intro{font-size:15px}.legal-content{padding:45px 0 65px}.legal-content article h2{font-size:21px}.legal-content article p,.legal-content article li{font-size:14px}.legal-contact{padding:22px}.ojas-footer-legal{flex-direction:column;gap:8px}}
+
+/* Contact page — Ojas gradient-led enquiry experience */
+.ojas-contact-page{overflow:hidden;background:#fff}
+.ojas-contact-hero{position:relative;isolation:isolate;overflow:hidden;padding:105px 0 58px;background:linear-gradient(125deg,#f6f8ff 0%,#e9edff 48%,#f4f6ff 100%)}
+.ojas-contact-hero .container-shell{position:relative;z-index:2}
+.ojas-contact-glow{position:absolute;z-index:-1;pointer-events:none;border-radius:50%;filter:blur(2px)}
+.ojas-contact-glow-one{width:580px;height:580px;right:-100px;top:-330px;background:radial-gradient(circle,#8094f255 0%,#8094f200 70%)}
+.ojas-contact-glow-two{width:450px;height:450px;left:42%;bottom:-370px;background:radial-gradient(circle,#526ee84d 0%,#526ee800 70%)}
+.ojas-contact-heading{max-width:850px}
+.ojas-contact-eyebrow{display:inline-flex;align-items:center;gap:9px;color:#344ba8;font-size:10px;font-weight:800;letter-spacing:.16em}
+.ojas-contact-eyebrow svg{color:#526ee8}
+.ojas-contact-heading h1{margin:28px 0 22px;color:#111c3a;font:800 clamp(64px,9vw,116px)/.94 var(--head);letter-spacing:-.085em}
+.ojas-contact-heading h1 span{background:linear-gradient(100deg,#253895 5%,#526ee8 58%,#8b9cf4 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ojas-contact-heading>p{max-width:510px;margin:0;color:#626d8a;font-size:16px;line-height:1.85}
+.ojas-contact-scroll{display:flex;align-items:center;gap:12px;margin-top:75px;color:#52618c;font-size:9px;font-weight:800;letter-spacing:.16em}
+.ojas-contact-scroll svg{color:#253895}
+.ojas-contact-main{padding:100px 0 115px;background:#fff}
+.ojas-contact-layout{display:grid;grid-template-columns:.82fr 1.18fr;gap:clamp(55px,9vw,135px);align-items:start}
+.ojas-contact-section-label{color:#526ee8;font:800 10px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.12em}
+.ojas-contact-aside h2{margin:25px 0 18px;color:#142044;font:800 clamp(38px,4.5vw,57px)/1.08 var(--head);letter-spacing:-.065em}
+.ojas-contact-aside h2 span{background:linear-gradient(100deg,#253895,#526ee8 70%,#8b9cf4);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ojas-contact-aside-copy{max-width:390px;color:#69738b;font-size:14px;line-height:1.9}
+.ojas-contact-direct{display:flex;flex-direction:column;gap:10px;margin-top:39px;padding-top:20px;border-top:1px solid #e7eaf3}
+.ojas-contact-direct>span{color:#929bb0;font-size:9px;font-weight:800;letter-spacing:.15em}
+.ojas-contact-direct>a{display:inline-flex;align-items:center;gap:9px;color:#1c2c60;font-size:14px;font-weight:600;overflow-wrap:anywhere;transition:color .2s}
+.ojas-contact-direct>a:hover{color:#526ee8}
+.ojas-contact-note{display:flex;align-items:flex-start;gap:11px;margin-top:48px;padding:16px;background:#f3f5ff;border:1px solid #e6eaff;border-radius:6px}
+.ojas-contact-note-dot{flex:none;width:7px;height:7px;margin-top:6px;border-radius:50%;background:#526ee8;box-shadow:0 0 0 4px #526ee81a}
+.ojas-contact-note p{margin:0;color:#66718e;font-size:12px;line-height:1.7}
+.ojas-contact-form-wrap{padding:clamp(25px,4vw,46px);background:linear-gradient(145deg,#f8f9ff 0%,#eef1ff 100%);border:1px solid #e2e7ff;border-radius:9px;box-shadow:0 25px 70px #2538950d}
+.ojas-contact-form-heading h2{margin:16px 0 8px;color:#152143;font:800 32px/1.15 var(--head);letter-spacing:-.05em}
+.ojas-contact-form-heading p{margin:0;color:#737d96;font-size:13px;line-height:1.7}
+.ojas-contact-form{display:flex;flex-direction:column;gap:22px;margin-top:32px}
+.ojas-contact-fields{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.ojas-contact-form label{display:flex;flex-direction:column;gap:9px;min-width:0}
+.ojas-contact-form label>span{color:#34405f;font-size:11px;font-weight:700}
+.ojas-contact-form label b{color:#526ee8}
+.ojas-contact-form input,.ojas-contact-form select,.ojas-contact-form textarea{width:100%;min-width:0;padding:14px 15px;border:1px solid #dce2f5;border-radius:5px;background:#fff;color:#1b2544;font:13px var(--body);outline:none;transition:border-color .2s,box-shadow .2s}
+.ojas-contact-form input::placeholder,.ojas-contact-form textarea::placeholder{color:#a1a9bc}
+.ojas-contact-form select{color:#59647e}
+.ojas-contact-form textarea{resize:vertical;min-height:140px}
+.ojas-contact-form input:focus,.ojas-contact-form select:focus,.ojas-contact-form textarea:focus{border-color:#657de9;box-shadow:0 0 0 3px #526ee81a}
+.ojas-contact-submit-row{display:flex;align-items:center;justify-content:space-between;gap:20px}
+.ojas-contact-submit-row p{max-width:260px;margin:0;color:#828ba1;font-size:10px;line-height:1.6}
+.ojas-contact-submit-row button{display:inline-flex;align-items:center;justify-content:center;gap:18px;padding:14px 19px;border:0;border-radius:5px;background:linear-gradient(105deg,#253895 0%,#526ee8 65%,#7188f2 100%);color:#fff;font-size:12px;font-weight:700;cursor:pointer;box-shadow:0 10px 24px #25389525;transition:transform .2s,box-shadow .2s}
+.ojas-contact-submit-row button:hover{transform:translateY(-2px);box-shadow:0 14px 28px #25389535}
+.ojas-contact-status{margin:0;padding:12px 14px;border-radius:5px;background:#fff;color:#344ba8;font-size:12px;line-height:1.6}
+@media(max-width:800px){.ojas-contact-layout{grid-template-columns:1fr;gap:55px}.ojas-contact-aside-copy{max-width:600px}.ojas-contact-direct{margin-top:25px}.ojas-contact-note{max-width:440px}.ojas-contact-hero{padding:80px 0 45px}.ojas-contact-main{padding:75px 0 85px}}
+@media(max-width:560px){.ojas-contact-hero{padding:65px 0 38px}.ojas-contact-heading h1{font-size:clamp(58px,15vw,82px)}.ojas-contact-heading>p{font-size:14px}.ojas-contact-scroll{margin-top:50px}.ojas-contact-main{padding:58px 0 70px}.ojas-contact-fields{grid-template-columns:1fr}.ojas-contact-form-wrap{padding:23px 18px}.ojas-contact-form-heading h2{font-size:28px}.ojas-contact-submit-row{align-items:flex-start;flex-direction:column}.ojas-contact-submit-row button{width:100%}}
