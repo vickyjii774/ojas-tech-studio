@@ -2134,3 +2134,92 @@ button,a,input,select,textarea{-webkit-tap-highlight-color:transparent}
   .ojas-about-values .values-grid{gap:14px;padding-right:0}
   .ojas-about-values .value-card{min-height:190px;padding:23px}
 }
+
+
+/* Ojas principles motion system — ambient details and polished card interactions */
+.ojas-about-values{
+  --values-accent:#8fa9f3;
+}
+.ojas-about-values .container-shell{position:relative;z-index:2}
+.ojas-about-values .section-heading{
+  animation:ojasValuesHeadingIn .8s cubic-bezier(.2,.75,.25,1) both;
+}
+.ojas-about-values .section-heading .eyebrow{
+  display:inline-flex;
+  align-items:center;
+  gap:9px;
+}
+.ojas-about-values .section-heading .eyebrow:before{
+  content:"";
+  width:7px;height:7px;
+  border-radius:50%;
+  background:#526ee8;
+  box-shadow:0 0 0 4px rgba(82,110,232,.12),0 0 14px rgba(82,110,232,.3);
+  animation:ojasValuesPulse 2.8s ease-in-out infinite;
+}
+.ojas-about-values .values-grid{perspective:1000px}
+.ojas-about-values .value-card{
+  transform:translateY(0);
+  transform-origin:center bottom;
+  will-change:transform;
+  animation:ojasValueCardIn .7s cubic-bezier(.2,.75,.25,1) both;
+}
+.ojas-about-values .value-card:nth-child(2){animation-delay:.08s}
+.ojas-about-values .value-card:nth-child(3){animation-delay:.16s}
+.ojas-about-values .value-card:nth-child(4){animation-delay:.24s}
+.ojas-about-values .value-card:after{
+  transform:scaleY(.45);
+  transform-origin:top;
+  transition:transform .35s ease,opacity .35s ease;
+}
+.ojas-about-values .value-card:hover:after{
+  transform:scaleY(1);
+}
+.ojas-about-values .value-card>span{
+  transition:transform .3s ease,background .3s ease,border-color .3s ease;
+}
+.ojas-about-values .value-card:hover>span{
+  transform:translateY(-3px) rotate(-4deg);
+}
+.ojas-about-values .value-card h3{
+  transition:transform .3s ease,color .3s ease;
+}
+.ojas-about-values .value-card:hover h3{transform:translateX(3px)}
+.ojas-about-values .value-card p{transition:color .3s ease}
+.ojas-about-values:before{
+  animation:ojasValuesOrbit 42s linear infinite;
+}
+.ojas-about-values:after{
+  animation:ojasValuesGlow 12s ease-in-out infinite alternate;
+}
+@keyframes ojasValuesHeadingIn{
+  from{opacity:0;transform:translateY(18px)}
+  to{opacity:1;transform:translateY(0)}
+}
+@keyframes ojasValueCardIn{
+  from{opacity:0;transform:translateY(22px) scale(.985)}
+  to{opacity:1;transform:translateY(0) scale(1)}
+}
+@keyframes ojasValuesPulse{
+  0%,100%{box-shadow:0 0 0 4px rgba(82,110,232,.12),0 0 14px rgba(82,110,232,.3)}
+  50%{box-shadow:0 0 0 7px rgba(82,110,232,.07),0 0 20px rgba(82,110,232,.42)}
+}
+@keyframes ojasValuesOrbit{to{transform:rotate(360deg)}}
+@keyframes ojasValuesGlow{
+  from{opacity:.55;transform:translate3d(0,0,0) scale(.96)}
+  to{opacity:1;transform:translate3d(14px,-10px,0) scale(1.06)}
+}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+  .ojas-about-values .value-card:hover{
+    transform:translateY(-6px);
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  .ojas-about-values:before,.ojas-about-values:after,
+  .ojas-about-values .section-heading,
+  .ojas-about-values .value-card,
+  .ojas-about-values .section-heading .eyebrow:before{
+    animation:none!important;
+  }
+  .ojas-about-values .value-card{will-change:auto}
+}
