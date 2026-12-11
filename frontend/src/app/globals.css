@@ -1365,3 +1365,12 @@ button,a,input,select,textarea{-webkit-tap-highlight-color:transparent}
   .ojas-anvaya-header .desktop-nav{gap:4px}
   .ojas-anvaya-header .desktop-nav a{padding-left:11px;padding-right:11px}
 }
+
+
+/* Further compact desktop navigation spacing */
+.ojas-anvaya-header .desktop-nav{gap:0}
+.ojas-anvaya-header .desktop-nav a{padding-left:10px;padding-right:10px}
+@media(max-width:850px){
+  .ojas-anvaya-header .desktop-nav{gap:0}
+  .ojas-anvaya-header .desktop-nav a{padding-left:8px;padding-right:8px}
+}
