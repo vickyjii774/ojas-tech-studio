@@ -10,6 +10,8 @@ const logo = "https://raw.githubusercontent.com/vickyjii774/ojas-tech-studio/mai
 const quickLinks = [
   ["/", "Home"],
   ["/about", "About"],
+  ["/team", "Our Team"],
+  ["/careers", "Careers"],
   ["/services", "Services"],
   ["/work", "Our Work"],
   ["/insights", "Insights"],
