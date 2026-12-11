@@ -2381,3 +2381,24 @@ button,a,input,select,textarea{-webkit-tap-highlight-color:transparent}
   .ojas-about-values .value-card:hover h3{color:#263b65}
   .ojas-about-values .value-card:hover p{color:#58677f}
 }
+
+
+/* Match card hover accents to the Ojas logo light blue */
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+  .ojas-about-values .value-card:hover{
+    border-color:rgba(129,149,255,.48);
+    background:linear-gradient(155deg,#f5f8ff 0%,#eaf0ff 100%);
+    box-shadow:0 4px 10px rgba(37,56,149,.06),0 18px 32px rgba(37,56,149,.12),inset 0 1px 0 #fff;
+  }
+  .ojas-about-values .value-card:hover:after{
+    background:linear-gradient(180deg,#8195ff 0%,#b7c6ff 100%);
+  }
+  .ojas-about-values .value-card:hover>span{
+    color:#253895;
+    background:#dce6ff;
+    border-color:rgba(129,149,255,.42);
+    box-shadow:0 3px 10px rgba(64,91,208,.10);
+  }
+  .ojas-about-values .value-card:hover h3{color:#253895}
+  .ojas-about-values .value-card:hover p{color:#53658c}
+}
