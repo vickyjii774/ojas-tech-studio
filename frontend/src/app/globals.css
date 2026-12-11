@@ -198,3 +198,34 @@
 @media(max-width:850px){.ojas-footer-nav-card{padding:8px 24px}.ojas-footer-nav-card .ojas-footer-directory{grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 24px}}
 @media(max-width:600px){.ojas-reference-footer{background-size:100% auto}.ojas-footer-nav-card{padding:5px 18px;margin-bottom:24px;border-radius:14px}.ojas-footer-nav-card .ojas-footer-directory{grid-template-columns:1fr 1fr;gap:26px 14px;padding:24px 0}.ojas-footer-nav-card .ojas-footer-column:last-child{grid-column:1/-1}.ojas-footer-nav-card .ojas-footer-column:last-child>a{overflow-wrap:anywhere}}
 @media(prefers-reduced-motion:reduce){.ojas-reference-footer:before,.ojas-reference-footer:after{animation:none}}
+
+
+/* Footer refinement: stronger Ojas logo watermark, logo-blue typography, larger reading size */
+.ojas-reference-footer{
+  --ojas-brand-blue:#293b9b;
+  background-image:
+    linear-gradient(115deg,rgba(240,243,255,.84),rgba(240,243,255,.80)),
+    url("https://raw.githubusercontent.com/vickyjii774/ojas-tech-studio/main/public/images/ojas-logo.webp");
+  background-position:center center;
+  background-size:min(76vw,820px) auto;
+}
+.ojas-footer-tagline,
+.ojas-footer-column h3,
+.ojas-footer-column>a,
+.ojas-footer-bottom,
+.ojas-footer-legal a{color:var(--ojas-brand-blue)}
+.ojas-footer-tagline{font-size:19px;letter-spacing:-.02em}
+.ojas-footer-description{color:#293b9b;font-size:17px;line-height:1.75}
+.ojas-footer-column h3{font-size:13px;letter-spacing:.1em}
+.ojas-footer-column>a{font-size:15px;line-height:1.6}
+.ojas-footer-bottom{font-size:12px}
+.ojas-footer-legal a{font-size:12px}
+.ojas-footer-column>a:hover,.ojas-footer-legal a:hover{color:#526ee8}
+.ojas-footer-nav-card{background:rgba(255,255,255,.68);border-color:rgba(41,59,155,.28)}
+@media(max-width:600px){
+  .ojas-reference-footer{background-size:115% auto;background-position:center 58%}
+  .ojas-footer-description{font-size:15px}
+  .ojas-footer-column h3{font-size:11px}
+  .ojas-footer-column>a{font-size:13px}
+  .ojas-footer-bottom,.ojas-footer-legal a{font-size:10px}
+}
