@@ -5,7 +5,7 @@ import { randomUUID } from "node:crypto";
 const here=path.dirname(fileURLToPath(import.meta.url));
 const dataDir=path.resolve(process.env.DATA_DIR||path.join(here,"../data"));
 const dataFile=path.join(dataDir,"db.json");
-const defaults={adminUsers:[],services:[],projects:[],testimonials:[],insights:[],inquiries:[],siteSettings:[]};
+const defaults={adminUsers:[],services:[],projects:[],testimonials:[],insights:[],inquiries:[],team:[],siteSettings:[]};
 let writeQueue=Promise.resolve();
 async function ensureStore(){await fs.mkdir(dataDir,{recursive:true});try{await fs.access(dataFile)}catch{await fs.writeFile(dataFile,JSON.stringify(defaults,null,2)+"\n","utf8")}}
 export async function readStore(){await ensureStore();return {...defaults,...JSON.parse(await fs.readFile(dataFile,"utf8"))}}
