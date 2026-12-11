@@ -4072,3 +4072,160 @@ button,a,input,select,textarea{-webkit-tap-highlight-color:transparent}
   .hero-quote-card p{font-size:clamp(12px,3.45vw,21px);text-align:center;transform:rotate(-1deg)}
   .intro-section{padding-top:115px}
 }
+
+ 
+/* About page — continuous red climbing rope with a knot at every principle */
+.ojas-rope-story{
+  --rope-red:#c92f3b;
+  --rope-dark:#8e1725;
+  --rope-light:#ff8b88;
+  overflow:hidden;
+  background:
+    radial-gradient(ellipse at 12% 20%,rgba(201,47,59,.055),transparent 34%),
+    linear-gradient(180deg,#fff 0%,#f7f7f9 100%);
+}
+.ojas-rope-story .ojas-timeline-heading h2 em{color:var(--rope-red)}
+.ojas-rope-track{
+  position:relative;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  grid-template-rows:repeat(4,minmax(205px,auto));
+  column-gap:clamp(70px,12vw,180px);
+  max-width:1050px;
+  margin:0 auto;
+  padding:10px 0 0;
+}
+.ojas-rope-line{
+  position:absolute;
+  z-index:0;
+  top:0;
+  left:50%;
+  width:100px;
+  height:100%;
+  overflow:visible;
+  transform:translateX(-50%);
+}
+.ojas-rope-shadow,.ojas-rope-strand{
+  fill:none;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+.ojas-rope-shadow{
+  stroke:var(--rope-dark);
+  stroke-width:13;
+  opacity:.55;
+}
+.ojas-rope-strand{
+  stroke:var(--rope-red);
+  stroke-width:9;
+  stroke-dasharray:1 1.8;
+  filter:drop-shadow(1px 2px 1px rgba(80,10,18,.25));
+}
+.ojas-rope-point{
+  position:relative;
+  z-index:1;
+  display:flex;
+  align-items:center;
+  min-width:0;
+  padding:12px 0 42px;
+}
+.ojas-rope-point:nth-of-type(even){grid-column:1}
+.ojas-rope-point:nth-of-type(odd){grid-column:2}
+.ojas-rope-point:nth-of-type(2){grid-row:1}
+.ojas-rope-point:nth-of-type(3){grid-row:2}
+.ojas-rope-point:nth-of-type(4){grid-row:3}
+.ojas-rope-point:nth-of-type(5){grid-row:4}
+.ojas-rope-point:nth-of-type(2),
+.ojas-rope-point:nth-of-type(4){justify-content:flex-end;text-align:right}
+.ojas-rope-copy{max-width:390px}
+.ojas-rope-copy>span{
+  display:block;
+  margin-bottom:12px;
+  color:var(--rope-red);
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:.17em;
+}
+.ojas-rope-copy h3{
+  margin:0 0 12px;
+  color:#172653;
+  font:800 clamp(26px,3vw,39px)/1.08 var(--head);
+  letter-spacing:-.055em;
+}
+.ojas-rope-copy p{
+  max-width:370px;
+  margin:0;
+  color:#687590;
+  font-size:13px;
+  line-height:1.9;
+}
+.ojas-rope-point:nth-of-type(2) .ojas-rope-copy p,
+.ojas-rope-point:nth-of-type(4) .ojas-rope-copy p{margin-left:auto}
+.ojas-rope-knot{
+  position:absolute;
+  z-index:3;
+  top:50%;
+  left:50%;
+  width:76px;
+  height:76px;
+  transform:translate(-50%,-50%);
+  filter:drop-shadow(0 5px 4px rgba(80,10,18,.24));
+}
+.ojas-rope-knot i{
+  position:absolute;
+  display:block;
+  width:27px;
+  height:54px;
+  border:8px solid var(--rope-red);
+  border-radius:48% 48% 42% 42%;
+  background:transparent;
+  box-shadow:inset 2px 1px 0 var(--rope-light),2px 2px 0 var(--rope-dark);
+}
+.ojas-rope-knot i:nth-child(1){left:12px;top:9px;transform:rotate(48deg)}
+.ojas-rope-knot i:nth-child(2){right:12px;top:9px;transform:rotate(-48deg)}
+.ojas-rope-knot i:nth-child(3){left:25px;top:17px;transform:rotate(90deg) scale(.78)}
+.ojas-rope-knot b{
+  position:absolute;
+  left:28px;
+  top:28px;
+  width:20px;
+  height:20px;
+  border:7px solid var(--rope-dark);
+  border-radius:50%;
+  background:var(--rope-red);
+  box-shadow:inset 2px 2px 0 var(--rope-light);
+}
+@media(max-width:700px){
+  .ojas-rope-track{
+    grid-template-columns:70px minmax(0,1fr);
+    grid-template-rows:repeat(4,minmax(170px,auto));
+    column-gap:18px;
+    padding-top:6px;
+  }
+  .ojas-rope-line{
+    left:35px;
+    width:70px;
+  }
+  .ojas-rope-point:nth-of-type(n){
+    grid-column:2;
+    justify-content:flex-start;
+    text-align:left;
+    padding:12px 0 34px;
+  }
+  .ojas-rope-point:nth-of-type(2){grid-row:1}
+  .ojas-rope-point:nth-of-type(3){grid-row:2}
+  .ojas-rope-point:nth-of-type(4){grid-row:3}
+  .ojas-rope-point:nth-of-type(5){grid-row:4}
+  .ojas-rope-knot{
+    left:-35px;
+    width:62px;
+    height:62px;
+    transform:translate(-50%,-50%) scale(.82);
+  }
+  .ojas-rope-copy h3{font-size:25px}
+  .ojas-rope-copy p{font-size:12px}
+}
+@media(prefers-reduced-motion:no-preference){
+  .ojas-rope-strand{animation:ojasRopeShimmer 5s ease-in-out infinite alternate}
+  @keyframes ojasRopeShimmer{from{opacity:.82}to{opacity:1}}
+}
