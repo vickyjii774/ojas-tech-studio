@@ -48,7 +48,7 @@ export default function Header() {
 
       {open && (
         <nav className="mobile-nav ojas-mobile-nav" aria-label="Mobile navigation">
-          <Link href="/services" onClick={() => setOpen(false)}>Services <ArrowUpRight size={15}/></Link><div className="ojas-mobile-service-links">{serviceLinks.map(([id, label], index) => (<Link key={id} href={"/services#" + id} onClick={() => setOpen(false)}><span>0{index + 1}</span>{label}</Link>))}</div>
+          <Link href="/services" onClick={() => setOpen(false)}>Services <ArrowUpRight size={15}/></Link><div className="ojas-mobile-service-links">{serviceLinks.map(([id, label], index) => (<Link key={id} href={"/services#" + id} onClick={() => setOpen(false)}>{label}</Link>))}</div>
           {links.map(([href, label]) => (
             <Link key={href} href={href} onClick={() => setOpen(false)}>{label}</Link>
           ))}
