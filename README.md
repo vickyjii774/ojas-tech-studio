@@ -1,37 +1,48 @@
-# Ojas Tech Studio
+# Ojas Tech Studio — Full-stack platform
 
-Premium, responsive website for Ojas Tech Studio, built with Next.js, React, TypeScript and Tailwind CSS.
+This repository is an npm-workspaces monorepo.
 
-## Development
+- frontend/: Next.js, React, TypeScript and Tailwind CSS.
+- backend/: Node.js, Express, Prisma and PostgreSQL.
 
-```bash
-npm install
-npm run dev
-```
+## Requirements
+- Node.js 20+
+- PostgreSQL 15+
+- npm 10+
 
-Open http://localhost:3000.
+## Local setup
+1. Copy the root .env.example into backend/.env and set DATABASE_URL, JWT_SECRET and a strong ADMIN_PASSWORD.
+2. Create frontend/.env.local with NEXT_PUBLIC_API_URL=http://localhost:5000/api.
+3. Run npm install from the repository root.
+4. Run npm run db:generate.
+5. Run npm run db:migrate.
+6. Run npm run db:seed.
+7. Run npm run dev to start frontend and backend together.
 
-## Production checks
+Frontend: http://localhost:3000
+Backend health: http://localhost:5000/api/health
+Admin CMS: http://localhost:3000/admin
 
-```bash
-npm run lint
-npm run build
-```
+## Dynamic website
+Published services, featured projects and published insights are loaded from PostgreSQL through the Express API. Contact enquiries are saved to PostgreSQL. The admin area supports authentication, dashboard counts, JSON-based create/update/delete content management, and enquiry review.
 
-## Contact form setup
+## API
+- POST /api/auth/login
+- GET /api/public/home
+- GET /api/public/services
+- GET /api/public/projects
+- GET /api/public/insights
+- POST /api/public/inquiries
+- GET /api/admin/dashboard
+- GET/POST /api/admin/:resource
+- PATCH/DELETE /api/admin/:resource/:id
+- PATCH /api/admin/inquiries/:id/status
+- POST /api/admin/upload
 
-The contact form uses the Resend email API.
+Resources: services, projects, insights, testimonials, inquiries, settings.
 
-1. Create a Resend account and verify a domain you control.
-2. Copy `.env.example` to `.env.local`.
-3. Set `RESEND_API_KEY`, `CONTACT_TO_EMAIL`, and `CONTACT_FROM_EMAIL`.
-4. Use a verified sender address for `CONTACT_FROM_EMAIL`.
-5. Add the same variables in your Vercel project settings before deployment.
+## Images and email
+Cloudinary upload requires CLOUDINARY_CLOUD_NAME, CLOUDINARY_API_KEY and CLOUDINARY_API_SECRET. Contact enquiries are saved even if email delivery is not configured. Set Resend credentials to enable email notifications.
 
-Without these variables the API returns a service-not-configured response; enquiries are not silently treated as sent.
-
-## Notes
-
-- The portfolio entries are labelled as concepts. Replace them with real, approved projects before representing them as completed client work.
-- Update the canonical domain in `src/app/layout.tsx` once the official domain is confirmed.
-- The website does not need a database for this initial marketing-site release.
+## Deployment
+Deploy frontend and backend as separate services. Set NEXT_PUBLIC_API_URL in Vercel to the backend public API base ending in /api. Set FRONTEND_URL in the backend environment to the frontend origin. Configure DATABASE_URL, JWT_SECRET, ADMIN_PASSWORD and optional Cloudinary/Resend credentials on the backend. Never commit secrets.
