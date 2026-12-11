@@ -289,3 +289,33 @@
  .ojas-footer-nav-card .ojas-footer-column h3{font-size:12px}
  .ojas-footer-description{font-size:15px}
 }
+
+
+/* Ojas navigation inspired by Anvayaa's simple link row and standout Let's Talk CTA */
+.ojas-anvaya-header{height:94px;background:rgba(255,255,255,.94);border-bottom:1px solid rgba(41,59,155,.10);box-shadow:0 5px 24px rgba(22,39,92,.035)}
+.ojas-anvaya-header .header-inner{gap:32px}
+.ojas-anvaya-header .brand{width:190px;flex:none}
+.ojas-anvaya-header .brand img{display:block;width:100%;height:auto}
+.ojas-anvaya-header .desktop-nav{align-items:center;justify-content:center;gap:clamp(20px,3vw,42px);flex:1}
+.ojas-anvaya-header .desktop-nav a{color:#25347f;font-size:14px;font-weight:600;white-space:nowrap;transition:color .2s}
+.ojas-anvaya-header .desktop-nav a:hover{color:#657ce8}
+.ojas-anvaya-header .desktop-nav a:after{bottom:-10px;height:2px;background:#526ee8}
+.ojas-anvaya-header .ojas-lets-talk{display:inline-flex;align-items:center;gap:17px;min-width:132px;justify-content:center;padding:15px 19px;border-radius:4px;background:#293b9b;color:#fff;font-size:13px;font-weight:700;box-shadow:0 8px 22px rgba(41,59,155,.16);transition:background .25s,transform .25s,box-shadow .25s}
+.ojas-anvaya-header .ojas-lets-talk:hover{background:#526ee8;transform:translateY(-2px);box-shadow:0 12px 26px rgba(41,59,155,.22)}
+.ojas-mobile-nav{padding:12px 24px 22px}
+.ojas-mobile-nav>a{display:flex;align-items:center;justify-content:space-between;color:#25347f;font-weight:600}
+.ojas-mobile-nav .ojas-mobile-lets-talk{margin-top:12px;padding:14px 16px;border:0;border-radius:4px;background:#293b9b;color:#fff}
+@media(max-width:850px){
+ .ojas-anvaya-header .header-inner{gap:18px}
+ .ojas-anvaya-header .brand{width:160px}
+ .ojas-anvaya-header .desktop-nav{gap:14px}
+ .ojas-anvaya-header .desktop-nav a{font-size:12px}
+ .ojas-anvaya-header .ojas-lets-talk{min-width:112px;padding:13px 12px;gap:8px;font-size:12px}
+}
+@media(max-width:650px){
+ .ojas-anvaya-header{height:74px}
+ .ojas-anvaya-header .brand{width:148px}
+ .ojas-anvaya-header .desktop-nav,.ojas-anvaya-header .ojas-lets-talk{display:none}
+ .ojas-anvaya-header .mobile-toggle{display:block}
+ .ojas-mobile-nav{top:74px}
+}
