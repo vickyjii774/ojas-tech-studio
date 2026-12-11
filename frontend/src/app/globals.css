@@ -2574,3 +2574,15 @@ button,a,input,select,textarea{-webkit-tap-highlight-color:transparent}
 @media(max-width:900px){
   .ojas-anvaya-header .ojas-nav-services-menu{display:none}
 }
+
+
+/* Dropdown should open on hover, not remain pinned after a click */
+.ojas-anvaya-header .ojas-nav-services:hover .ojas-nav-services-menu{
+  opacity:1;visibility:visible;pointer-events:auto;transform:translate(-50%,0);
+}
+.ojas-anvaya-header .ojas-nav-services:focus-within .ojas-nav-services-menu{
+  opacity:0;visibility:hidden;pointer-events:none;transform:translate(-50%,10px);
+}
+.ojas-anvaya-header .ojas-nav-services:hover:focus-within .ojas-nav-services-menu{
+  opacity:1;visibility:visible;pointer-events:auto;transform:translate(-50%,0);
+}
