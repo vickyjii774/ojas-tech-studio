@@ -5899,3 +5899,34 @@ html{zoom:.9}
 .ojas-admin-settings-panel input:focus,.ojas-admin-settings-panel textarea:focus{border-color:#526ee8;box-shadow:0 0 0 3px #526ee81c}
 .ojas-admin-settings-panel .ojas-admin-upload-button{margin-top:2px}
 @media(max-width:650px){.ojas-admin-settings-grid{grid-template-columns:1fr}.ojas-admin-settings-grid .wide{grid-column:auto}}
+
+
+/* Homepage section rhythm and lightweight graphic atmosphere */
+.ojas-services-section{
+  padding-top:clamp(52px,6vw,76px);
+  padding-bottom:clamp(54px,6vw,78px);
+}
+.ojas-services-section .section-heading{margin-bottom:30px}
+.ojas-service-card{min-height:370px}
+.work-section{
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  padding:clamp(56px,6.5vw,82px) 0;
+  background:linear-gradient(180deg,#fbfcff 0%,#f5f7ff 100%);
+}
+.work-section>.container-shell{position:relative;z-index:1}
+.work-section>.container-shell>.section-heading{margin-bottom:28px}
+.work-section .project-grid{gap:20px}
+.ojas-empty-work{min-height:190px}
+.ojas-empty-work-art{animation:ojas-work-float 5s ease-in-out infinite}
+@keyframes ojas-work-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@media(max-width:650px){
+  .ojas-services-section{padding:48px 0 54px}
+  .ojas-services-section .section-heading{margin-bottom:24px}
+  .ojas-service-card{min-height:340px}
+  .work-section{padding:48px 0 56px}
+  .work-section>.container-shell>.section-heading{margin-bottom:22px}
+  .ojas-empty-work{min-height:170px;padding-top:26px;padding-bottom:26px}
+}
+@media(prefers-reduced-motion:reduce){.ojas-empty-work-art{animation:none}}
