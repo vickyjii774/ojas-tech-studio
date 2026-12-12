@@ -38,9 +38,15 @@ export default async function CareersPage() {
       <section className="ojas-careers-openings"><Container><div className="ojas-careers-openings-card">
         <div className="ojas-careers-openings-orbit" aria-hidden="true"><span/><span/><i/></div>
         <div className="ojas-careers-openings-content"><div className="ojas-careers-openings-icon"><BriefcaseBusiness size={23}/></div>
-          <span className="ojas-careers-openings-status"><i/> {settings.careersStatus || "CURRENTLY HIRING: NOT OPEN"}</span>
-          <h2>{settings.careersOpeningsTitle || <>Nothing open<br/><em>just yet.</em></>}</h2>
-          <p>{settings.careersOpeningsText || "We don’t have any listed roles right now, but great connections can start before a job opening does. If you’re a thoughtful designer, developer or digital creative, tell us what you’d love to bring to the studio."}</p>
+          <span className="ojas-careers-openings-status"><i/> {settings.careersStatus || "3 OPEN POSITIONS"}</span>
+          <h2>{settings.careersOpeningsTitle || <>Find your<br/><em>place at Ojas.</em></>}</h2>
+          <p>{settings.careersOpeningsText || "We’re growing our creative and technical team. Explore the sample openings below and reach out with your portfolio and a little about yourself."}</p>
+          <div className="ojas-career-roles">
+            <article><span>DESIGN · FULL-TIME</span><h3>UI/UX Designer</h3><p>Design intuitive websites and products, from wireframes to polished prototypes.</p><a href={`mailto:${careersEmail}?subject=Application%20%E2%80%94%20UI%2FUX%20Designer`}>Apply for this role <ArrowUpRight size={15}/></a></article>
+            <article><span>ENGINEERING · FULL-TIME</span><h3>Frontend Developer</h3><p>Build responsive interfaces with React, Next.js and a strong eye for detail.</p><a href={`mailto:${careersEmail}?subject=Application%20%E2%80%94%20Frontend%20Developer`}>Apply for this role <ArrowUpRight size={15}/></a></article>
+            <article><span>GROWTH · INTERNSHIP</span><h3>Digital Marketing Associate</h3><p>Support content, social campaigns and digital growth for ambitious brands.</p><a href={`mailto:${careersEmail}?subject=Application%20%E2%80%94%20Digital%20Marketing`}>Apply for this role <ArrowUpRight size={15}/></a></article>
+          </div>
+          <p className="ojas-career-demo-note">Sample openings for website preview — confirm role details and availability before publishing.</p>
           <a href={`mailto:${careersEmail}?subject=Open%20Application%20%E2%80%94%20Ojas%20Tech%20Studio`} className="ojas-careers-email"><span className="ojas-careers-email-icon"><Mail size={17}/></span><span className="ojas-careers-email-label">Send an open application<small>{careersEmail}</small></span><span className="ojas-careers-email-arrow"><ArrowUpRight size={19}/></span></a>
         </div>
       </div></Container></section>
