@@ -6155,3 +6155,82 @@ html{zoom:.9}
   .hero-quote-card .hero-quote-main{font-size:25px}
   .hero-quote-card p em{font-size:16px}
 }
+
+
+/* Reference-inspired hero statement: bold brand-colour headline + expressive italic serif */
+.hero-quote-card{
+  min-height:0;
+  margin-top:-58px;
+  padding:20px 12px 26px;
+}
+.hero-quote-card p{
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  gap:0;
+  width:100%;
+  margin:0;
+  color:#405bd0;
+  font-family:var(--head),Arial,sans-serif;
+  font-size:clamp(42px,6.25vw,86px);
+  font-style:normal;
+  font-weight:800;
+  letter-spacing:-.055em;
+  line-height:.98;
+  text-align:left;
+  white-space:normal;
+  text-wrap:balance;
+  transform:none;
+  text-shadow:none;
+}
+.hero-quote-card .hero-quote-main{
+  display:block;
+  color:#405bd0;
+  font-family:var(--head),Arial,sans-serif;
+  font-size:inherit;
+  font-style:normal;
+  font-weight:800;
+  letter-spacing:-.055em;
+  line-height:.98;
+}
+.hero-quote-card p em{
+  display:block;
+  align-self:flex-start;
+  margin-top:2px;
+  color:#f04e23;
+  font-family:'Instrument Serif',Georgia,serif;
+  font-size:clamp(48px,6.5vw,88px);
+  font-style:italic;
+  font-weight:400;
+  letter-spacing:-.035em;
+  line-height:.98;
+}
+.hero-quote-card:hover p{color:#314eaa;transform:translateY(-2px);text-shadow:none}
+.hero-quote-card:hover .hero-quote-main{color:#314eaa}
+.hero-quote-card:hover em{color:#f04e23}
+@media(max-width:650px){
+  .hero-about-bridge .hero-quote-card{
+    margin-top:-34px;
+    padding:13px 2px 18px;
+  }
+  .hero-quote-card p{
+    align-items:center;
+    font-size:clamp(35px,8.1vw,54px);
+    letter-spacing:-.055em;
+    line-height:1;
+    text-align:center;
+  }
+  .hero-quote-card .hero-quote-main{font-size:inherit}
+  .hero-quote-card p em{
+    align-self:center;
+    margin-top:4px;
+    font-size:clamp(39px,8.5vw,58px);
+    line-height:1;
+  }
+  .hero-quote-card:before{left:1%;width:38px;height:38px}
+  .hero-quote-card:after{right:1%;width:27px;height:27px}
+}
+@media(max-width:380px){
+  .hero-quote-card p{font-size:32px}
+  .hero-quote-card p em{font-size:36px}
+}
