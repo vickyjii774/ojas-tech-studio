@@ -51,7 +51,6 @@ export default async function CareersPage() {
           <a href={`mailto:${careersEmail}?subject=Open%20Application%20%E2%80%94%20Ojas%20Tech%20Studio`} className="ojas-careers-email"><span className="ojas-careers-email-icon"><Mail size={17}/></span><span className="ojas-careers-email-label">Send an open application<small>{careersEmail}</small></span><span className="ojas-careers-email-arrow"><ArrowUpRight size={19}/></span></a>
         </div>
       </div></Container></section>
-      <section className="ojas-careers-bottom"><Container><div><h2>{settings.careersBottomHeading || <>Your next chapter<br/><em>could start here.</em></>}</h2></div><Link href="/contact" className="ojas-careers-contact">Get in touch <ArrowUpRight size={17}/></Link></Container></section>
     </main>
   );
 }
