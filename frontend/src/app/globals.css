@@ -6084,3 +6084,39 @@ html{zoom:.9}
 @media(prefers-reduced-motion:reduce){
   .hero-quote-card,.hero-quote-card:before,.hero-quote-card:after,.hero-quote-card p,.hero-quote-card em{transition:none!important}
 }
+
+
+/* Hero statement typography: preserve the original Anton typeface with a two-line hierarchy */
+.hero-quote-card p{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:7px;
+  font-family:'Anton',var(--head);
+  font-weight:400;
+  line-height:1.05;
+  letter-spacing:.012em;
+}
+.hero-quote-card .hero-quote-main{
+  display:block;
+  color:#263b91;
+  font-size:clamp(30px,4.2vw,52px);
+  line-height:1.04;
+}
+.hero-quote-card p em{
+  display:block;
+  color:#d52f3b;
+  font-family:'Anton',var(--head);
+  font-size:clamp(18px,2.25vw,27px);
+  line-height:1.12;
+  font-style:normal;
+}
+@media(max-width:650px){
+  .hero-quote-card p{gap:5px}
+  .hero-quote-card .hero-quote-main{font-size:clamp(25px,7.2vw,36px)}
+  .hero-quote-card p em{font-size:clamp(16px,4.6vw,21px)}
+}
+@media(max-width:380px){
+  .hero-quote-card .hero-quote-main{font-size:25px}
+  .hero-quote-card p em{font-size:16px}
+}
