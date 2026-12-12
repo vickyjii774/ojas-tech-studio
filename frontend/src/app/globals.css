@@ -6450,3 +6450,12 @@ html{zoom:.9}
  .ojas-career-role-details{grid-template-columns:1fr;gap:20px;padding:21px 18px}
  .ojas-career-role-details>a{grid-column:auto}
 }
+
+
+/* Clearer seniority labels and persistent Ojas-blue application actions */
+.ojas-career-role-top>b{font-size:12px!important;line-height:1.2;letter-spacing:.13em;color:#f04e23!important}
+.ojas-career-role-details>a,
+.ojas-career-role-details>a:hover,
+.ojas-career-role-details>a:focus-visible{background:#405bd0!important;color:#fff!important}
+.ojas-career-role-details>a:hover{box-shadow:0 10px 24px rgba(64,91,208,.2);transform:translateY(-2px)}
+.ojas-career-role[open] .ojas-career-role-toggle{color:#405bd0}
