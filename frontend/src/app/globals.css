@@ -6360,3 +6360,18 @@ html{zoom:.9}
  .ojas-home-careers-grid{grid-template-columns:1fr}
  .ojas-home-careers-grid p{min-height:0}
 }
+
+
+/* Header quote / talk CTA: orange default, blue hover */
+.header-cta,.ojas-lets-talk{
+  background:#f04e23!important;
+  border-color:#f04e23!important;
+  color:#fff!important;
+  transition:background .25s ease,border-color .25s ease,transform .25s ease,box-shadow .25s ease;
+}
+.header-cta:hover,.ojas-lets-talk:hover{
+  background:#405bd0!important;
+  border-color:#405bd0!important;
+  color:#fff!important;
+  box-shadow:0 10px 25px rgba(64,91,208,.22)!important;
+}
