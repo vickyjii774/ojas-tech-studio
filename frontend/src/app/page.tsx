@@ -37,7 +37,7 @@ export default async function Home(){
     </section>
     <div className="hero-about-bridge">
       <Container>
-        <div className="hero-quote-card">
+        <div className="hero-quote-card group relative mx-auto flex items-center justify-center px-4 py-5 sm:px-8">
           <p>Strategy is only valuable <em>when it moves something.</em></p>
         </div>
       </Container>
