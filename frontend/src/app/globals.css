@@ -5998,3 +5998,89 @@ html{zoom:.9}
   .approach-section .ojas-process-card:hover,
   .approach-section .ojas-process-card:active{animation:none!important}
 }
+
+
+/* Hero statement: remove the boxed panel and let the typography and orbit graphics lead */
+.hero-about-bridge{z-index:8;pointer-events:none}
+.hero-about-bridge>.container-shell{pointer-events:none}
+.hero-quote-card{
+  width:100%;
+  max-width:100%;
+  min-height:104px;
+  margin-top:-52px;
+  padding:22px 30px 26px;
+  overflow:visible;
+  border:0;
+  border-radius:0;
+  background:transparent;
+  box-shadow:none;
+  backdrop-filter:none;
+  isolation:isolate;
+  pointer-events:auto;
+  transition:transform .35s cubic-bezier(.2,.8,.2,1);
+}
+.hero-quote-card:before,
+.hero-quote-card:after{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  pointer-events:none;
+  border:1px solid rgba(82,110,232,.22);
+  border-radius:999px;
+  opacity:.62;
+  transition:transform .55s ease,opacity .35s ease,border-color .35s ease;
+}
+.hero-quote-card:before{
+  width:76px;height:76px;left:5%;top:50%;
+  transform:translateY(-50%) rotate(-22deg);
+  box-shadow:0 0 0 9px rgba(82,110,232,.035),0 0 0 19px rgba(82,110,232,.025);
+}
+.hero-quote-card:after{
+  width:44px;height:44px;right:7%;top:50%;
+  transform:translateY(-50%) rotate(28deg);
+  border-style:dashed;
+}
+.hero-quote-card p{
+  position:relative;
+  z-index:1;
+  color:#263b91;
+  font:400 clamp(19px,2.65vw,34px)/1.14 'Anton',var(--head);
+  letter-spacing:.012em;
+  text-align:center;
+  white-space:normal;
+  text-wrap:balance;
+  transform:none;
+  text-shadow:none;
+  transition:color .3s ease,transform .35s ease,text-shadow .3s ease;
+}
+.hero-quote-card em{color:#d52f3b;font-style:inherit;transition:color .3s ease}
+.hero-quote-card:hover{transform:translateY(-5px)}
+.hero-quote-card:hover:before{
+  transform:translateY(-50%) rotate(12deg) scale(1.14);
+  opacity:1;border-color:rgba(64,91,208,.48)
+}
+.hero-quote-card:hover:after{
+  transform:translateY(-50%) rotate(80deg) scale(1.18);
+  opacity:1;border-color:rgba(213,47,59,.42)
+}
+.hero-quote-card:hover p{color:#172451;transform:scale(1.025);text-shadow:0 8px 24px rgba(37,56,149,.10)}
+.hero-quote-card:hover em{color:#b92332}
+@media(max-width:650px){
+  .hero-about-bridge .hero-quote-card{
+    width:100%;max-width:100%;margin-top:-34px;
+    min-height:86px;padding:15px 12px 17px;overflow:visible
+  }
+  .hero-quote-card p{font-size:clamp(18px,5.1vw,24px);line-height:1.18;white-space:normal;text-wrap:balance;transform:none}
+  .hero-quote-card:before{width:45px;height:45px;left:0;box-shadow:0 0 0 6px rgba(82,110,232,.03)}
+  .hero-quote-card:after{width:30px;height:30px;right:1%}
+  .hero-quote-card:hover{transform:translateY(-3px)}
+  .hero-quote-card:hover p{transform:scale(1.01)}
+  .intro-section{padding-top:112px}
+}
+@media(max-width:380px){
+  .hero-about-bridge .hero-quote-card{padding:13px 8px}
+  .hero-quote-card p{font-size:18px;line-height:1.2}
+}
+@media(prefers-reduced-motion:reduce){
+  .hero-quote-card,.hero-quote-card:before,.hero-quote-card:after,.hero-quote-card p,.hero-quote-card em{transition:none!important}
+}
