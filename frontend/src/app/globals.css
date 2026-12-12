@@ -6120,3 +6120,38 @@ html{zoom:.9}
   .hero-quote-card .hero-quote-main{font-size:25px}
   .hero-quote-card p em{font-size:16px}
 }
+
+
+/* Match the original Anton treatment, now italic and split across two lines */
+.hero-quote-card p{
+  font-family:'Anton',var(--head);
+  font-style:italic;
+  font-weight:400;
+  letter-spacing:.015em;
+  transform:rotate(-1.2deg);
+}
+.hero-quote-card .hero-quote-main{
+  color:#d52f3b;
+  font-family:'Anton',var(--head);
+  font-size:clamp(30px,4.2vw,52px);
+  font-style:italic;
+  font-weight:400;
+  line-height:1.04;
+}
+.hero-quote-card p em{
+  color:#d52f3b;
+  font-family:'Anton',var(--head);
+  font-size:clamp(18px,2.25vw,27px);
+  font-style:italic;
+  font-weight:400;
+  line-height:1.12;
+}
+@media(max-width:650px){
+  .hero-quote-card p{transform:rotate(-1deg)}
+  .hero-quote-card .hero-quote-main{font-size:clamp(25px,7.2vw,36px)}
+  .hero-quote-card p em{font-size:clamp(16px,4.6vw,21px)}
+}
+@media(max-width:380px){
+  .hero-quote-card .hero-quote-main{font-size:25px}
+  .hero-quote-card p em{font-size:16px}
+}
