@@ -8,8 +8,17 @@ export const metadata={title:"Our Team | Ojas Tech Studio",description:"Meet the
 type Member={id:string;name:string;role:string;location?:string;bio:string;photo?:string;linkedin?:string;instagram?:string;email?:string};
 
 export default async function TeamPage(){
+  const sampleTeam:Member[]=[
+    {id:"sample-01",name:"Aarav Sharma",role:"Creative Director",location:"Kathmandu, Nepal",bio:"Brings brand thinking, visual direction and a clear creative point of view to every project."},
+    {id:"sample-02",name:"Maya Karki",role:"UI/UX Designer",location:"Kathmandu, Nepal",bio:"Turns complex ideas into thoughtful interfaces and easy-to-use digital experiences."},
+    {id:"sample-03",name:"Rohan Thapa",role:"Frontend Developer",location:"Kathmandu, Nepal",bio:"Builds responsive, accessible interfaces with an eye for performance and detail."},
+    {id:"sample-04",name:"Nisha Adhikari",role:"Full-Stack Developer",location:"Kathmandu, Nepal",bio:"Connects polished frontend experiences with reliable backend systems and APIs."},
+    {id:"sample-05",name:"Sujal Gurung",role:"Digital Marketing Strategist",location:"Kathmandu, Nepal",bio:"Shapes content and campaigns that help brands reach the right people."},
+    {id:"sample-06",name:"Prakriti Rai",role:"Project Coordinator",location:"Kathmandu, Nepal",bio:"Keeps collaboration clear, timelines moving and project details connected."}
+  ];
   let teamMembers:Member[]=[];
   try { teamMembers=await api<Member[]>("/public/team"); } catch {}
+  if(!teamMembers.length) teamMembers=sampleTeam;
   return <>
     <section className="page-hero ojas-team-hero">
       <Container>
@@ -33,7 +42,7 @@ export default async function TeamPage(){
               </div>
             </div>
           </article>)}
-        </div>:<div className="ojas-team-empty"><span className="eyebrow">MEET THE TEAM</span><h3>Our people make the work.</h3><p>Team profiles will appear here as soon as they are added to the studio dashboard.</p><Link href="/contact" className="button">Get in touch <ArrowUpRight size={16}/></Link></div>}
+        </div>:<div className="ojas-team-empty"><span className="eyebrow">MEET THE TEAM</span><h3>Our people make the work.</h3><p>These are temporary sample profiles for layout preview. Replace them with your real team details before deployment.</p><Link href="/contact" className="button">Get in touch <ArrowUpRight size={16}/></Link></div>}
       </Container>
     </section>
     <section className="ojas-team-bottom"><Container><p>Want to work with our team?</p><Link href="/contact" className="button">Start a conversation <ArrowUpRight size={16}/></Link></Container></section>
