@@ -6234,3 +6234,30 @@ html{zoom:.9}
   .hero-quote-card p{font-size:32px}
   .hero-quote-card p em{font-size:36px}
 }
+
+
+/* Center the two-line hero statement; keep its hierarchy on mobile */
+.hero-quote-card p{
+  align-items:center;
+  text-align:center;
+}
+.hero-quote-card .hero-quote-main,
+.hero-quote-card p em{
+  align-self:center;
+  text-align:center;
+}
+@media(max-width:650px){
+  .hero-quote-card p{
+    font-size:clamp(29px,7vw,46px);
+    line-height:1;
+  }
+  .hero-quote-card .hero-quote-main{font-size:inherit}
+  .hero-quote-card p em{
+    font-size:clamp(32px,7.3vw,49px);
+    line-height:1;
+  }
+}
+@media(max-width:380px){
+  .hero-quote-card p{font-size:27px}
+  .hero-quote-card p em{font-size:30px}
+}
