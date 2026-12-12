@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import { ArrowUpRight, Facebook, Instagram, Linkedin, Mail, Phone, MapPin } from "lucide-react";
 import Container from "@/components/Container";
 import { api } from "@/lib/api";
@@ -69,6 +70,11 @@ export default function Contact() {
               <div className="ojas-contact-direct">
                 <span><Instagram size={14}/> FOLLOW OUR WORK</span>
                 <a href={instagramUrl} target="_blank" rel="noreferrer">{settings.instagramHandle || "Instagram"} <ArrowUpRight size={16}/></a>
+              </div>
+              <div className="ojas-contact-next">
+                <span>✳ WHAT HAPPENS NEXT</span>
+                <ol><li><b>01</b> Tell us about your idea.</li><li><b>02</b> We review your goals and requirements.</li><li><b>03</b> We get back to you to plan the next step.</li></ol>
+                <Link href="/services">Explore what we do <ArrowUpRight size={15}/></Link>
               </div>
             </aside>
 
