@@ -49,7 +49,7 @@ export default async function Home(){
     </section>
     <section className="services-section ojas-services-section">
       <Container>
-        <Reveal><SectionHeading eyebrow="OUR CAPABILITIES" title="From first idea to long-term growth." text="From first idea to long-term growth, we build the systems your brand needs to move forward."/></Reveal>
+        <Reveal><SectionHeading eyebrow="" title="From first idea to long-term growth." text="From first idea to long-term growth, we build the systems your brand needs to move forward."/></Reveal>
         <div className="ojas-services-grid">
           {[
             {title:"Web development",description:"Fast, scalable websites engineered to turn attention into meaningful action.",icon:icons[0],visual:"web"},
@@ -77,7 +77,7 @@ export default async function Home(){
     <section className="work-section">
       <Container><Reveal><SectionHeading eyebrow="" title="Thoughtful work, made tangible." text="Explore selected projects and digital experiences from our studio."/></Reveal>
         <div className="project-grid">{projects.map((p,i)=><Reveal key={p.id} delay={i*.1}><article className="project-card ojas-home-project-card"><div className="project-visual">{p.coverImage?<img src={p.coverImage} alt={p.title||p.name||"Project"} style={{width:"100%",height:"100%",objectFit:"cover"}}/>:<div className="project-window"><span>{p.category||"DIGITAL PROJECT"}</span><h3>{p.title||p.name}</h3><p>{p.description}</p></div>}</div><div className="project-meta ojas-home-project-meta">{p.category&&<span className="ojas-home-project-category">{p.category}</span>}<h3>{p.title||p.name}</h3><p>{p.description}</p><Link href="/work" className="ojas-project-explore">Explore details <ArrowUpRight size={16}/></Link></div></article></Reveal>)}</div>
-        {!projects.length&&<p className="empty-note">Our portfolio is being prepared. Check back soon.</p>}<div className="ojas-view-all-work-wrap"><p>There’s more to explore.</p><Link href="/work" className="ojas-view-all-work">View all work <ArrowRight size={19}/></Link></div>
+        {!projects.length&&<p className="empty-note">Our portfolio is being prepared. Check back soon.</p>}<div className="ojas-view-all-work-wrap"><Link href="/work" className="ojas-view-all-work">View all work <ArrowRight size={19}/></Link></div>
       </Container>
     </section>
     <section className="approach-section relative isolate overflow-hidden bg-slate-950 py-24 sm:py-28">
@@ -87,7 +87,7 @@ export default async function Home(){
         <div className="relative">
           <Reveal>
             <div className="mb-14 max-w-3xl">
-              <SectionHeading light eyebrow="HOW WE WORK" title="From first thought to finished product." text="A clear, collaborative process that turns ambitious ideas into meaningful digital experiences."/>
+              <SectionHeading light eyebrow="" title="From first thought to finished product." text="A clear, collaborative process that turns ambitious ideas into meaningful digital experiences."/>
             </div>
           </Reveal>
           <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
