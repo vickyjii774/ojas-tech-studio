@@ -6375,3 +6375,43 @@ html{zoom:.9}
   color:#fff!important;
   box-shadow:0 10px 25px rgba(64,91,208,.22)!important;
 }
+
+
+/* Careers openings: full container width and a clean one-role-per-row list */
+.ojas-careers-openings{padding:clamp(30px,5vw,64px) 0 88px}
+.ojas-careers-openings>.container-shell{width:min(100% - 40px,1240px);max-width:1240px}
+.ojas-careers-openings-card{
+  width:100%;max-width:none;margin:0;
+  padding:clamp(28px,5vw,64px);
+  text-align:left;
+}
+.ojas-careers-openings-content{width:100%;max-width:100%}
+.ojas-careers-openings-icon{margin:0 0 18px}
+.ojas-careers-openings-card> .ojas-careers-openings-content>h2,
+.ojas-careers-openings-content>h2{text-align:left}
+.ojas-careers-openings-content>p{text-align:left;max-width:780px;margin:0 0 22px}
+.ojas-career-roles{grid-template-columns:1fr;gap:12px;margin:26px 0 10px}
+.ojas-career-roles article{
+  display:grid;grid-template-columns:minmax(190px,.8fr) minmax(190px,1.1fr) minmax(240px,2fr) auto;
+  align-items:center;gap:14px 22px;
+  padding:20px 22px;
+  border-radius:13px;
+}
+.ojas-career-role-top{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.ojas-career-role-top>span{color:#f04e23;font-size:9px;font-weight:850;letter-spacing:.12em}
+.ojas-career-role-top>b{display:inline-flex;padding:5px 9px;border-radius:999px;background:#fff0e9;color:#d94a25;font-size:9px;font-weight:850;letter-spacing:.1em}
+.ojas-career-roles h3{margin:0;font-size:17px}
+.ojas-career-roles p{min-height:0;margin:0}
+.ojas-career-roles a{white-space:nowrap}
+.ojas-careers-email{margin-top:12px}
+@media(max-width:850px){
+  .ojas-career-roles article{grid-template-columns:1fr 1fr;align-items:start}
+  .ojas-career-roles p{grid-column:1/-1}
+  .ojas-career-roles a{grid-column:1/-1}
+}
+@media(max-width:520px){
+  .ojas-careers-openings>.container-shell{width:min(100% - 24px,1240px)}
+  .ojas-careers-openings-card{padding:24px 17px}
+  .ojas-career-roles article{grid-template-columns:1fr;gap:10px;padding:17px}
+  .ojas-career-roles p,.ojas-career-roles a{grid-column:auto}
+}
