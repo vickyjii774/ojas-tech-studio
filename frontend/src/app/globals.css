@@ -6261,3 +6261,30 @@ html{zoom:.9}
   .hero-quote-card p{font-size:27px}
   .hero-quote-card p em{font-size:30px}
 }
+
+
+/* Restrained orange accents to complement the Ojas blue identity */
+:root{--ojas-orange:#f04e23}
+.hero-title-dot{color:var(--ojas-orange)}
+.eyebrow i{background:var(--ojas-orange);box-shadow:0 0 0 4px rgba(240,78,35,.09)}
+.button:hover,.header-cta:hover{
+  background:var(--ojas-orange);
+  box-shadow:0 9px 24px rgba(240,78,35,.2);
+}
+.text-link:hover,.services-section-footer a:hover,
+.approach-section a:hover{color:var(--ojas-orange)}
+.ojas-service-card:hover .ojas-service-card-arrow,
+.ojas-service-card:hover .ojas-service-card-head>svg{color:var(--ojas-orange)}
+.approach-section .ojas-process-card:hover .grid{
+  color:var(--ojas-orange)
+}
+.approach-section .ojas-process-card:hover h3{color:var(--ojas-orange)}
+.approach-section .ojas-process-card:hover .border-t{border-color:rgba(240,78,35,.22)}
+.ojas-view-all-work:hover{
+  background:linear-gradient(110deg,#f36b42 0%,#f04e23 100%);
+  border-color:#f7a087;
+  box-shadow:0 18px 38px rgba(240,78,35,.22),0 0 0 5px rgba(240,78,35,.08);
+}
+@media(prefers-reduced-motion:reduce){
+  .button:hover,.header-cta:hover,.ojas-view-all-work:hover{transition:none}
+}
