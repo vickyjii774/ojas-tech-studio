@@ -64,10 +64,10 @@ export default async function Home(){
               <div className="ojas-service-visual" aria-hidden="true">
                 <div className="ojas-service-visual-orbit orbit-a"/><div className="ojas-service-visual-orbit orbit-b"/>
                 <div className="ojas-service-visual-core">{s.icon}</div>
-                <span className="ojas-service-visual-label">{s.visual==="web"?"WEB / DIGITAL":s.visual==="design"?"THINK / DESIGN":s.visual==="app"?"MOBILE / PRODUCT":s.visual==="growth"?"REACH / GROW":s.visual==="commerce"?"SELL / MANAGE":"IDENTITY / SYSTEM"}</span>
+                <span className="ojas-service-visual-label">{s.visual==="web"?"WEB / DIGITAL EXPERIENCE":s.visual==="design"?"THINK / DESIGN / EXPERIENCE":s.visual==="app"?"MOBILE / PRODUCT DESIGN":s.visual==="growth"?"STRATEGY / DIGITAL GROWTH":s.visual==="commerce"?"E-COMMERCE / CMS": "BRAND / VISUAL IDENTITY"}</span>
               </div>
               <div className="ojas-service-card-copy"><h3>{s.title}</h3><p>{s.description}</p></div>
-              <div className="ojas-service-card-foot"><span>EXPLORE CAPABILITY</span><span className="ojas-service-card-arrow"><ArrowUpRight size={17}/></span></div>
+              <div className="ojas-service-card-foot"><span>EXPLORE · LEARN MORE</span><span className="ojas-service-card-arrow"><ArrowUpRight size={17}/></span></div>
             </Link>
           </Reveal>)}
         </div>
@@ -122,6 +122,13 @@ export default async function Home(){
         </div>
       </Container>
     </section>
-    <section className="cta-section"><Container><Reveal><div className="cta-panel"><span className="eyebrow">HAVE SOMETHING IN MIND?</span><h2>Let’s make<br/>something matter.</h2><Link href="/contact" className="button button-motion">Tell us about your project <ArrowUpRight/></Link><span className="cta-decoration">✳</span></div></Reveal></Container></section>
+    <section className="ojas-home-careers"><Container>
+      <div className="ojas-home-careers-heading"><div><span className="eyebrow">GROW WITH THE STUDIO</span><h2>Good people. <em>Meaningful work.</em></h2><p>We’re building a thoughtful team. Explore current opportunities and find where you can make an impact.</p></div><Link href="/careers" className="ojas-home-careers-all">View all opportunities <ArrowUpRight size={17}/></Link></div>
+      <div className="ojas-home-careers-grid">
+        <article><span>01 / DESIGN</span><h3>UI/UX Designer</h3><p>Shape clear, useful digital experiences from early ideas to polished interfaces.</p><Link href="/careers">Explore role <ArrowUpRight size={15}/></Link></article>
+        <article><span>02 / ENGINEERING</span><h3>Frontend Developer</h3><p>Build responsive, accessible interfaces with care for detail and performance.</p><Link href="/careers">Explore role <ArrowUpRight size={15}/></Link></article>
+        <article><span>03 / GROWTH</span><h3>Digital Marketing Associate</h3><p>Help brands grow through thoughtful content, campaigns and digital strategy.</p><Link href="/careers">Explore role <ArrowUpRight size={15}/></Link></article>
+      </div>
+    </Container></section>
   </>;
 }
