@@ -73,7 +73,7 @@ export default function Services() {
                 <div className="ojas-service-card-meta"><span>OJAS TECH STUDIO</span></div>
                 <h2>{service.title}</h2>
                 <p className="ojas-service-detail-lead">{service.description}</p>
-                <Link href={`/contact?service=${encodeURIComponent(service.title)}`} className="ojas-service-learn">Learn more <ArrowUpRight size={17}/></Link>
+                <Link href={`/services/${service.id}`} className="ojas-service-learn">Explore service <ArrowUpRight size={17}/></Link>
               </div>
             </article>;
           })}
