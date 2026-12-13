@@ -7272,3 +7272,33 @@ html{zoom:.9}
 .ojas-sd-text-link:focus-visible{
   color:#253895;
 }
+
+
+/* Service detail CTAs as text-only links */
+.ojas-sd-actions .button{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:0;
+  border:0;
+  border-radius:0;
+  background:transparent;
+  color:#253895;
+  box-shadow:none;
+  font-weight:750;
+  transition:color .28s ease,gap .25s ease;
+}
+.ojas-sd-actions .button:hover,
+.ojas-sd-actions .button:focus-visible{
+  background:transparent;
+  color:#f47b20;
+  box-shadow:none;
+  transform:none;
+}
+.ojas-sd-text-link{
+  color:#f47b20;
+}
+.ojas-sd-text-link:hover,
+.ojas-sd-text-link:focus-visible{
+  color:#253895;
+}
