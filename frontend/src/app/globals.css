@@ -6566,3 +6566,55 @@ html{zoom:.9}
   .ojas-contact-form-wrap,.ojas-contact-socials a,.ojas-contact-direct>a,.ojas-contact-next,.ojas-contact-next>a,
   .ojas-contact-form-wrap:before,.ojas-contact-art-window,.ojas-contact-art-code,.ojas-contact-art-rocket{animation:none!important;transition:none!important}
 }
+
+
+/* Show the contact illustration on desktop, tablet and mobile */
+.ojas-contact-mobile-art{
+  position:relative;
+  display:block;
+  width:100%;
+  max-width:500px;
+  height:230px;
+  margin:27px 0 22px;
+  overflow:hidden;
+  border:1px solid rgba(205,218,255,.2);
+  border-radius:24px;
+  background:
+    radial-gradient(circle at 76% 20%,rgba(143,164,255,.42),transparent 34%),
+    radial-gradient(circle at 18% 90%,rgba(82,110,232,.22),transparent 38%),
+    linear-gradient(135deg,rgba(255,255,255,.13),rgba(255,255,255,.035));
+}
+.ojas-contact-art-orbit{width:190px;height:190px;right:34px;top:18px}
+.ojas-contact-art-window{width:230px;height:145px;top:48px}
+.ojas-contact-art-window-bar{padding:9px 12px}
+.ojas-contact-art-window-content{padding:12px}
+.ojas-contact-art-window-content>span{width:72px;height:6px;margin-bottom:7px}
+.ojas-contact-art-window-content>span:nth-child(2){width:102px}
+.ojas-contact-art-window-content>span:nth-child(3){width:52px}
+.ojas-contact-art-picture{right:14px;top:12px;width:82px;height:53px}
+.ojas-contact-art-code{left:calc(50% - 154px);top:87px;width:48px;height:48px}
+.ojas-contact-art-rocket{right:calc(50% - 158px);top:31px;width:48px;height:48px}
+.ojas-contact-art-plant{left:calc(50% - 180px);bottom:18px}
+@media(min-width:1100px){
+  .ojas-contact-mobile-art{height:250px;margin-top:31px;margin-bottom:25px}
+  .ojas-contact-art-window{width:248px;height:154px;top:52px}
+  .ojas-contact-art-orbit{width:205px;height:205px}
+}
+@media(max-width:800px){
+  .ojas-contact-mobile-art{max-width:560px;height:210px;margin:22px 0 18px}
+  .ojas-contact-art-window{width:220px;height:137px}
+}
+@media(max-width:650px){
+  .ojas-contact-mobile-art{height:190px;max-width:440px;margin:18px auto 10px}
+  .ojas-contact-art-orbit{width:165px;height:165px;right:20px;top:13px}
+  .ojas-contact-art-window{width:190px;height:118px;top:44px}
+  .ojas-contact-art-window-bar{padding:8px 10px}
+  .ojas-contact-art-window-content{padding:10px}
+  .ojas-contact-art-window-content>span{width:58px;height:5px;margin-bottom:6px}
+  .ojas-contact-art-window-content>span:nth-child(2){width:84px}
+  .ojas-contact-art-window-content>span:nth-child(3){width:42px}
+  .ojas-contact-art-picture{right:12px;top:10px;width:65px;height:43px}
+  .ojas-contact-art-code{left:calc(50% - 122px);top:66px;width:42px;height:42px}
+  .ojas-contact-art-rocket{right:calc(50% - 125px);top:27px;width:42px;height:42px}
+  .ojas-contact-art-plant{left:calc(50% - 142px);bottom:17px}
+}
