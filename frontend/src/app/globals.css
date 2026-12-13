@@ -6839,3 +6839,7 @@ html{zoom:.9}
 @media(prefers-reduced-motion:reduce){
   .approach-section .ojas-process-card:active{animation:none!important}
 }
+
+
+/* Keep the process-section headline on two consistent lines across screen sizes. */
+.approach-section .section-heading h2{white-space:pre-line}
