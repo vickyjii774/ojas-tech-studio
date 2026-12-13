@@ -4,6 +4,11 @@ The Ojas Tech Studio website is a full-stack digital studio website with a Next.
 
 ## Features
 
+- Frontend: Next.js, React, TypeScript and Tailwind CSS
+- Backend: Nest
+- Storage: local JSON file at backend/data/db.json — no PostgreSQL, pgAdmin or database server required
+- Authentication: JWT with bcrypt password hashing
+- Optional services: Cloudinary image uploads and Resend inquiry notifications
 ### Public website
 - Responsive pages for the studio, services, selected work, team, insights and contact.
 - Homepage content such as services and featured projects is loaded from the API.
