@@ -6,14 +6,14 @@ import {Reveal,HeroMotion,Drift,KineticWord} from "@/components/Motion";
 import {api} from "@/lib/api";
 
 type Item={id:string;title:string;name?:string;description:string;category?:string;tags?:string[];coverImage?:string};
-async function getContent(){try{return await api<{services:Item[];projects:Item[]}>("/public/home")}catch{return{services:[],projects:[]}}}
+async function getContent(){try{const [home,settings]=await Promise.all([api<{services:Item[];projects:Item[]}>("/public/home"),api<Record<string,string>>("/public/settings")]);let labels=["DIGITAL EXPERIENCES","DESIGN × TECHNOLOGY"];try{const parsed=JSON.parse(settings.heroArtLabels||"[]");if(Array.isArray(parsed))labels=parsed.filter((x):x is string=>typeof x==="string"&&x.trim()).slice(0,6)}catch{}return{...home,heroArtLabels:labels}}catch{return{services:[],projects:[],heroArtLabels:["DIGITAL EXPERIENCES","DESIGN × TECHNOLOGY"]}}}
 
 // Edit these two labels to customise the floating hero artwork.
 const heroArtTopLabel = "DIGITAL EXPERIENCES";
 const heroArtBottomLabel = "DESIGN × TECHNOLOGY";
 
 export default async function Home(){
-  const {services,projects}=await getContent();
+  const {services,projects,heroArtLabels}=await getContent();
   const icons=[<Globe2 key="1"/>,<Palette key="2"/>,<Code2 key="3"/>,<Smartphone key="4"/>,<ShoppingBag key="5"/>,<TrendingUp key="6"/>];
   return <>
     <section className="hero">
