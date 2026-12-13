@@ -6977,3 +6977,7 @@ html{zoom:.9}
   .hero-title{margin-bottom:30px}
   .hero-actions .hero-secondary-button{padding:11px 12px;font-size:11px;gap:6px}
 }
+
+/* Prevent the homepage kinetic headline from clipping descenders such as the 'g'. */
+.hero-title{overflow:visible}
+.hero-title>span{overflow:visible}
