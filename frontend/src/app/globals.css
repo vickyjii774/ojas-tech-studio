@@ -7122,3 +7122,13 @@ html{zoom:.9}
  .ojas-team-orbit,.ojas-team-orbit:before,.ojas-team-orbit:after,.ojas-team-orbit b,.ojas-team-card,.ojas-team-card-symbol:before,.ojas-team-card-symbol:after{animation:none!important}
  .ojas-team-card,.ojas-team-photo img{transition:none!important}
 }
+
+
+/* Named team profiles: initials-led portrait treatment and direct contact link */
+.ojas-team-card-symbol{flex-direction:column;gap:7px}
+.ojas-team-card-symbol strong{position:relative;z-index:2;color:#354563;font:800 36px/1 var(--head);letter-spacing:-.06em}
+.ojas-team-card-symbol>span{position:relative;z-index:2;right:auto;bottom:auto;color:#8993a6;font-size:8px;font-weight:800;letter-spacing:.18em}
+.ojas-team-contact-link{display:inline-flex;align-items:center;gap:5px;margin-top:11px;color:#4b5d80;font-size:10px;font-weight:750;letter-spacing:.02em;transition:gap .2s,color .2s}
+.ojas-team-contact-link:hover{gap:9px;color:#253895}
+.ojas-team-card-copy>p{min-height:76px}
+@media(max-width:650px){.ojas-team-card-copy>p{min-height:0}}
