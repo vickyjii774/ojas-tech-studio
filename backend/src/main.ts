@@ -17,8 +17,23 @@ async function bootstrap() {
   const server = app.getHttpAdapter().getInstance();
 
   server.use(helmet());
+  const allowedOrigins = (process.env.FRONTEND_URL || "http://localhost:3000")
+    .split(",")
+    .map((value) => value.trim())
+    .filter(Boolean);
   server.use(cors({
-    origin: (process.env.FRONTEND_URL || "http://localhost:3000").split(",").map((value) => value.trim()),
+    origin: (origin, callback) => {
+      if (!origin || allowedOrigins.includes(origin)) return callback(null, true);
+
+      // In local development, allow the frontend to be opened from another
+      // device on the same private IPv4 network (for example 192.168.x.x).
+      const isPrivateLanOrigin =
+        process.env.NODE_ENV !== "production" &&
+        /^http:\/\/(localhost|127\\.0\\.0\\.1|10(?:\\.\\d{1,3}){3}|192\\.168(?:\\.\\d{1,3}){2}|172\\.(?:1[6-9]|2\\d|3[01])(?:\\.\\d{1,3}){2}):3000$/.test(origin);
+
+      if (isPrivateLanOrigin) return callback(null, true);
+      return callback(new Error("Origin is not allowed by CORS"));
+    },
     credentials: true,
   }));
   server.use(express.json({ limit: "1mb" }));
