@@ -5,7 +5,7 @@ import { AuthGuard } from "../auth/auth.guard.js";
 @Controller("api/admin/upload") @UseGuards(AuthGuard)
 export class UploadController {
   @Post() @UseInterceptors(FileInterceptor("image",{limits:{fileSize:5*1024*1024},fileFilter:(_req,file,cb)=>{if(["image/jpeg","image/png","image/webp","image/gif"].includes(file.mimetype))cb(null,true);else cb(new Error("Unsupported image format"));}}))
-  async upload(@UploadedFile() file?:Express.Multer.File){
+  async upload(@UploadedFile() file?:any){
     if(!file)throw new BadRequestException({message:"Choose an image"});
     if(!process.env.CLOUDINARY_CLOUD_NAME||!process.env.CLOUDINARY_API_KEY||!process.env.CLOUDINARY_API_SECRET)throw new ServiceUnavailableException({message:"Cloudinary is not configured"});
     cloudinary.config({cloud_name:process.env.CLOUDINARY_CLOUD_NAME,api_key:process.env.CLOUDINARY_API_KEY,api_secret:process.env.CLOUDINARY_API_SECRET});
