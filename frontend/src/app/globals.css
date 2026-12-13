@@ -7011,3 +7011,17 @@ html{zoom:.9}
     color: #253895 !important;
   }
 }
+
+
+/* Final navbar text colour override (CTA is intentionally excluded). */
+.site-header.ojas-anvaya-header .desktop-nav > a,
+.site-header.ojas-anvaya-header .desktop-nav .ojas-nav-services-trigger,
+.site-header.ojas-anvaya-header .ojas-nav-services-menu > a,
+.site-header.ojas-anvaya-header .ojas-nav-services-menu > a .ojas-nav-service-label {
+  color: #253895 !important;
+}
+.site-header.ojas-anvaya-header .desktop-nav > a:hover,
+.site-header.ojas-anvaya-header .desktop-nav .ojas-nav-services-trigger:hover,
+.site-header.ojas-anvaya-header .ojas-nav-services-menu > a:hover {
+  color: #405bd0 !important;
+}
