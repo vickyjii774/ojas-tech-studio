@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { ArrowUpRight, Facebook, Instagram, Linkedin, Mail, Phone, MessageCircle } from "lucide-react";
+import { ArrowUpRight, Facebook, Instagram, Linkedin, Mail, Phone, MessageCircle, Music2 } from "lucide-react";
 import Container from "@/components/Container";
 import { api } from "@/lib/api";
 
@@ -25,7 +25,7 @@ export default function Contact() {
   const contactEmail = settings.contactEmail || settings.inquiryEmail || settings.companyEmail || "hello@ojastechstudio.com";
   const instagramUrl = settings.instagramUrl || "";
   const facebookUrl = settings.facebookUrl || "";
-  const linkedinUrl = settings.linkedinUrl || "";
+  const linkedinUrl = settings.linkedinUrl || "";\n  const tiktokUrl = settings.tiktokUrl || "";
   const phoneNumber=settings.phoneNumber||"";
   const whatsappNumber=settings.whatsappNumber||"";
 
@@ -58,10 +58,12 @@ export default function Contact() {
 
               <div className="ojas-contact-socials" aria-label="Contact and social links">
                 <a href={`mailto:${contactEmail}`} aria-label="Email Ojas Tech Studio"><Mail size={19}/></a>
-                {phoneNumber&&<a href={`tel:${phoneNumber}`} aria-label="Call us"><Phone size={19}/></a>}{whatsappNumber&&<a href={`https://wa.me/${whatsappNumber.replace(/[^0-9]/g,"")}`} target="_blank" rel="noreferrer" aria-label="WhatsApp"><MessageCircle size={19}/></a>}
-                {instagramUrl&&<a href={instagramUrl} target="_blank" rel="noreferrer" aria-label="Instagram"><Instagram size={19}/></a>}
-                {facebookUrl&&<a href={facebookUrl} target="_blank" rel="noreferrer" aria-label="Facebook"><Facebook size={19}/></a>}
-                {linkedinUrl&&<a href={linkedinUrl} target="_blank" rel="noreferrer" aria-label="LinkedIn"><Linkedin size={19}/></a>}
+                {phoneNumber&&<a href={`tel:${phoneNumber}`} aria-label="Call us"><Phone size={19}/></a>}
+                {whatsappNumber&&<a href={`https://wa.me/${whatsappNumber.replace(/[^0-9]/g,"")}`} target="_blank" rel="noreferrer" aria-label="WhatsApp"><MessageCircle size={19}/></a>}
+                <a href={instagramUrl || undefined} target={instagramUrl ? "_blank" : undefined} rel={instagramUrl ? "noreferrer" : undefined} aria-label="Instagram" aria-disabled={!instagramUrl}><Instagram size={19}/></a>
+                <a href={facebookUrl || undefined} target={facebookUrl ? "_blank" : undefined} rel={facebookUrl ? "noreferrer" : undefined} aria-label="Facebook" aria-disabled={!facebookUrl}><Facebook size={19}/></a>
+                <a href={linkedinUrl || undefined} target={linkedinUrl ? "_blank" : undefined} rel={linkedinUrl ? "noreferrer" : undefined} aria-label="LinkedIn" aria-disabled={!linkedinUrl}><Linkedin size={19}/></a>
+                <a href={tiktokUrl || undefined} target={tiktokUrl ? "_blank" : undefined} rel={tiktokUrl ? "noreferrer" : undefined} aria-label="TikTok" aria-disabled={!tiktokUrl}><Music2 size={19}/></a>
               </div>
             <div className="ojas-contact-next">
               <span>✳ WHAT HAPPENS NEXT</span>
