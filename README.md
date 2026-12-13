@@ -5,7 +5,7 @@ Full-stack Ojas Tech Studio website with a Next.js frontend and an Express API.
 ## Stack
 
 - Frontend: Next.js, React, TypeScript and Tailwind CSS
-- Backend: Node.js and Express
+- Backend: Nest
 - Storage: local JSON file at backend/data/db.json — no PostgreSQL, pgAdmin or database server required
 - Authentication: JWT with bcrypt password hashing
 - Optional services: Cloudinary image uploads and Resend inquiry notifications
