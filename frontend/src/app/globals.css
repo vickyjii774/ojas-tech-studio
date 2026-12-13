@@ -7302,3 +7302,50 @@ html{zoom:.9}
 .ojas-sd-text-link:focus-visible{
   color:#253895;
 }
+
+
+/* Service detail hero CTAs match the homepage hero button pair */
+.ojas-sd-actions .button{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:12px;
+  padding:14px 19px;
+  border:1px solid var(--blue,#253895);
+  border-radius:5px;
+  background:var(--blue,#253895);
+  color:#fff;
+  font-size:13px;
+  font-weight:700;
+  line-height:normal;
+  box-shadow:none;
+  transition:background .2s,border-color .2s,color .2s,transform .2s,box-shadow .2s;
+}
+.ojas-sd-actions .button:hover,
+.ojas-sd-actions .button:focus-visible{
+  background:#f04e23;
+  border-color:#f04e23;
+  color:#fff;
+  transform:translateY(-2px);
+  box-shadow:0 9px 24px rgba(37,56,149,.2);
+}
+.ojas-sd-actions .hero-secondary-button{
+  background:var(--ojas-orange,#f04e23);
+  border-color:var(--ojas-orange,#f04e23);
+  color:#fff;
+}
+.ojas-sd-actions .hero-secondary-button:hover,
+.ojas-sd-actions .hero-secondary-button:focus-visible{
+  background:var(--blue,#253895);
+  border-color:var(--blue,#253895);
+  color:#fff;
+  box-shadow:0 9px 24px rgba(37,56,149,.2);
+}
+.ojas-sd-actions .button-motion:before{z-index:0}
+.ojas-sd-actions .button-motion>*,
+.ojas-sd-actions .button-motion{isolation:isolate}
+.ojas-sd-actions .button-motion svg{position:relative;z-index:1}
+@media(max-width:650px){
+  .ojas-sd-actions{gap:12px}
+  .ojas-sd-actions .button{padding:11px 12px;font-size:11px;gap:6px}
+}
