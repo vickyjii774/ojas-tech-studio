@@ -25,11 +25,28 @@ async function bootstrap() {
     origin: (origin, callback) => {
       if (!origin || allowedOrigins.includes(origin)) return callback(null, true);
 
-      // In local development, allow the frontend to be opened from another
-      // device on the same private IPv4 network (for example 192.168.x.x).
-      const isPrivateLanOrigin =
-        process.env.NODE_ENV !== "production" &&
-        /^http:\/\/(localhost|127\\.0\\.0\\.1|10(?:\\.\\d{1,3}){3}|192\\.168(?:\\.\\d{1,3}){2}|172\\.(?:1[6-9]|2\\d|3[01])(?:\\.\\d{1,3}){2}):3000$/.test(origin);
+      // In local development, allow localhost and private IPv4 LAN addresses
+      // on the Next.js dev port so phones/tablets can call the API.
+      let isPrivateLanOrigin = false;
+      if (process.env.NODE_ENV !== "production") {
+        try {
+          const parsedOrigin = new URL(origin);
+          const octets = parsedOrigin.hostname.split(".").map(Number);
+          const isPrivateIPv4 =
+            octets.length === 4 &&
+            octets.every((part) => Number.isInteger(part) && part >= 0 && part <= 255) &&
+            (octets[0] === 10 ||
+              (octets[0] === 192 && octets[1] === 168) ||
+              (octets[0] === 172 && octets[1] >= 16 && octets[1] <= 31) ||
+              (octets[0] === 127));
+          isPrivateLanOrigin =
+            parsedOrigin.protocol === "http:" &&
+            parsedOrigin.port === "3000" &&
+            (parsedOrigin.hostname === "localhost" || isPrivateIPv4);
+        } catch {
+          isPrivateLanOrigin = false;
+        }
+      }
 
       if (isPrivateLanOrigin) return callback(null, true);
       return callback(new Error("Origin is not allowed by CORS"));
