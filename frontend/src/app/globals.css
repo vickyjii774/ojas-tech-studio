@@ -4701,7 +4701,7 @@ button,a,input,select,textarea{-webkit-tap-highlight-color:transparent}
 .ojas-contact-direct>a{display:inline-flex;align-items:center;gap:8px;margin-top:10px;color:#fff;font-size:14px;font-weight:650;text-decoration:none}
 .ojas-contact-direct>a:hover{color:#a8c7b8}
 .ojas-contact-socials{display:flex;gap:13px;margin-top:34px}
-.ojas-contact-socials a{display:grid;place-items:center;width:48px;height:48px;border:1px solid #e5e9f2;border-radius:50%;background:#fff;color:#253895;box-shadow:0 3px 12px rgba(20,35,80,.08);transition:background .2s,border-color .2s,transform .2s,box-shadow .2s}
+.ojas-contact-socials a{display:grid;place-items:center;width:48px;height:48px;padding:0;border:1px solid #e5e9f2;border-radius:13px;background:#fff;color:#253895;box-shadow:0 3px 12px rgba(20,35,80,.08);transition:background .2s,border-color .2s,transform .2s,box-shadow .2s}
 .ojas-contact-socials a svg{width:23px;height:23px}
 .ojas-contact-socials a:hover{transform:translateY(-3px);border-color:#cbd5f0;background:#f8faff;box-shadow:0 7px 18px rgba(37,56,149,.14)}
 .ojas-contact-note{max-width:420px;margin-top:34px;padding:15px 17px;border:1px solid #ffffff1c;background:#ffffff0b;color:#d0ded8}
