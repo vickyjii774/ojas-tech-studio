@@ -7250,3 +7250,25 @@ html{zoom:.9}
  .ojas-growth-line{animation:none;stroke-dashoffset:0}
  .ojas-sd-visual .ojas-sd-icon-wrap{animation:none}
 }
+
+
+/* Service detail hero CTA colour swap: blue and orange alternate on hover */
+.ojas-sd-actions .button{
+  background:#253895;
+  color:#fff;
+  transition:background-color .28s ease,color .28s ease,transform .28s ease,box-shadow .28s ease;
+}
+.ojas-sd-actions .button:hover,
+.ojas-sd-actions .button:focus-visible{
+  background:#f47b20;
+  color:#fff;
+  box-shadow:0 12px 28px #f47b2030;
+}
+.ojas-sd-text-link{
+  color:#f47b20;
+  transition:color .28s ease,gap .25s ease;
+}
+.ojas-sd-text-link:hover,
+.ojas-sd-text-link:focus-visible{
+  color:#253895;
+}
