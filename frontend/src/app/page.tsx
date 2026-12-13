@@ -6,7 +6,7 @@ import {Reveal,HeroMotion,Drift,KineticWord} from "@/components/Motion";
 import {api} from "@/lib/api";
 
 type Item={id:string;title:string;name?:string;description:string;category?:string;tags?:string[];coverImage?:string};
-async function getContent(){try{const [home,settings]=await Promise.all([api<{services:Item[];projects:Item[]}>("/public/home"),api<Record<string,string>>("/public/settings")]);let labels=["DIGITAL EXPERIENCES","DESIGN × TECHNOLOGY"];try{const parsed=JSON.parse(settings.heroArtLabels||"[]");if(Array.isArray(parsed))labels=parsed.filter((x):x is string=>typeof x==="string"&&x.trim()).slice(0,6)}catch{}return{...home,heroArtLabels:labels}}catch{return{services:[],projects:[],heroArtLabels:["DIGITAL EXPERIENCES","DESIGN × TECHNOLOGY"]}}}
+async function getContent(){try{const [home,settings]=await Promise.all([api<{services:Item[];projects:Item[]}>("/public/home"),api<Record<string,string>>("/public/settings")]);let labels=(settings.heroArtLabels||"").split(/\r?\n/).map(x=>x.trim()).filter(Boolean).slice(0,6);if(!labels.length)labels=["DIGITAL EXPERIENCES","DESIGN × TECHNOLOGY"];return{...home,heroArtLabels:labels}}catch{return{services:[],projects:[],heroArtLabels:["DIGITAL EXPERIENCES","DESIGN × TECHNOLOGY"]}}}
 
 export default async function Home(){
   const {services,projects,heroArtLabels}=await getContent();
