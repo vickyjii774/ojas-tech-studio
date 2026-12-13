@@ -6942,3 +6942,13 @@ html{zoom:.9}
   .ojas-careers-openings-icon{margin-right:10px}
   .ojas-careers-openings-status{font-size:20px}
 }
+
+/* Keep the highlighted Careers hero phrase on one line on mobile. */
+@media(max-width:600px){
+  .ojas-careers-hero h1 em{
+    display:inline-block;
+    white-space:nowrap;
+    font-size:clamp(20px,7.2vw,36px);
+    letter-spacing:-.075em;
+  }
+}
