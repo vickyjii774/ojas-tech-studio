@@ -24,8 +24,12 @@ export default async function TeamPage(){
       <Container>
         <Link href="/about" className="ojas-team-back"><ArrowLeft size={15}/> BACK TO ABOUT</Link>
         <div className="ojas-team-hero-label"><span className="eyebrow">THE PEOPLE BEHIND THE WORK</span></div>
-        <h1>Meet the minds<br/><span>behind Ojas.</span></h1>
-        <p>Good work comes from different perspectives working toward the same purpose. Get to know the people who make the studio what it is.</p>
+        <h1>Good ideas are built<br/><span>by good people.</span></h1>
+        <p className="ojas-team-hero-lead">A studio is more than the work it puts out. It is the people who ask better questions, bring different perspectives and care about the details.</p>
+        <p className="ojas-team-hero-support">At Ojas, strategy, design and technology come together through open collaboration. Get to know the people and the thinking behind the work — and the shared curiosity that keeps us moving forward.</p>
+        <div className="ojas-team-hero-values" aria-label="How we work">
+          <span>Different perspectives</span><i aria-hidden="true"/><span>Shared curiosity</span><i aria-hidden="true"/><span>Thoughtful collaboration</span>
+        </div>
       </Container>
     </section>
     <section className="ojas-team-page">
