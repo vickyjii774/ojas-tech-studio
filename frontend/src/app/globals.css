@@ -6810,3 +6810,32 @@ html{zoom:.9}
   .approach-section .ojas-process-card:active h3,
   .approach-section .ojas-process-card:focus-within h3{color:#ed6844!important}
 }
+
+
+/* Mobile-only touch feedback: touching anywhere inside a process card shakes that card. */
+@keyframes ojas-process-mobile-touch-shake{
+  0%,100%{transform:translate3d(0,0,0) rotate(0)}
+  15%{transform:translate3d(-3px,-2px,0) rotate(-.7deg)}
+  30%{transform:translate3d(3px,0,0) rotate(.7deg)}
+  45%{transform:translate3d(-3px,-1px,0) rotate(-.55deg)}
+  60%{transform:translate3d(2px,0,0) rotate(.45deg)}
+  75%{transform:translate3d(-1px,-1px,0) rotate(-.2deg)}
+}
+@media(hover:none),(pointer:coarse),(max-width:767px){
+  .approach-section .ojas-process-card{
+    touch-action:pan-y;
+    -webkit-tap-highlight-color:rgba(237,104,68,.12);
+  }
+  /* :active applies to the whole article, so a touch on its text, icon or blank space triggers it. */
+  .approach-section .ojas-process-card:active{
+    animation:ojas-process-mobile-touch-shake .48s ease-in-out!important;
+    border-color:#ed6844!important;
+    background:#fff!important;
+    box-shadow:0 18px 38px rgba(237,104,68,.2)!important;
+  }
+  .approach-section .ojas-process-card:active h3,
+  .approach-section .ojas-process-card:active .grid{color:#ed6844!important}
+}
+@media(prefers-reduced-motion:reduce){
+  .approach-section .ojas-process-card:active{animation:none!important}
+}
