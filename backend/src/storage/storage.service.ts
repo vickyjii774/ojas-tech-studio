@@ -2,11 +2,13 @@ import { Injectable } from "@nestjs/common";
 import * as fs from "node:fs/promises";
 import * as path from "node:path";
 import { randomUUID } from "node:crypto";
+import { fileURLToPath } from "node:url";
 
+const here = path.dirname(fileURLToPath(import.meta.url));
 const defaults = { adminUsers: [], services: [], projects: [], testimonials: [], insights: [], inquiries: [], team: [], siteSettings: [], outboundEmails: [] };
 @Injectable()
 export class StorageService {
-  private readonly dir = path.resolve(process.env.DATA_DIR || path.join(process.cwd(), "backend/data"));
+  private readonly dir = path.resolve(process.env.DATA_DIR || path.join(here, "../../data"));
   private readonly file = path.join(this.dir, "db.json");
   private queue: Promise<unknown> = Promise.resolve();
   async read(): Promise<any> {
