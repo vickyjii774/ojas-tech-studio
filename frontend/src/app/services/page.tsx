@@ -58,16 +58,8 @@ export default function Services() {
           {services.map((service) => {
             const Icon = service.icon;
             return <article className="ojas-service-detail ojas-service-card" id={service.id} key={service.id}>
-              <div className="ojas-service-detail-visual">
-                <div className="ojas-detail-grid" aria-hidden="true"/>
-                <div className="ojas-detail-orbit detail-orbit-one"/>
-                <div className="ojas-detail-orbit detail-orbit-two"/>
-                <div className="ojas-detail-device detail-device-back"/>
-                <div className="ojas-detail-device detail-device-front">
-                  <div className="ojas-detail-device-top"><i/><i/><i/></div>
-                  <div className="ojas-detail-device-content"><span>OJAS STUDIO</span><div className="ojas-detail-device-symbol"><Icon/></div><b>{service.title}</b><small>Ideas into digital impact.</small></div>
-                </div>
-                <span className="ojas-detail-visual-caption">{service.visual.toUpperCase()} / DIGITAL EXPERIENCE</span>
+              <div className="ojas-service-detail-visual ojas-service-detail-visual-static" aria-hidden="true">
+                <div className="ojas-service-detail-icon"><Icon size={38} strokeWidth={1.6}/></div>
               </div>
               <div className="ojas-service-detail-copy">
                 <div className="ojas-service-card-meta"><span>OJAS TECH STUDIO</span></div>
