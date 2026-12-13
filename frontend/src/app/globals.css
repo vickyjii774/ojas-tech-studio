@@ -6986,3 +6986,19 @@ html{zoom:.9}
 @media(max-width:650px){
   .hero-title .hero-title-accent{font-size:.9em}
 }
+
+/* Reduce only the central blue hero orb on mobile to keep nearby content clear. */
+@media(max-width:650px){
+  .hero-art .art-core-wrap .art-core{
+    width:clamp(86px,24vw,122px);
+    height:clamp(86px,24vw,122px);
+    font-size:48px;
+  }
+}
+@media(max-width:390px){
+  .hero-art .art-core-wrap .art-core{
+    width:clamp(78px,23vw,96px);
+    height:clamp(78px,23vw,96px);
+    font-size:42px;
+  }
+}
