@@ -9,6 +9,11 @@ import Container from "./Container";
 
 const defaultLogo = "https://raw.githubusercontent.com/vickyjii774/ojas-tech-studio/main/public/images/ojas-logo.webp";
 const quickLinks = [["/", "Home"], ["/about", "About"], ["/team", "Our Team"], ["/careers", "Careers"], ["/services", "Services"], ["/work", "Our Work"], ["/insights", "Insights"], ["/contact", "Contact"]];
+const cleanSetting = (value?: string) => (value || "").replace(/\\\\n/g, " ").replace(/\\\\r/g, " ").replace(/\\\\&#x6e;/gi, "n").replace(/&#x6e;/gi, "n").replace(/&#110;/g, "n").replace(/\\s+/g, " ").trim();
+const socialUrl = (value: string, domain: string) => {
+  try { const url = new URL(value); return url.protocol === "https:" && (url.hostname === domain || url.hostname.endsWith("." + domain)) ? url.toString() : ""; }
+  catch { return ""; }
+};
 
 export default function Footer() {
   const [settings,setSettings]=useState<Record<string,string>>({});
@@ -28,12 +33,12 @@ export default function Footer() {
       <div className="ojas-footer-column ojas-footer-quick-links"><h3>QUICK LINKS</h3>{quickLinks.map(([href,label])=><Link href={href} key={label}><ArrowRight size={14} strokeWidth={2} aria-hidden="true"/><span>{label}</span></Link>)}</div>
       <div className="ojas-footer-column ojas-footer-connect"><h3>CONNECT WITH US</h3>
         <a href={`mailto:${contactEmail}`}><ArrowRight size={14}/><span>{contactEmail}</span></a>
-        {settings.phoneNumber&&<a href={`tel:${settings.phoneNumber}`}><ArrowRight size={14}/><span>{settings.phoneNumber}</span></a>}
-        {settings.companyAddress&&<span className="ojas-footer-address">{settings.companyAddress}</span>}
+        {phoneNumber&&<a href={`tel:${phoneNumber.replace(/[^+\\d]/g,"")}`}><ArrowRight size={14}/><span>{phoneNumber}</span></a>}
+        {companyAddress&&<span className="ojas-footer-address">{companyAddress}</span>}
         <div className="ojas-footer-socials" aria-label="Ojas Tech Studio social media">
-          <a href={instagramUrl} target="_blank" rel="noreferrer" aria-label="Instagram" title="Instagram"><Instagram size={18}/></a>
-          {facebookUrl&&<a href={facebookUrl} target="_blank" rel="noreferrer" aria-label="Facebook" title="Facebook"><Facebook size={18}/></a>}
-          {linkedinUrl&&<a href={linkedinUrl} target="_blank" rel="noreferrer" aria-label="LinkedIn" title="LinkedIn"><Linkedin size={18}/></a>}
+          {instagramUrl&&<a href={instagramUrl} target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram"><Instagram size={19}/></a>}
+          {facebookUrl&&<a href={facebookUrl} target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook"><Facebook size={18}/></a>}
+          {linkedinUrl&&<a href={linkedinUrl} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn"><Linkedin size={18}/></a>}
         </div>
         <Link href="/contact"><ArrowRight size={14}/><span>Start a conversation</span></Link>
       </div>
