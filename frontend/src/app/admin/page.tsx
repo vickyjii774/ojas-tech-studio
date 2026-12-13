@@ -12,7 +12,8 @@ const sections=[
  {id:"testimonials",label:"Testimonials",icon:MessageSquareQuote},
  {id:"insights",label:"Insights / Blog",icon:FileText},
  {id:"team",label:"Team members",icon:Users},
- {id:"inquiries",label:"Inquiries",icon:Mail},\n {id:"emails",label:"Sent emails",icon:Mail},
+ {id:"inquiries",label:"Inquiries",icon:Mail},
+ {id:"emails",label:"Sent emails",icon:Mail},
  {id:"settings",label:"Site settings",icon:Settings2},
 ];
 const schemas:Record<string,Field[]> = {
