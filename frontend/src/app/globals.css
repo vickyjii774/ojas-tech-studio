@@ -7207,3 +7207,46 @@ html{zoom:.9}
  .ojas-sd-process-step>svg{grid-column:2;grid-row:1}
  .ojas-sd-faq-item{padding:0 14px}
 }
+
+
+/* Service hero refinement and service-specific motion graphics */
+.ojas-sd-hero{padding-top:22px}
+.ojas-sd-hero-grid{min-height:0;padding:22px 0 28px}
+.ojas-sd-hero-links{display:flex;align-items:center;gap:10px;margin-bottom:22px}
+.ojas-sd-back,.ojas-sd-about-link{display:inline-flex;align-items:center;gap:8px;padding:10px 13px;border:1px solid #d6def4;border-radius:8px;background:#fff;color:#253895;font-size:10px;font-weight:800;letter-spacing:.08em;box-shadow:0 4px 14px #2538950b;transition:transform .25s,border-color .25s,background .25s}
+.ojas-sd-back{margin:0}
+.ojas-sd-back:hover,.ojas-sd-about-link:hover{gap:10px;transform:translateY(-2px);border-color:#9eafff;background:#f5f7ff}
+.ojas-sd-visual{height:390px}
+.ojas-growth-graphic{position:relative;z-index:3;width:88%;max-width:450px;padding:24px 20px 17px;border:1px solid #d6def4;border-radius:17px;background:#ffffffdf;box-shadow:0 20px 50px #25389518;backdrop-filter:blur(8px)}
+.ojas-growth-label{display:block;color:#344b9b;font-size:10px;font-weight:850;letter-spacing:.14em}
+.ojas-growth-graphic svg{display:block;width:100%;height:auto;margin-top:10px;overflow:visible}
+.ojas-growth-line{stroke-dasharray:650;stroke-dashoffset:650;animation:ojasGrowthDraw 3s .25s ease-out forwards}
+.ojas-growth-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:4px;padding-top:13px;border-top:1px solid #e5eafb}
+.ojas-growth-stats span{display:flex;flex-direction:column;gap:4px}
+.ojas-growth-stats b{color:#253895;font-size:12px}
+.ojas-growth-stats small{color:#7c879e;font-size:9px}
+.ojas-sd-visual-digital-growth .ojas-sd-orbit{opacity:.25}
+.ojas-sd-visual-web-development .ojas-sd-icon-wrap{animation:ojasWebFloat 4s ease-in-out infinite}
+.ojas-sd-visual-product-ui-ux .ojas-sd-icon-wrap{animation:ojasDesignTilt 5s ease-in-out infinite}
+.ojas-sd-visual-app-development .ojas-sd-icon-wrap{animation:ojasAppFloat 3.5s ease-in-out infinite}
+.ojas-sd-visual-ecommerce-cms .ojas-sd-icon-wrap{animation:ojasCommercePulse 3s ease-in-out infinite}
+.ojas-sd-visual-branding-identity .ojas-sd-icon-wrap{animation:ojasBrandTurn 9s ease-in-out infinite}
+@keyframes ojasGrowthDraw{to{stroke-dashoffset:0}}
+@keyframes ojasWebFloat{0%,100%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(-12px) rotate(-4deg)}}
+@keyframes ojasDesignTilt{0%,100%{transform:rotate(-8deg) scale(1)}50%{transform:rotate(3deg) scale(1.04)}}
+@keyframes ojasAppFloat{0%,100%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(-9px) rotate(-8deg)}}
+@keyframes ojasCommercePulse{0%,100%{transform:rotate(-8deg) scale(1)}50%{transform:rotate(-8deg) scale(1.08)}}
+@keyframes ojasBrandTurn{0%,80%,100%{transform:rotate(-8deg)}40%{transform:rotate(4deg)}}
+@media(max-width:650px){
+ .ojas-sd-hero{padding-top:14px}
+ .ojas-sd-hero-grid{padding:17px 0 20px}
+ .ojas-sd-hero-links{margin-bottom:16px}
+ .ojas-sd-visual{height:280px}
+ .ojas-growth-graphic{width:92%;padding:17px 13px 12px}
+ .ojas-growth-stats b{font-size:11px}
+ .ojas-growth-stats small{font-size:8px}
+}
+@media(prefers-reduced-motion:reduce){
+ .ojas-growth-line{animation:none;stroke-dashoffset:0}
+ .ojas-sd-visual .ojas-sd-icon-wrap{animation:none}
+}
