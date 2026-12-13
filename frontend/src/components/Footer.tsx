@@ -28,11 +28,13 @@ export default function Footer() {
       <div className="ojas-footer-column ojas-footer-quick-links"><h3>QUICK LINKS</h3>{quickLinks.map(([href,label])=><Link href={href} key={label}><ArrowRight size={14} strokeWidth={2} aria-hidden="true"/><span>{label}</span></Link>)}</div>
       <div className="ojas-footer-column ojas-footer-connect"><h3>CONNECT WITH US</h3>
         <a href={`mailto:${contactEmail}`}><ArrowRight size={14}/><span>{contactEmail}</span></a>
-        <a href={instagramUrl} target="_blank" rel="noreferrer"><ArrowRight size={14}/><span>{settings.instagramHandle||"Instagram"}</span></a>
         {settings.phoneNumber&&<a href={`tel:${settings.phoneNumber}`}><ArrowRight size={14}/><span>{settings.phoneNumber}</span></a>}
         {settings.companyAddress&&<span className="ojas-footer-address">{settings.companyAddress}</span>}
-        {facebookUrl&&<a href={facebookUrl} target="_blank" rel="noreferrer"><Facebook size={14}/><span>{settings.facebookHandle||"Facebook"}</span></a>}
-        {linkedinUrl&&<a href={linkedinUrl} target="_blank" rel="noreferrer"><Linkedin size={14}/><span>{settings.linkedinHandle||"LinkedIn"}</span></a>}
+        <div className="ojas-footer-socials" aria-label="Ojas Tech Studio social media">
+          <a href={instagramUrl} target="_blank" rel="noreferrer" aria-label="Instagram" title="Instagram"><Instagram size={18}/></a>
+          {facebookUrl&&<a href={facebookUrl} target="_blank" rel="noreferrer" aria-label="Facebook" title="Facebook"><Facebook size={18}/></a>}
+          {linkedinUrl&&<a href={linkedinUrl} target="_blank" rel="noreferrer" aria-label="LinkedIn" title="LinkedIn"><Linkedin size={18}/></a>}
+        </div>
         <Link href="/contact"><ArrowRight size={14}/><span>Start a conversation</span></Link>
       </div>
     </div></div>
