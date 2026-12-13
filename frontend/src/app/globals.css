@@ -7495,3 +7495,36 @@ html{zoom:.9}
   .strategy-quote-section{padding:28px 0}
   .strategy-quote{font-size:24px}
 }
+
+
+/* Homepage service tiles: keep each service label inside its icon panel */
+.ojas-services-section .ojas-service-card-head{
+  min-height:82px;
+  align-items:flex-start;
+}
+.ojas-services-section .ojas-service-static-icon{
+  display:flex;
+  width:auto;
+  min-width:0;
+  min-height:64px;
+  align-items:center;
+  justify-content:flex-start;
+  gap:12px;
+  padding:12px 16px;
+  border-radius:12px;
+}
+.ojas-services-section .ojas-service-static-icon>svg{
+  width:25px;
+  height:25px;
+  flex:none;
+}
+.ojas-services-section .ojas-service-static-icon>span{
+  color:#253895;
+  font-family:var(--head);
+  font-size:11px;
+  font-weight:800;
+  line-height:1.25;
+  letter-spacing:.075em;
+  text-transform:uppercase;
+  white-space:nowrap;
+}
