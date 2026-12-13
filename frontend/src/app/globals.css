@@ -6848,3 +6848,40 @@ html{zoom:.9}
 .approach-section .section-heading h2{
   white-space:pre-line;
 }
+
+/* Keep the desktop motion-art composition visible beside the copy on mobile too. */
+@media(max-width:650px){
+  .hero-grid{
+    grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);
+    align-items:center;
+    gap:8px;
+    min-height:0;
+  }
+  .hero-copy{min-width:0}
+  .hero h1{font-size:clamp(27px,7vw,44px);line-height:1.08;letter-spacing:-.065em}
+  .hero-description{font-size:12px;line-height:1.65}
+  .hero-actions{gap:10px;margin-top:18px}
+  .hero-actions .button{padding:11px 12px;font-size:11px;gap:6px}
+  .hero-actions .text-link{font-size:10px;gap:5px}
+  .hero-art{width:100%;height:260px;min-width:0;transform:none;margin:0;overflow:visible}
+  .art-core{width:clamp(105px,30vw,155px);height:clamp(105px,30vw,155px);font-size:58px}
+  .orbit-one{width:clamp(175px,49vw,260px);height:clamp(110px,31vw,165px)}
+  .orbit-two{width:clamp(155px,44vw,235px);height:clamp(155px,44vw,235px)}
+  .art-ring{width:clamp(175px,50vw,270px);height:clamp(85px,24vw,135px)}
+  .ring-three{width:clamp(190px,53vw,285px);height:clamp(95px,27vw,145px)}
+  .art-chip{padding:8px 9px;font-size:7px;letter-spacing:.08em;white-space:nowrap}
+  .chip-top{top:17%;right:-2%}
+  .chip-bottom{bottom:17%;left:-2%}
+  .art-spark{font-size:18px}
+  .spark-one{top:20%;left:8%}
+  .spark-two{right:7%;bottom:20%;font-size:13px}
+}
+@media(max-width:390px){
+  .hero{padding:42px 0}
+  .hero-grid{gap:3px}
+  .hero h1{font-size:clamp(25px,7vw,29px)}
+  .hero-description{font-size:11px}
+  .hero-actions{align-items:flex-start;flex-direction:column}
+  .hero-art{height:220px}
+  .art-chip{font-size:6px;padding:7px}
+}
