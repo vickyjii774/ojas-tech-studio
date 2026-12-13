@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect,useState } from "react";
+import { usePathname } from "next/navigation";
 import { api } from "@/lib/api";
 import { ArrowUpRight, ChevronDown, Menu, X } from "lucide-react";
 
@@ -22,6 +23,9 @@ const serviceLinks = [
 ];
 
 export default function Header() {
+  const pathname = usePathname();
+  const isActive = (href: string) => href === "/services" ? pathname.startsWith("/services") : pathname === href || pathname.startsWith(href + "/");
+  const isAboutActive = ["/about", "/team", "/careers"].some((path) => pathname === path || pathname.startsWith(path + "/"));
   const [open, setOpen] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false);
   const [logo,setLogo]=useState(defaultLogo);
@@ -35,9 +39,9 @@ export default function Header() {
         </Link>
 
         <nav className="desktop-nav" aria-label="Main navigation">
-          <div className="ojas-nav-services"><Link href="/services" className="ojas-nav-services-trigger" style={{ color: "#253895" }} aria-haspopup="true">Services <ChevronDown size={14} /></Link><div className="ojas-nav-services-menu"><div className="ojas-nav-services-menu-head"><span>WHAT WE DO</span><small>Digital services, thoughtfully connected.</small></div>{serviceLinks.map(([id, label]) => (<Link key={id} href={"/services/" + id} style={{ color: "#253895" }}><span className="ojas-nav-service-label" style={{ color: "#253895" }}>{label}</span><ArrowUpRight size={14} aria-hidden="true" /></Link>))}<Link href="/services" className="ojas-nav-all-services" style={{ color: "#253895" }}>Explore all services <ArrowUpRight size={15}/></Link></div></div>
+          <div className="ojas-nav-services"><Link href="/services" className={`ojas-nav-services-trigger${isActive("/services") ? " is-active" : ""}`} aria-haspopup="true" aria-current={isActive("/services") ? "page" : undefined}>Services <ChevronDown size={14} /></Link><div className="ojas-nav-services-menu"><div className="ojas-nav-services-menu-head"><span>WHAT WE DO</span><small>Digital services, thoughtfully connected.</small></div>{serviceLinks.map(([id, label]) => (<Link key={id} href={"/services/" + id} className={pathname === "/services/" + id ? "is-active" : undefined} aria-current={pathname === "/services/" + id ? "page" : undefined}><span className="ojas-nav-service-label">{label}</span><ArrowUpRight size={14} aria-hidden="true" /></Link>))}<Link href="/services" className="ojas-nav-all-services" style={{ color: "#253895" }}>Explore all services <ArrowUpRight size={15}/></Link></div></div>
           {links.map(([href, label]) => (
-            <Link key={href} href={href} style={{ color: "#253895" }}>{label}</Link>
+            <Link key={href} href={href} className={(href === "/about" ? isAboutActive : isActive(href)) ? "is-active" : undefined} aria-current={(href === "/about" ? isAboutActive : isActive(href)) ? "page" : undefined}>{label}</Link>
           ))}
         </nav>
 
@@ -56,7 +60,7 @@ export default function Header() {
             <div className="ojas-mobile-service-accordion">
               <button
                 type="button"
-                className="ojas-mobile-nav-link ojas-mobile-services-toggle"
+                className={`ojas-mobile-nav-link ojas-mobile-services-toggle${isActive("/services") ? " is-active" : ""}`}
                 onClick={() => setServicesOpen(!servicesOpen)}
                 aria-expanded={servicesOpen}
                 aria-controls="ojas-mobile-service-links"
@@ -67,7 +71,7 @@ export default function Header() {
               {servicesOpen && (
                 <div className="ojas-mobile-service-links" id="ojas-mobile-service-links">
                   {serviceLinks.map(([id, label]) => (
-                    <Link key={id} href={"/services#" + id} onClick={() => { setOpen(false); setServicesOpen(false); }}>
+                    <Link key={id} href={"/services#" + id} className={pathname === "/services/" + id ? "is-active" : undefined} onClick={() => { setOpen(false); setServicesOpen(false); }}>
                       <ArrowUpRight size={13} aria-hidden="true" />{label}
                     </Link>
                   ))}
@@ -78,7 +82,7 @@ export default function Header() {
               )}
             </div>
             {links.map(([href, label]) => (
-              <Link className="ojas-mobile-nav-link" key={href} href={href} onClick={() => setOpen(false)}>
+              <Link className={`ojas-mobile-nav-link${(href === "/about" ? isAboutActive : isActive(href)) ? " is-active" : ""}`} key={href} href={href} aria-current={(href === "/about" ? isAboutActive : isActive(href)) ? "page" : undefined} onClick={() => setOpen(false)}>
                 <ArrowUpRight size={15} aria-hidden="true" />{label}
               </Link>
             ))}
