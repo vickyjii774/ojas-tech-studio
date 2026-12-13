@@ -1,0 +1,25 @@
+import { Body, Controller, Delete, Get, Param, Patch, Post, Req, UseGuards, BadRequestException, NotFoundException, ForbiddenException, ServiceUnavailableException, BadGatewayException } from "@nestjs/common";
+import { Resend } from "resend";
+import { z } from "zod";
+import { AuthGuard } from "../auth/auth.guard.js";
+import { StorageService } from "../storage/storage.service.js";
+const collections:Record<string,string>={services:"services",projects:"projects",testimonials:"testimonials",insights:"insights",inquiries:"inquiries",emails:"outboundEmails",team:"team",settings:"siteSettings"};
+@Controller("api/admin") @UseGuards(AuthGuard)
+export class AdminController {
+  constructor(private readonly store:StorageService){}
+  @Get("dashboard") async dashboard(){const d=await this.store.read();return {services:d.services.length,projects:d.projects.length,insights:d.insights.length,inquiries:d.inquiries.length,testimonials:d.testimonials.length,team:d.team.length,emailsSent:d.outboundEmails.length};}
+  @Get(":resource") async list(@Param("resource") resource:string){const key=collections[resource];if(!key)throw new NotFoundException({message:"Unknown resource"});const d=await this.store.read();return [...d[key]].sort((a:any,b:any)=>String(b.createdAt||"").localeCompare(String(a.createdAt||"")));}
+  @Post("inquiries/:id/reply") async reply(@Param("id") id:string,@Body() body:any){
+    const p=z.object({subject:z.string().trim().min(1).max(200),message:z.string().trim().min(1).max(10000)}).safeParse(body);if(!p.success)throw new BadRequestException({message:"Invalid input",issues:p.error.issues});
+    if(!process.env.RESEND_API_KEY||!process.env.CONTACT_FROM_EMAIL)throw new ServiceUnavailableException({message:"Email sending is not configured. Add RESEND_API_KEY and CONTACT_FROM_EMAIL to the backend environment."});
+    const db=await this.store.read(),index=db.inquiries.findIndex((x:any)=>x.id===id);if(index<0)throw new NotFoundException({message:"Inquiry not found"});
+    const inquiry=db.inquiries[index],sent=await new Resend(process.env.RESEND_API_KEY).emails.send({from:process.env.CONTACT_FROM_EMAIL,to:inquiry.email,replyTo:process.env.CONTACT_TO_EMAIL||undefined,subject:p.data.subject,text:p.data.message});
+    if(sent.error)throw new BadGatewayException({message:sent.error.message||"Email provider rejected the message"});
+    const now=this.store.now(),log={id:this.store.id(),inquiryId:inquiry.id,to:inquiry.email,subject:p.data.subject,message:p.data.message,providerId:sent.data?.id||null,status:"SENT",sentAt:now};
+    db.outboundEmails.unshift(log);db.inquiries[index]={...inquiry,status:"CONTACTED",replies:[...(inquiry.replies||[]),{subject:p.data.subject,message:p.data.message,sentAt:now,providerId:log.providerId}],updatedAt:now};await this.store.write(db);return {ok:true,email:log,inquiry:db.inquiries[index]};
+  }
+  @Patch("inquiries/:id/status") async status(@Param("id") id:string,@Body() body:any){const p=z.enum(["NEW","CONTACTED","IN_PROGRESS","CLOSED"]).safeParse(body.status);if(!p.success)throw new BadRequestException({message:"Invalid status"});const d=await this.store.read(),i=d.inquiries.findIndex((x:any)=>x.id===id);if(i<0)throw new NotFoundException({message:"Record not found"});d.inquiries[i]={...d.inquiries[i],status:p.data,updatedAt:this.store.now()};await this.store.write(d);return d.inquiries[i];}
+  @Post(":resource") async create(@Param("resource") resource:string,@Body() body:any){const key=collections[resource];if(!key||key==="inquiries"||key==="outboundEmails")throw new NotFoundException({message:"Resource cannot be created"});const d=await this.store.read(),now=this.store.now();if(key==="siteSettings"){const i=d.siteSettings.findIndex((x:any)=>x.key===String(body.key||""));if(i>=0){d.siteSettings[i]={...d.siteSettings[i],...body,updatedAt:now};await this.store.write(d);return d.siteSettings[i];}}const item={...body,id:this.store.id(),createdAt:now,updatedAt:now};delete (item as any).passwordHash;d[key].unshift(item);await this.store.write(d);return item;}
+  @Patch(":resource/:id") async update(@Param("resource") resource:string,@Param("id") id:string,@Body() body:any){const key=collections[resource];if(!key)throw new NotFoundException({message:"Unknown resource"});const d=await this.store.read(),i=d[key].findIndex((x:any)=>x.id===id);if(i<0)throw new NotFoundException({message:"Record not found"});const data={...body};delete data.id;delete data.createdAt;delete data.passwordHash;d[key][i]={...d[key][i],...data,updatedAt:this.store.now()};await this.store.write(d);return d[key][i];}
+  @Delete(":resource/:id") async remove(@Param("resource") resource:string,@Param("id") id:string){const key=collections[resource];if(!key||key==="inquiries"||key==="outboundEmails")throw new NotFoundException({message:"Resource cannot be deleted"});const d=await this.store.read(),before=d[key].length;d[key]=d[key].filter((x:any)=>x.id!==id);if(d[key].length===before)throw new NotFoundException({message:"Record not found"});await this.store.write(d);return {ok:true};}
+}
