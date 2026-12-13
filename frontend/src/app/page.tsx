@@ -66,10 +66,10 @@ export default async function Home(){
             {title:"Branding & identity",description:"A distinct, consistent identity so people recognise you everywhere they meet you.",icon:icons[2],visual:"brand"}
           ].map((s)=><Link href={`/services`} className={`ojas-service-card ojas-service-${s.visual}`} key={s.title}>
               <div className="ojas-service-card-head">
-                <span className="ojas-service-static-icon" aria-hidden="true">{s.icon}</span>
+                <span className="ojas-service-static-icon" aria-hidden="true">{s.icon}<span>{s.title}</span></span>
                 <ArrowUpRight size={19}/>
               </div>
-              <div className="ojas-service-card-copy"><h3>{s.title}</h3><p>{s.description}</p></div>
+              <div className="ojas-service-card-copy"><p>{s.description}</p></div>
               <div className="ojas-service-card-foot"><span>EXPLORE · LEARN MORE</span><span className="ojas-service-card-arrow"><ArrowUpRight size={17}/></span></div>
             </Link>)}
         </div>
