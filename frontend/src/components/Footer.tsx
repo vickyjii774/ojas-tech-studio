@@ -68,7 +68,6 @@ export default function Footer() {
           {facebookUrl && <a href={facebookUrl} target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook"><Facebook size={18} /></a>}
           {linkedinUrl && <a href={linkedinUrl} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn"><Linkedin size={18} /></a>}
         </div>
-        <Link href="/contact"><ArrowRight size={14} aria-hidden="true" /><span>Start a conversation</span></Link>
       </div>
     </div></div>
     <div className="ojas-footer-bottom">
