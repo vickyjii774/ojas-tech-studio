@@ -6,7 +6,7 @@ export async function api<T>(path:string, init:RequestInit = {}):Promise<T>{
  }
  let response:Response;
  const isPublicGet=(init.method||"GET").toUpperCase()==="GET"&&path.startsWith("/public/");
- const requestOptions:RequestInit & {next?:{revalidate:number}}={
+ const requestOptions:RequestInit={
   ...init,
   headers:{"Content-Type":"application/json",...(init.headers||{})},
   ...(isPublicGet?{cache:"force-cache" as RequestCache,next:{revalidate:30}}:{cache:"no-store" as RequestCache})
