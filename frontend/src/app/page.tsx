@@ -73,7 +73,6 @@ export default async function Home(){
               <div className="ojas-service-card-foot"><span>EXPLORE · LEARN MORE</span><span className="ojas-service-card-arrow"><ArrowUpRight size={17}/></span></div>
             </Link>)}
         </div>
-        <div className="services-section-footer"><span>HAVE A PROJECT IN MIND?</span><Link href="/contact">Let’s talk about it <ArrowUpRight size={17}/></Link></div>
       </Container>
     </section>
     <section className="approach-section relative isolate overflow-hidden py-14 sm:py-16">
