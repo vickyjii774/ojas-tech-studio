@@ -88,7 +88,7 @@ export default async function Home(){
         <div className="relative">
           <Reveal>
             <div className="mb-8 max-w-3xl">
-              <SectionHeading eyebrow="" title={"From first thought to finished\nproduct."} text="A clear, collaborative process that turns ambitious ideas into meaningful digital experiences."/>
+              <SectionHeading eyebrow="" title={"From first thought to\nfinished product."} text="A clear, collaborative process that turns ambitious ideas into meaningful digital experiences."/>
             </div>
           </Reveal>
           <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
