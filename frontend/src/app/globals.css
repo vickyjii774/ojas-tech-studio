@@ -6981,3 +6981,8 @@ html{zoom:.9}
 /* Prevent the homepage kinetic headline from clipping descenders such as the 'g'. */
 .hero-title{overflow:visible}
 .hero-title>span{overflow:visible}
+
+/* Slightly reduce the blue accent line on mobile while keeping the desktop headline unchanged. */
+@media(max-width:650px){
+  .hero-title .hero-title-accent{font-size:.9em}
+}
