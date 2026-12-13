@@ -7623,3 +7623,31 @@ html{zoom:.9}
   .ojas-services-section .ojas-service-card-head{gap:11px}
   .ojas-services-section .ojas-service-slider-title{font-size:15px}
 }
+
+
+/* Final alignment for homepage service icon and label */
+.ojas-services-section .ojas-service-static-icon{
+  display:grid!important;
+  flex:0 0 50px;
+  width:50px!important;
+  height:50px!important;
+  min-height:50px!important;
+  padding:0!important;
+  place-items:center!important;
+  align-items:center!important;
+  justify-content:center!important;
+}
+.ojas-services-section .ojas-service-static-icon>svg{
+  display:block;
+  width:27px!important;
+  height:27px!important;
+  margin:0!important;
+}
+.ojas-services-section .ojas-service-slider-title{
+  font-size:19px!important;
+  font-weight:800!important;
+  line-height:1.2;
+}
+@media(max-width:420px){
+  .ojas-services-section .ojas-service-slider-title{font-size:17px!important}
+}
