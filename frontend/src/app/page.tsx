@@ -120,5 +120,8 @@ export default async function Home(){
         <article><span>03 / GROWTH</span><h3>Digital Marketing Associate</h3><p>Help brands grow through thoughtful content, campaigns and digital strategy.</p><Link href="/careers">Explore role <ArrowUpRight size={15}/></Link></article>
       </div>
     </Container></section>
+    <section className="simple-cta ojas-about-cta ojas-home-cta">
+      <Container><h2>Have a good idea?<br/><span>Let’s explore it.</span></h2><Link className="button" href="/contact">Start a conversation <ArrowUpRight/></Link></Container>
+    </section>
   </>;
 }
