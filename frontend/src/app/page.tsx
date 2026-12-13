@@ -8,10 +8,6 @@ import {api} from "@/lib/api";
 type Item={id:string;title:string;name?:string;description:string;category?:string;tags?:string[];coverImage?:string};
 async function getContent(){try{const [home,settings]=await Promise.all([api<{services:Item[];projects:Item[]}>("/public/home"),api<Record<string,string>>("/public/settings")]);let labels=["DIGITAL EXPERIENCES","DESIGN × TECHNOLOGY"];try{const parsed=JSON.parse(settings.heroArtLabels||"[]");if(Array.isArray(parsed))labels=parsed.filter((x):x is string=>typeof x==="string"&&x.trim()).slice(0,6)}catch{}return{...home,heroArtLabels:labels}}catch{return{services:[],projects:[],heroArtLabels:["DIGITAL EXPERIENCES","DESIGN × TECHNOLOGY"]}}}
 
-// Edit these two labels to customise the floating hero artwork.
-const heroArtTopLabel = "DIGITAL EXPERIENCES";
-const heroArtBottomLabel = "DESIGN × TECHNOLOGY";
-
 export default async function Home(){
   const {services,projects,heroArtLabels}=await getContent();
   const icons=[<Globe2 key="1"/>,<Palette key="2"/>,<Code2 key="3"/>,<Smartphone key="4"/>,<ShoppingBag key="5"/>,<TrendingUp key="6"/>];
@@ -32,8 +28,7 @@ export default async function Home(){
             <Drift className="art-orbit orbit-two" duration={16} delay={1}/>
             <div className="art-ring ring-three"/>
             <Drift className="art-core-wrap" duration={7}><div className="art-core"><span>✳</span></div></Drift>
-            <Drift className="art-chip chip-top" duration={6}>{heroArtTopLabel}</Drift>
-            <Drift className="art-chip chip-bottom" duration={7} delay={1}>{heroArtBottomLabel}</Drift>
+            {heroArtLabels.map((label,index)=><Drift key={`${label}-${index}`} className={`art-chip ${index%2===0?"chip-top":"chip-bottom"}`} duration={6+index} delay={index*.45}>{label}</Drift>)}
             <span className="art-spark spark-one">✳</span><span className="art-spark spark-two">✦</span>
           </div>
         </div>
