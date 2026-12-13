@@ -6916,3 +6916,29 @@ html{zoom:.9}
   .ojas-careers-art-core span{font-size:11px}
   .ojas-careers-star.star-one{right:14%}
 }
+
+/* Careers openings label: align beside the briefcase icon. */
+.ojas-careers-openings-icon{
+  display:inline-grid;
+  vertical-align:middle;
+  margin:0 12px 0 0;
+}
+.ojas-careers-openings-status{
+  display:inline-flex;
+  vertical-align:middle;
+  align-items:center;
+  margin:0;
+  color:#ed6844;
+  font-size:23px;
+  font-weight:850;
+  letter-spacing:.02em;
+  gap:10px;
+}
+.ojas-careers-openings-status i{
+  background:#ed6844;
+  box-shadow:0 0 0 4px rgba(237,104,68,.14);
+}
+@media(max-width:600px){
+  .ojas-careers-openings-icon{margin-right:10px}
+  .ojas-careers-openings-status{font-size:20px}
+}
