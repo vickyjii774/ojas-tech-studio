@@ -6665,3 +6665,22 @@ html{zoom:.9}
   .ojas-contact-layout>.ojas-contact-aside>.ojas-contact-next>a:hover{color:#ed6844!important}
   .ojas-contact-layout>.ojas-contact-aside>.ojas-contact-next ol{gap:12px;margin-bottom:17px}
 }
+
+
+/* Match the mobile white next-steps card design on desktop */
+@media(min-width:651px){
+  .ojas-contact-layout>.ojas-contact-aside>.ojas-contact-next{
+    padding:22px 20px!important;
+    border:1px solid #e5e9f2!important;
+    border-radius:14px!important;
+    background:#fff!important;
+    color:#182033!important;
+    box-shadow:0 12px 30px rgba(18,32,75,.08)!important;
+    backdrop-filter:none!important;
+  }
+  .ojas-contact-layout>.ojas-contact-aside>.ojas-contact-next>span{color:#405bd0!important}
+  .ojas-contact-layout>.ojas-contact-aside>.ojas-contact-next li{color:#66718b!important;font-size:12px!important}
+  .ojas-contact-layout>.ojas-contact-aside>.ojas-contact-next li b{color:#405bd0!important}
+  .ojas-contact-layout>.ojas-contact-aside>.ojas-contact-next>a{color:#405bd0!important}
+  .ojas-contact-layout>.ojas-contact-aside>.ojas-contact-next>a:hover{color:#ed6844!important}
+}
