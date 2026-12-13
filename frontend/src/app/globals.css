@@ -6567,3 +6567,53 @@ html{zoom:.9}
   .ojas-contact-form-wrap:before,.ojas-contact-art-window,.ojas-contact-art-code,.ojas-contact-art-rocket{animation:none!important;transition:none!important}
 }
 
+
+
+/* Keep the contact introduction and enquiry form side by side on mobile */
+@media(max-width:650px){
+  .ojas-contact-layout{
+    grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr)!important;
+    align-items:start;
+    gap:12px!important;
+    padding-top:34px!important;
+  }
+  .ojas-contact-aside{min-width:0;padding:0!important}
+  .ojas-contact-aside h1{
+    font-size:clamp(24px,7vw,34px)!important;
+    line-height:1.02;
+    letter-spacing:-.065em;
+    overflow-wrap:anywhere;
+  }
+  .ojas-contact-aside-copy{font-size:10px!important;line-height:1.55!important}
+  .ojas-contact-socials{display:flex;flex-wrap:wrap;gap:6px!important;margin-top:14px!important}
+  .ojas-contact-socials a{width:30px!important;height:30px!important}
+  .ojas-contact-socials svg{width:14px;height:14px}
+  .ojas-contact-direct{margin-top:15px!important;padding-top:11px!important}
+  .ojas-contact-direct>span{font-size:8px;letter-spacing:.08em}
+  .ojas-contact-direct>a{font-size:10px!important;line-height:1.4;overflow-wrap:anywhere}
+  .ojas-contact-next{margin-top:16px!important;padding:13px 10px!important;border-radius:10px}
+  .ojas-contact-next>span{font-size:8px;letter-spacing:.08em}
+  .ojas-contact-next ol{gap:8px;margin-bottom:12px}
+  .ojas-contact-next li{gap:6px;font-size:9px;line-height:1.45}
+  .ojas-contact-next li b{font-size:8px}
+  .ojas-contact-next>a{font-size:9px}
+  .ojas-contact-form-wrap{min-width:0;margin:0!important;padding:15px 11px!important;border-radius:13px}
+  .ojas-contact-form-heading h2{margin:3px 0 7px!important;font-size:clamp(19px,5.5vw,25px)!important;line-height:1.1}
+  .ojas-contact-form-heading p{font-size:10px;line-height:1.5}
+  .ojas-contact-form{gap:13px!important;margin-top:17px!important}
+  .ojas-contact-fields{grid-template-columns:1fr!important;gap:12px!important}
+  .ojas-contact-form label{gap:6px}
+  .ojas-contact-form label>span{font-size:9px!important}
+  .ojas-contact-form input,.ojas-contact-form select,.ojas-contact-form textarea{
+    min-height:38px!important;padding:9px 8px!important;font-size:11px!important;
+  }
+  .ojas-contact-form textarea{min-height:95px!important}
+  .ojas-contact-submit-row{align-items:stretch!important;flex-direction:column!important;gap:10px!important}
+  .ojas-contact-submit-row p{max-width:none!important;font-size:9px!important}
+  .ojas-contact-submit-row button{width:100%;min-height:42px;padding:10px!important;font-size:11px}
+}
+@media(max-width:380px){
+  .ojas-contact-layout{grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr)!important;gap:9px!important}
+  .ojas-contact-form-wrap{padding:13px 9px!important}
+  .ojas-contact-aside h1{font-size:24px!important}
+}
