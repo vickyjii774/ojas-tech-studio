@@ -12,8 +12,8 @@ const quickLinks = [["/", "Home"], ["/about", "About"], ["/team", "Our Team"], [
 
 function cleanSetting(value?: string) {
   return (value || "")
-    .replace(/\\\\n|\\\\r/g, " ")
-    .replace(/\\\\&#x6e;/gi, "n")
+    .replace(/\\n|\\r/g, " ")
+    .replace(/\\&#x6e;/gi, "n")
     .replace(/&#x6e;|&#110;/gi, "n")
     .replace(/\\s+/g, " ")
     .trim();
