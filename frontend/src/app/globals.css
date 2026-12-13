@@ -7466,3 +7466,32 @@ html{zoom:.9}
   .ojas-services-section .ojas-service-card,
   .ojas-services-section .ojas-service-card-arrow{transition:none}
 }
+
+
+/* Compact strategy statement on phones and smaller devices */
+@media(max-width:650px){
+  .strategy-quote-section{
+    padding:44px 0;
+  }
+  .strategy-quote{
+    max-width:560px;
+    font-size:clamp(27px,7.2vw,38px);
+    line-height:1.08;
+    letter-spacing:-.055em;
+    text-align:center;
+  }
+}
+@media(max-width:420px){
+  .strategy-quote-section{
+    padding:34px 0;
+  }
+  .strategy-quote{
+    font-size:clamp(24px,7vw,29px);
+    line-height:1.1;
+    letter-spacing:-.05em;
+  }
+}
+@media(max-width:360px){
+  .strategy-quote-section{padding:28px 0}
+  .strategy-quote{font-size:24px}
+}
