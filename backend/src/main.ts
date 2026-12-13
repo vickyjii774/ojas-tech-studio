@@ -1,6 +1,7 @@
 import "reflect-metadata";
 import "dotenv/config";
 import { NestFactory } from "@nestjs/core";
+import { json } from "express";
 import helmet from "helmet";
 import { AppModule } from "./app.module.js";
 async function bootstrap(){
@@ -14,7 +15,7 @@ async function bootstrap(){
     }
     return callback(new Error("Origin is not allowed by CORS"));
   },credentials:true});
-  app.useBodyParser("json",{limit:"1mb"});
+  app.use(json({limit:"1mb"}));
   const port=Number(process.env.PORT||5000);
   await app.listen(port,"0.0.0.0");
   console.log("Ojas Tech Studio NestJS API listening on "+port);
