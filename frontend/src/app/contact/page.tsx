@@ -25,7 +25,8 @@ export default function Contact() {
   const contactEmail = settings.contactEmail || settings.inquiryEmail || settings.companyEmail || "hello@ojastechstudio.com";
   const instagramUrl = settings.instagramUrl || "";
   const facebookUrl = settings.facebookUrl || "";
-  const linkedinUrl = settings.linkedinUrl || "";\n  const tiktokUrl = settings.tiktokUrl || "";
+  const linkedinUrl = settings.linkedinUrl || "";
+  const tiktokUrl = settings.tiktokUrl || "";
   const phoneNumber=settings.phoneNumber||"";
   const whatsappNumber=settings.whatsappNumber||"";
 
