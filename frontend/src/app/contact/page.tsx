@@ -55,6 +55,19 @@ export default function Contact() {
             <aside className="ojas-contact-aside">
               <h1>Let’s turn your<br/><span>idea into impact.</span></h1>
               <p className="ojas-contact-aside-copy">A little context goes a long way. Share what you’re working on and our team will be in touch to explore the next steps.</p>
+              <div className="ojas-contact-mobile-art" aria-hidden="true">
+                <div className="ojas-contact-art-orbit" />
+                <div className="ojas-contact-art-window">
+                  <div className="ojas-contact-art-window-bar"><i /><i /><i /></div>
+                  <div className="ojas-contact-art-window-content">
+                    <span /><span /><span />
+                    <div className="ojas-contact-art-picture"><i /><b /></div>
+                  </div>
+                </div>
+                <div className="ojas-contact-art-code">&lt;/&gt;</div>
+                <div className="ojas-contact-art-rocket"><ArrowUpRight size={22}/></div>
+                <div className="ojas-contact-art-plant"><i /><i /><b /></div>
+              </div>
 
               <div className="ojas-contact-socials" aria-label="Contact and social links">
                 <a href={`mailto:${contactEmail}`} aria-label="Email Ojas Tech Studio"><Mail size={19}/></a>
