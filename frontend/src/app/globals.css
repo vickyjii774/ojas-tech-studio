@@ -6459,3 +6459,110 @@ html{zoom:.9}
 .ojas-career-role-details>a:focus-visible{background:#405bd0!important;color:#fff!important}
 .ojas-career-role-details>a:hover{box-shadow:0 10px 24px rgba(64,91,208,.2);transform:translateY(-2px)}
 .ojas-career-role[open] .ojas-career-role-toggle{color:#405bd0}
+
+
+/* Contact page responsive polish — desktop interactions and mobile illustration */
+.ojas-contact-aside{min-width:0}
+.ojas-contact-aside h1{max-width:590px}
+.ojas-contact-socials a,
+.ojas-contact-direct>a,
+.ojas-contact-next a,
+.ojas-contact-submit-row button{
+  transition:transform .28s ease,box-shadow .28s ease,background-color .28s ease,border-color .28s ease,color .28s ease;
+}
+.ojas-contact-socials a:hover{transform:translateY(-4px) scale(1.04);box-shadow:0 10px 24px rgba(7,15,55,.22)}
+.ojas-contact-direct>a:hover{transform:translateX(4px)}
+.ojas-contact-form-wrap{transition:transform .35s ease,box-shadow .35s ease}
+.ojas-contact-form-wrap:hover{transform:translateY(-3px);box-shadow:0 38px 100px rgba(5,13,48,.32),0 8px 24px rgba(5,13,48,.1)}
+.ojas-contact-form-wrap:before{animation:ojasContactOrbit 14s ease-in-out infinite alternate}
+.ojas-contact-next{
+  position:relative;isolation:isolate;overflow:hidden;
+  margin-top:34px;padding:25px 24px 23px;
+  border:1px solid rgba(255,255,255,.9);border-radius:16px;
+  background:linear-gradient(145deg,#fff 0%,#f5f7ff 100%);
+  color:#1d2d67;box-shadow:0 18px 42px rgba(5,13,48,.18);
+  transition:transform .3s ease,box-shadow .3s ease;
+}
+.ojas-contact-next:after{
+  content:"";position:absolute;z-index:-1;right:-45px;top:-60px;width:150px;height:150px;
+  border:1px solid rgba(64,91,208,.12);border-radius:50%;
+  box-shadow:0 0 0 17px rgba(64,91,208,.035),0 0 0 35px rgba(64,91,208,.025);
+}
+.ojas-contact-next:hover{transform:translateY(-5px);box-shadow:0 25px 52px rgba(5,13,48,.24)}
+.ojas-contact-next>span{display:block;margin-bottom:17px;color:#ed6844;font-size:10px;font-weight:850;letter-spacing:.16em}
+.ojas-contact-next ol{display:grid;gap:11px;margin:0 0 19px;padding:0;list-style:none}
+.ojas-contact-next li{display:flex;align-items:flex-start;gap:12px;color:#66718b;font-size:12px;line-height:1.6}
+.ojas-contact-next li b{flex:none;color:#ed6844;font-size:11px}
+.ojas-contact-next>a{display:inline-flex;align-items:center;gap:8px;color:#304bc0;font-size:12px;font-weight:800}
+.ojas-contact-next>a:hover{gap:13px;color:#ed6844}
+.ojas-contact-mobile-art{display:none}
+@keyframes ojasContactOrbit{0%{transform:translate(0,0)}100%{transform:translate(-13px,13px)}}
+@keyframes ojasContactFloat{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-9px) rotate(2deg)}}
+@keyframes ojasContactPulse{0%,100%{box-shadow:0 0 0 0 rgba(145,166,255,0)}50%{box-shadow:0 0 0 8px rgba(145,166,255,.13)}}
+@media(max-width:800px){
+  .ojas-contact-main{padding-bottom:70px}
+  .ojas-contact-layout{gap:34px;padding-top:58px}
+  .ojas-contact-aside h1{max-width:560px}
+  .ojas-contact-next{max-width:560px}
+}
+@media(max-width:650px){
+  .ojas-contact-main{padding-bottom:48px}
+  .ojas-contact-layout{gap:27px;padding-top:38px}
+  .ojas-contact-aside h1{font-size:clamp(43px,11.5vw,58px);line-height:1.02;letter-spacing:-.07em}
+  .ojas-contact-aside-copy{max-width:36rem;font-size:14px;line-height:1.75}
+  .ojas-contact-mobile-art{
+    position:relative;display:block;height:190px;max-width:440px;margin:18px auto 10px;
+    overflow:hidden;border:1px solid rgba(205,218,255,.18);border-radius:22px;
+    background:radial-gradient(circle at 76% 20%,rgba(143,164,255,.42),transparent 34%),linear-gradient(135deg,rgba(255,255,255,.12),rgba(255,255,255,.035));
+  }
+  .ojas-contact-art-orbit{position:absolute;width:165px;height:165px;right:20px;top:13px;border:1px solid rgba(207,219,255,.28);border-radius:50%;box-shadow:0 0 0 18px rgba(207,219,255,.045),0 0 0 38px rgba(207,219,255,.03)}
+  .ojas-contact-art-window{
+    position:absolute;left:50%;top:44px;width:190px;height:118px;transform:translateX(-50%) rotate(-5deg);
+    overflow:hidden;border:1px solid rgba(255,255,255,.7);border-radius:12px;
+    background:linear-gradient(145deg,#fff,#dfe7ff);box-shadow:0 18px 35px rgba(3,10,43,.3);
+    animation:ojasContactFloat 5s ease-in-out infinite;
+  }
+  .ojas-contact-art-window-bar{display:flex;gap:4px;padding:8px 10px;background:#e8edff;border-bottom:1px solid #d7e0ff}
+  .ojas-contact-art-window-bar i{width:5px;height:5px;border-radius:50%;background:#8ea2f2}
+  .ojas-contact-art-window-content{position:relative;padding:10px}
+  .ojas-contact-art-window-content>span{display:block;width:58px;height:5px;margin-bottom:6px;border-radius:8px;background:#aab9fa}
+  .ojas-contact-art-window-content>span:nth-child(2){width:84px;opacity:.65}
+  .ojas-contact-art-window-content>span:nth-child(3){width:42px;opacity:.45}
+  .ojas-contact-art-picture{position:absolute;right:12px;top:10px;width:65px;height:43px;overflow:hidden;border-radius:6px;background:linear-gradient(135deg,#b7c7ff,#667fe8)}
+  .ojas-contact-art-picture i{position:absolute;left:9px;bottom:-7px;width:25px;height:25px;border-radius:50%;background:#e6edff}
+  .ojas-contact-art-picture b{position:absolute;right:4px;bottom:-8px;width:32px;height:32px;transform:rotate(45deg);background:#8fa6ff}
+  .ojas-contact-art-code,.ojas-contact-art-rocket{
+    position:absolute;display:grid;place-items:center;width:42px;height:42px;border:1px solid rgba(255,255,255,.45);
+    border-radius:12px;background:linear-gradient(145deg,#8ea5ff,#405bd0);color:white;
+    box-shadow:0 12px 24px rgba(4,12,52,.25);animation:ojasContactFloat 4.2s ease-in-out infinite;
+  }
+  .ojas-contact-art-code{left:calc(50% - 122px);top:66px;font-size:14px;font-weight:900}
+  .ojas-contact-art-rocket{right:calc(50% - 125px);top:27px;transform:rotate(-12deg);animation-delay:-1.7s}
+  .ojas-contact-art-plant{position:absolute;left:calc(50% - 142px);bottom:17px;width:25px;height:35px}
+  .ojas-contact-art-plant b{position:absolute;bottom:0;left:8px;width:10px;height:17px;border-radius:2px 2px 7px 7px;background:#dfe6ff}
+  .ojas-contact-art-plant i{position:absolute;bottom:15px;left:0;width:15px;height:9px;border-radius:100% 0 100% 0;background:#8fa7ff;transform:rotate(-28deg)}
+  .ojas-contact-art-plant i:nth-child(2){left:11px;transform:rotate(28deg) scaleX(-1);background:#b3c2ff}
+  .ojas-contact-socials{gap:9px;margin-top:20px}
+  .ojas-contact-socials a{width:40px;height:40px}
+  .ojas-contact-direct{margin-top:23px;padding-top:17px}
+  .ojas-contact-direct>a{font-size:13px}
+  .ojas-contact-next{margin-top:25px;padding:21px 19px;border-radius:15px}
+  .ojas-contact-next li{font-size:12px}
+  .ojas-contact-form-wrap{padding:25px 18px 22px;border-radius:19px}
+  .ojas-contact-form-heading h2{font-size:29px}
+  .ojas-contact-form{gap:19px;margin-top:24px}
+  .ojas-contact-fields{grid-template-columns:1fr;gap:19px}
+  .ojas-contact-form input,.ojas-contact-form select,.ojas-contact-form textarea{padding:14px 13px;font-size:13px}
+  .ojas-contact-form textarea{min-height:125px}
+  .ojas-contact-submit-row{align-items:stretch;flex-direction:column;gap:15px}
+  .ojas-contact-submit-row p{max-width:100%;font-size:10px}
+  .ojas-contact-submit-row button{width:100%;min-height:52px}
+}
+@media(hover:none){
+  .ojas-contact-form-wrap:hover,.ojas-contact-next:hover{transform:none}
+  .ojas-contact-socials a:hover{transform:none}
+}
+@media(prefers-reduced-motion:reduce){
+  .ojas-contact-form-wrap,.ojas-contact-socials a,.ojas-contact-direct>a,.ojas-contact-next,.ojas-contact-next>a,
+  .ojas-contact-form-wrap:before,.ojas-contact-art-window,.ojas-contact-art-code,.ojas-contact-art-rocket{animation:none!important;transition:none!important}
+}
