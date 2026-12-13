@@ -42,7 +42,8 @@ export default function ServicesSlider(){
           return <div className="ojas-services-slide" key={i}>
             <Link href="/services" className={`ojas-service-card ojas-service-${service.visual}`}>
               <div className="ojas-service-card-head">
-                <span className="ojas-service-static-icon" aria-hidden="true"><Icon/><span>{service.title}</span></span>
+                <span className="ojas-service-static-icon" aria-hidden="true"><Icon/></span>
+                <span className="ojas-service-slider-title">{service.title}</span>
                 <ArrowUpRight size={19}/>
               </div>
               <div className="ojas-service-card-copy"><p>{service.description}</p></div>
