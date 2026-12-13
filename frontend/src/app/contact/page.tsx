@@ -63,6 +63,11 @@ export default function Contact() {
                 {facebookUrl&&<a href={facebookUrl} target="_blank" rel="noreferrer" aria-label="Facebook"><Facebook size={19}/></a>}
                 {linkedinUrl&&<a href={linkedinUrl} target="_blank" rel="noreferrer" aria-label="LinkedIn"><Linkedin size={19}/></a>}
               </div>
+            <div className="ojas-contact-next">
+              <span>✳ WHAT HAPPENS NEXT</span>
+              <ol><li><b>01</b> Tell us about your idea.</li><li><b>02</b> We review your goals and requirements.</li><li><b>03</b> We get back to you to plan the next step.</li></ol>
+              <Link href="/services">Explore what we do <ArrowUpRight size={15}/></Link>
+            </div>
             </aside>
 
             <div className="ojas-contact-form-wrap">
@@ -92,11 +97,6 @@ export default function Contact() {
                 </div>
                 {status && <p className="ojas-contact-status" role="status">{status}</p>}
               </form>
-            </div>
-            <div className="ojas-contact-next">
-              <span>✳ WHAT HAPPENS NEXT</span>
-              <ol><li><b>01</b> Tell us about your idea.</li><li><b>02</b> We review your goals and requirements.</li><li><b>03</b> We get back to you to plan the next step.</li></ol>
-              <Link href="/services">Explore what we do <ArrowUpRight size={15}/></Link>
             </div>
           </div>
         </Container>
