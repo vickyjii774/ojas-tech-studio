@@ -6729,49 +6729,70 @@ html{zoom:.9}
 .ojas-contact-socials a[aria-label="Call us"] svg{width:25px!important;height:25px!important}
 
 
-/* Homepage process cards: stable on mobile, Ojas primary-blue interactions */
+/* Homepage process cards: no mobile shake; hover styling is desktop-only */
 .approach-section .ojas-process-card{
   transform:none!important;
+  animation:none!important;
   transition:border-color .25s ease,box-shadow .25s ease,background-color .25s ease!important;
   -webkit-tap-highlight-color:transparent;
 }
-.approach-section .ojas-process-card:hover,
-.approach-section .ojas-process-card:focus-within{
-  transform:none!important;
-  border-color:#253895!important;
-  background:#fff!important;
-  box-shadow:0 16px 36px rgba(37,56,149,.12)!important;
-}
-.approach-section .ojas-process-card h3,
-.approach-section .ojas-process-card:hover h3,
-.approach-section .ojas-process-card:focus-within h3{
-  color:#253895!important;
-}
 .approach-section .ojas-process-card>div:first-child{
-  background:linear-gradient(90deg,#253895,#405bd0,transparent)!important;
+  background:linear-gradient(90deg,#ed6844,#f39a69,transparent)!important;
+  transform:none!important;
 }
+.approach-section .ojas-process-card h3{color:#253895!important}
 .approach-section .ojas-process-card .grid{
   color:#253895!important;
-}
-.approach-section .ojas-process-card .grid,
-.approach-section .ojas-process-card .grid:hover{
   transform:none!important;
-  transition:none!important;
 }
-.approach-section .ojas-process-card .border-t{
-  border-color:#dfe5f7!important;
-}
+.approach-section .ojas-process-card .border-t{border-color:#dfe5f7!important}
 .approach-section .ojas-process-card .text-blue-600,
 .approach-section .ojas-process-card .text-blue-500,
-.approach-section .ojas-process-card .text-blue-700{
-  color:#253895!important;
+.approach-section .ojas-process-card .text-blue-700{color:#253895!important}
+
+/* Only devices with a real hover pointer get the orange hover treatment. */
+@media(hover:hover) and (pointer:fine) and (min-width:768px){
+  .approach-section .ojas-process-card:hover,
+  .approach-section .ojas-process-card:focus-within{
+    transform:none!important;
+    border-color:#ed6844!important;
+    background:#fff!important;
+    box-shadow:0 16px 36px rgba(237,104,68,.14)!important;
+  }
+  .approach-section .ojas-process-card:hover h3,
+  .approach-section .ojas-process-card:focus-within h3{color:#ed6844!important}
+  .approach-section .ojas-process-card:hover>div:first-child,
+  .approach-section .ojas-process-card:focus-within>div:first-child{
+    background:linear-gradient(90deg,#ed6844,#f39a69,transparent)!important;
+  }
+  .approach-section .ojas-process-card:hover .grid,
+  .approach-section .ojas-process-card:focus-within .grid{
+    color:#ed6844!important;
+  }
 }
-@media(max-width:767px){
+
+/* Touch screens: prevent sticky hover, tap movement and scroll-triggered shaking. */
+@media(hover:none),(pointer:coarse),(max-width:767px){
   .approach-section .ojas-process-card,
   .approach-section .ojas-process-card:hover,
   .approach-section .ojas-process-card:active,
+  .approach-section .ojas-process-card:focus,
   .approach-section .ojas-process-card:focus-within{
     transform:none!important;
     animation:none!important;
+    border-color:#dbe5f5!important;
+    background:rgba(255,255,255,.85)!important;
+    box-shadow:0 12px 35px rgba(37,56,149,.07)!important;
   }
+  .approach-section .ojas-process-card h3,
+  .approach-section .ojas-process-card:hover h3,
+  .approach-section .ojas-process-card:active h3,
+  .approach-section .ojas-process-card:focus-within h3{color:#253895!important}
+  .approach-section .ojas-process-card .grid,
+  .approach-section .ojas-process-card:hover .grid,
+  .approach-section .ojas-process-card:active .grid{
+    transform:none!important;
+    color:#253895!important;
+  }
+  .approach-section .ojas-process-card>div:first-child{transform:none!important}
 }
