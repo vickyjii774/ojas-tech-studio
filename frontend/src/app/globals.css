@@ -6984,3 +6984,30 @@ html{zoom:.9}
 .ojas-team-card:hover{border-color:#b8c8ff;box-shadow:0 22px 48px rgba(37,56,149,.16)}
 .ojas-team-card:focus-within{transform:translateY(-5px);border-color:#b8c8ff;box-shadow:0 18px 40px rgba(37,56,149,.14)}
 @media(prefers-reduced-motion:reduce){.ojas-team-card,.ojas-team-socials a{transition:none}}
+
+
+/* Keep all navigation links in the Ojas brand blue; preserve the Let's Talk CTA. */
+.ojas-anvaya-header .desktop-nav > a,
+.ojas-anvaya-header .ojas-nav-services-trigger,
+.ojas-anvaya-header .ojas-nav-services-menu > a,
+.ojas-anvaya-header .ojas-nav-services-menu > a:not(.ojas-nav-all-services),
+.ojas-anvaya-header .ojas-nav-services-menu > a.ojas-nav-all-services {
+  color: #253895;
+}
+.ojas-anvaya-header .desktop-nav > a:hover,
+.ojas-anvaya-header .ojas-nav-services-trigger:hover,
+.ojas-anvaya-header .ojas-nav-services-menu > a:hover,
+.ojas-anvaya-header .ojas-nav-services-menu > a:focus-visible {
+  color: #405bd0;
+}
+.ojas-anvaya-header .ojas-nav-services-trigger svg,
+.ojas-anvaya-header .ojas-nav-services-menu > a svg {
+  color: #405bd0;
+}
+@media (max-width: 900px) {
+  .ojas-anvaya-header .ojas-mobile-nav-grid > .ojas-mobile-nav-link,
+  .ojas-anvaya-header .ojas-mobile-services-toggle,
+  .ojas-anvaya-header .ojas-mobile-service-links a {
+    color: #253895 !important;
+  }
+}
