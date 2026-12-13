@@ -7528,3 +7528,27 @@ html{zoom:.9}
   text-transform:uppercase;
   white-space:nowrap;
 }
+
+
+/* Homepage services carousel: slow, responsive one-card-at-a-time slider */
+.ojas-services-slider{width:100%;overflow:hidden}
+.ojas-services-slider-window{width:100%;overflow:hidden}
+.ojas-services-slider-track{display:flex;width:200%;will-change:transform}
+.ojas-services-slide{flex:0 0 16.666667%;min-width:0;padding:0 8px 8px}
+.ojas-services-slide .ojas-service-card{height:100%;min-height:300px}
+.ojas-services-slider-controls{display:flex;justify-content:center;align-items:center;gap:9px;margin-top:20px}
+.ojas-services-slider-controls button{width:7px;height:7px;padding:0;border:0;border-radius:99px;background:#c7d0eb;cursor:pointer;transition:width .25s ease,background .25s ease}
+.ojas-services-slider-controls button.is-active{width:24px;background:#253895}
+@media(max-width:900px){
+ .ojas-services-slider-track{width:300%}
+}
+@media(max-width:650px){
+ .ojas-services-slider-track{width:600%}
+ .ojas-services-slide{padding:0 5px 7px}
+ .ojas-services-slide .ojas-service-card{min-height:265px}
+ .ojas-services-slider-controls{margin-top:15px}
+}
+@media(prefers-reduced-motion:reduce){
+ .ojas-services-slider-track{will-change:auto}
+ .ojas-services-slider-controls button{transition:none}
+}
