@@ -7020,3 +7020,26 @@ html{zoom:.9}
  .ojas-footer-socials a{width:39px;height:39px}
 }
 @media(prefers-reduced-motion:reduce){.ojas-footer-socials a{transition:none}}
+
+
+/* Team introduction: restrained Ojas blue, softer contrast and clearer editorial hierarchy */
+.ojas-team-hero{
+  background:linear-gradient(135deg,#f5f6fa 0%,#f8f9fc 58%,#eef1f7 100%)!important;
+  color:#202b45;
+}
+.ojas-team-hero:before,.ojas-team-hero:after{opacity:.18!important}
+.ojas-team-hero .eyebrow{color:#66718a!important}
+.ojas-team-hero h1{max-width:900px;color:#18233d!important;font-size:clamp(48px,6.2vw,78px)!important;line-height:1.04!important;letter-spacing:-.065em!important}
+.ojas-team-hero h1 span{color:#40517f!important}
+.ojas-team-hero-lead{max-width:690px;margin:22px 0 10px;color:#46536d;font-size:clamp(16px,1.7vw,19px);font-weight:600;line-height:1.75}
+.ojas-team-hero-support{max-width:700px;margin:0;color:#737d91;font-size:14px;line-height:1.9}
+.ojas-team-hero-values{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin-top:25px;color:#66718a;font-size:10px;font-weight:750;letter-spacing:.08em;text-transform:uppercase}
+.ojas-team-hero-values i{width:4px;height:4px;border-radius:50%;background:#9aa4b8}
+.ojas-team-back{color:#596987!important}
+.ojas-team-hero .eyebrow:before{background:#8b97ad!important}
+@media(max-width:650px){
+ .ojas-team-hero h1{font-size:clamp(39px,10vw,54px)!important}
+ .ojas-team-hero-lead{margin-top:17px;font-size:15px}
+ .ojas-team-hero-support{font-size:13px;line-height:1.8}
+ .ojas-team-hero-values{gap:8px 10px;margin-top:19px;font-size:8px;letter-spacing:.05em}
+}
