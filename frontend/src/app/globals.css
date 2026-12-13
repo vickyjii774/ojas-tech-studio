@@ -6685,3 +6685,29 @@ html{zoom:.9}
   .ojas-contact-layout>.ojas-contact-aside>.ojas-contact-next>a{color:#405bd0!important}
   .ojas-contact-layout>.ojas-contact-aside>.ojas-contact-next>a:hover{color:#ed6844!important}
 }
+
+
+/* High-contrast social icon tiles */
+.ojas-contact-socials a{
+  width:48px!important;
+  height:48px!important;
+  min-width:48px;
+  border:1px solid #ffffff!important;
+  border-radius:12px!important;
+  background:#ffffff!important;
+  color:#253895!important;
+  opacity:1!important;
+  backdrop-filter:none!important;
+  box-shadow:0 4px 14px rgba(5,13,48,.2)!important;
+}
+.ojas-contact-socials a svg{
+  width:24px!important;
+  height:24px!important;
+  opacity:1!important;
+}
+.ojas-contact-socials a:hover{
+  background:#f0f3ff!important;
+  border-color:#ffffff!important;
+  transform:translateY(-3px)!important;
+  box-shadow:0 8px 20px rgba(5,13,48,.24)!important;
+}
