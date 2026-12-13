@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Container from "@/components/Container";
-import {ArrowLeft,ArrowUpRight,Instagram,Linkedin,Mail,MapPin,Users} from "lucide-react";
+import {ArrowLeft,ArrowUpRight,Instagram,Linkedin,Mail,MapPin} from "lucide-react";
 
 export const metadata={title:"Our Team | Ojas Tech Studio",description:"Meet the people behind Ojas Tech Studio."};
 
@@ -17,7 +17,6 @@ export default function TeamPage(){
     <section className="page-hero ojas-team-hero">
       <Container>
         <Link href="/about" className="ojas-team-back"><ArrowLeft size={15}/> BACK TO ABOUT</Link>
-        <div className="ojas-team-hero-label"><span className="eyebrow">THE PEOPLE BEHIND THE WORK</span></div>
         <h1>Meet the minds<br/><span>behind Ojas.</span></h1>
         <p>Good work comes from different perspectives working toward the same purpose. Get to know the people who make the studio what it is.</p>
       </Container>
