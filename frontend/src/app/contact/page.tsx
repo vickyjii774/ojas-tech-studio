@@ -27,6 +27,7 @@ export default function Contact() {
   const facebookUrl = settings.facebookUrl || "";
   const linkedinUrl = settings.linkedinUrl || "";
   const tiktokUrl = settings.tiktokUrl || "";
+  const youtubeUrl = settings.youtubeUrl || "";
   const phoneNumber=settings.phoneNumber||"";
   const whatsappNumber=settings.whatsappNumber||"";
 
@@ -65,6 +66,7 @@ export default function Contact() {
                 {facebookUrl&&<a href={facebookUrl} target="_blank" rel="noreferrer" aria-label="Facebook"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="#1877F2" d="M24 12a12 12 0 1 0-13.875 11.85v-8.38H7.078V12h3.047V9.356c0-3.007 1.792-4.669 4.533-4.669 1.313 0 2.686.235 2.686.235v2.953h-1.513c-1.49 0-1.956.925-1.956 1.874V12h3.328l-.532 3.47h-2.796v8.38A12.002 12.002 0 0 0 24 12"/></svg></a>}
                 {linkedinUrl&&<a href={linkedinUrl} target="_blank" rel="noreferrer" aria-label="LinkedIn"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><rect x="1" y="1" width="22" height="22" rx="4" fill="#0A66C2"/><circle cx="6.7" cy="7" r="1.55" fill="#fff"/><path fill="#fff" d="M5.3 9.4h2.8v9.3H5.3zm4.5 0h2.7v1.27c.62-.95 1.55-1.55 3.02-1.55 2.7 0 3.2 1.78 3.2 4.1v5.48h-2.82v-4.86c0-1.16-.02-2.65-1.62-2.65-1.62 0-1.87 1.26-1.87 2.56v4.95H9.8z"/></svg></a>}
                 {tiktokUrl&&<a href={tiktokUrl} target="_blank" rel="noreferrer" aria-label="TikTok"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="#25F4EE" d="M14.1 2h3.1c.2 2 1.3 3.6 3.5 4.2v3.2a9 9 0 0 1-3.5-1.1v7.1a6.2 6.2 0 1 1-6.2-6.2c.4 0 .8 0 1.2.1v3.3a2.9 2.9 0 1 0 1.9 2.8V2Z" transform="translate(-.8 .4)"/><path fill="#FE2C55" d="M14.1 2h3.1c.2 2 1.3 3.6 3.5 4.2v3.2a9 9 0 0 1-3.5-1.1v7.1a6.2 6.2 0 1 1-6.2-6.2c.4 0 .8 0 1.2.1v3.3a2.9 2.9 0 1 0 1.9 2.8V2Z" transform="translate(.7 -.2)"/><path fill="#111" d="M14.1 2h3.1c.2 2 1.3 3.6 3.5 4.2v3.2a9 9 0 0 1-3.5-1.1v7.1a6.2 6.2 0 1 1-6.2-6.2c.4 0 .8 0 1.2.1v3.3a2.9 2.9 0 1 0 1.9 2.8V2Z"/></svg></a>}
+                {youtubeUrl&&<a href={youtubeUrl} target="_blank" rel="noreferrer" aria-label="YouTube"><svg viewBox="0 0 24 24" width="27" height="27" aria-hidden="true"><path fill="#FF0033" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8Z"/><path fill="#fff" d="m9.6 15.6 6.2-3.6-6.2-3.6v7.2Z"/></svg></a>}
               </div>
             <div className="ojas-contact-next">
               <span>✳ WHAT HAPPENS NEXT</span>
