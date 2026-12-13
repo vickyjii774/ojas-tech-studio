@@ -6952,3 +6952,28 @@ html{zoom:.9}
     letter-spacing:-.075em;
   }
 }
+
+/* Hero spacing and paired CTA styling */
+.hero-title{margin-bottom:38px}
+.hero-actions .hero-secondary-button{
+  padding:14px 19px;
+  border:1px solid var(--ojas-orange,#f04e23);
+  border-radius:5px;
+  background:var(--ojas-orange,#f04e23);
+  color:#fff;
+  font-size:13px;
+  font-weight:700;
+  line-height:normal;
+  transition:background .2s,border-color .2s,transform .2s,box-shadow .2s;
+}
+.hero-actions .hero-secondary-button:hover{
+  background:var(--blue);
+  border-color:var(--blue);
+  color:#fff;
+  transform:translateY(-2px);
+  box-shadow:0 9px 24px rgba(37,56,149,.2);
+}
+@media(max-width:650px){
+  .hero-title{margin-bottom:30px}
+  .hero-actions .hero-secondary-button{padding:11px 12px;font-size:11px;gap:6px}
+}
