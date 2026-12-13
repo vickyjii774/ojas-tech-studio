@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Container from "@/components/Container";
 import SectionHeading from "@/components/SectionHeading";
-import {ArrowUpRight,Compass,Target,Sparkles,Users,MoveUpRight} from "lucide-react";
+import {Compass,Target,Sparkles,Users,MoveUpRight} from "lucide-react";
 
 export const metadata={title:"About | Ojas Tech Studio",description:"Discover the story, mission and direction behind Ojas Tech Studio."};
 
@@ -89,8 +89,5 @@ export default function About(){
       </Container>
     </section>
 
-    <section className="simple-cta ojas-about-cta">
-      <Container><h2>Have a good idea?<br/><span>Let’s explore it.</span></h2><Link className="button" href="/contact">Start a conversation <ArrowUpRight/></Link></Container>
-    </section>
   </>;
 }
