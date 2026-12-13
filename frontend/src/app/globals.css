@@ -6568,3 +6568,43 @@ html{zoom:.9}
 }
 
 
+
+
+/* Separate next-steps section: visually independent from the enquiry form */
+.ojas-contact-layout>.ojas-contact-next{
+  grid-column:2;
+  margin-top:-18px;
+  padding:24px 0 0;
+  border:0;
+  border-top:1px solid rgba(64,91,208,.2);
+  border-radius:0;
+  background:transparent;
+  box-shadow:none;
+  overflow:visible;
+}
+.ojas-contact-layout>.ojas-contact-next:after{display:none}
+.ojas-contact-layout>.ojas-contact-next:hover{transform:none;box-shadow:none}
+.ojas-contact-layout>.ojas-contact-next>span{color:#ed6844}
+.ojas-contact-layout>.ojas-contact-next ol{
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:16px;
+  margin:0 0 18px;
+}
+.ojas-contact-layout>.ojas-contact-next li{
+  display:flex;
+  flex-direction:column;
+  gap:7px;
+  color:#66718b;
+  font-size:12px;
+}
+.ojas-contact-layout>.ojas-contact-next li b{font-size:16px;color:#405bd0}
+.ojas-contact-layout>.ojas-contact-next>a{margin-top:2px}
+@media(max-width:800px){
+  .ojas-contact-layout>.ojas-contact-next{grid-column:1;margin-top:0}
+  .ojas-contact-layout>.ojas-contact-next ol{grid-template-columns:1fr}
+}
+@media(max-width:650px){
+  .ojas-contact-layout>.ojas-contact-next{padding-top:20px}
+  .ojas-contact-layout>.ojas-contact-next li{font-size:12px}
+  .ojas-contact-layout>.ojas-contact-next li b{font-size:13px}
+}
