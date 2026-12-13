@@ -1,16 +1,16 @@
 import Link from "next/link";
-import {ArrowRight,ArrowUpRight,Code2,Globe2,Palette,Smartphone,ShoppingBag,TrendingUp} from "lucide-react";
+import {ArrowRight,ArrowUpRight} from "lucide-react";
 import Container from "@/components/Container";
 import SectionHeading from "@/components/SectionHeading";
 import {Reveal,HeroMotion,Drift,KineticWord} from "@/components/Motion";
 import {api} from "@/lib/api";
+import ServicesSlider from "@/components/ServicesSlider";
 
 type Item={id:string;title:string;name?:string;description:string;category?:string;tags?:string[];coverImage?:string};
 async function getContent(){try{const [home,settings]=await Promise.all([api<{services:Item[];projects:Item[]}>("/public/home"),api<Record<string,string>>("/public/settings")]);let labels=(settings.heroArtLabels||"").split(/\r?\n/).map(x=>x.trim()).filter(Boolean).slice(0,2);if(!labels.length)labels=["DIGITAL EXPERIENCES","DESIGN × TECHNOLOGY"];return{...home,heroArtLabels:labels}}catch{return{services:[],projects:[],heroArtLabels:["DIGITAL EXPERIENCES","DESIGN × TECHNOLOGY"]}}}
 
 export default async function Home(){
   const {services,projects,heroArtLabels}=await getContent();
-  const icons=[<Globe2 key="1"/>,<Palette key="2"/>,<Code2 key="3"/>,<Smartphone key="4"/>,<ShoppingBag key="5"/>,<TrendingUp key="6"/>];
   return <>
     <section className="hero">
       <Container>
@@ -56,23 +56,7 @@ export default async function Home(){
     <section className="services-section ojas-services-section">
       <Container>
         <Reveal><SectionHeading eyebrow="" title="From first idea to long-term growth." text="From first idea to long-term growth, we build the systems your brand needs to move forward."/></Reveal>
-        <div className="ojas-services-grid">
-          {[
-            {title:"Web development",description:"Fast, scalable websites engineered to turn attention into meaningful action.",icon:icons[0],visual:"web"},
-            {title:"Product & UI/UX",description:"Clear, intuitive digital experiences shaped around real people and real goals.",icon:icons[1],visual:"design"},
-            {title:"App development",description:"Purpose-built mobile products that keep your business close to your customers.",icon:icons[3],visual:"app"},
-            {title:"Digital growth",description:"Connected campaigns and brand systems designed to compound over time.",icon:icons[5],visual:"growth"},
-            {title:"E-commerce & CMS",description:"Online stores and content systems you can run yourself, from first product to growing catalogue.",icon:icons[4],visual:"commerce"},
-            {title:"Branding & identity",description:"A distinct, consistent identity so people recognise you everywhere they meet you.",icon:icons[2],visual:"brand"}
-          ].map((s)=><Link href={`/services`} className={`ojas-service-card ojas-service-${s.visual}`} key={s.title}>
-              <div className="ojas-service-card-head">
-                <span className="ojas-service-static-icon" aria-hidden="true">{s.icon}<span>{s.title}</span></span>
-                <ArrowUpRight size={19}/>
-              </div>
-              <div className="ojas-service-card-copy"><p>{s.description}</p></div>
-              <div className="ojas-service-card-foot"><span>EXPLORE · LEARN MORE</span><span className="ojas-service-card-arrow"><ArrowUpRight size={17}/></span></div>
-            </Link>)}
-        </div>
+        <ServicesSlider/>
       </Container>
     </section>
     <section className="approach-section relative isolate overflow-hidden py-14 sm:py-16">
