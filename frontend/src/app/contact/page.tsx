@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { ArrowUpRight, Facebook, Instagram, Linkedin, Mail, Phone, MapPin } from "lucide-react";
+import { ArrowUpRight, Facebook, Instagram, Linkedin, Mail, Phone, MessageCircle } from "lucide-react";
 import Container from "@/components/Container";
 import { api } from "@/lib/api";
 
@@ -58,23 +58,10 @@ export default function Contact() {
 
               <div className="ojas-contact-socials" aria-label="Contact and social links">
                 <a href={`mailto:${contactEmail}`} aria-label="Email Ojas Tech Studio"><Mail size={19}/></a>
-                {phoneNumber&&<a href={`tel:${phoneNumber}`} aria-label="Call us"><Phone size={19}/></a>}{whatsappNumber&&<a href={`https://wa.me/${whatsappNumber.replace(/[^0-9]/g,"")}`} target="_blank" rel="noreferrer" aria-label="WhatsApp"><Phone size={19}/></a>}
+                {phoneNumber&&<a href={`tel:${phoneNumber}`} aria-label="Call us"><Phone size={19}/></a>}{whatsappNumber&&<a href={`https://wa.me/${whatsappNumber.replace(/[^0-9]/g,"")}`} target="_blank" rel="noreferrer" aria-label="WhatsApp"><MessageCircle size={19}/></a>}
                 {instagramUrl&&<a href={instagramUrl} target="_blank" rel="noreferrer" aria-label="Instagram"><Instagram size={19}/></a>}
                 {facebookUrl&&<a href={facebookUrl} target="_blank" rel="noreferrer" aria-label="Facebook"><Facebook size={19}/></a>}
                 {linkedinUrl&&<a href={linkedinUrl} target="_blank" rel="noreferrer" aria-label="LinkedIn"><Linkedin size={19}/></a>}
-              </div>
-              <div className="ojas-contact-direct">
-                <span><Mail size={14}/> WRITE TO US</span>
-                <a href={`mailto:${contactEmail}`}>{contactEmail} <ArrowUpRight size={16}/></a>
-              </div>
-              <div className="ojas-contact-direct">
-                <span><Instagram size={14}/> FOLLOW OUR WORK</span>
-                <a href={instagramUrl} target="_blank" rel="noreferrer">{settings.instagramHandle || "Instagram"} <ArrowUpRight size={16}/></a>
-              </div>
-              <div className="ojas-contact-next">
-                <span>✳ WHAT HAPPENS NEXT</span>
-                <ol><li><b>01</b> Tell us about your idea.</li><li><b>02</b> We review your goals and requirements.</li><li><b>03</b> We get back to you to plan the next step.</li></ol>
-                <Link href="/services">Explore what we do <ArrowUpRight size={15}/></Link>
               </div>
             </aside>
 
@@ -105,6 +92,11 @@ export default function Contact() {
                 </div>
                 {status && <p className="ojas-contact-status" role="status">{status}</p>}
               </form>
+              <div className="ojas-contact-next">
+                <span>✳ WHAT HAPPENS NEXT</span>
+                <ol><li><b>01</b> Tell us about your idea.</li><li><b>02</b> We review your goals and requirements.</li><li><b>03</b> We get back to you to plan the next step.</li></ol>
+                <Link href="/services">Explore what we do <ArrowUpRight size={15}/></Link>
+              </div>
             </div>
           </div>
         </Container>
