@@ -46,6 +46,13 @@ export default async function Home(){
         <Reveal delay={.12}><div className="intro-marquee" aria-label="Purpose, build with clarity, make it matter"><div className="marquee-track"><span>✳ PURPOSE <i>✳</i> BUILD WITH CLARITY <i>✳</i> MAKE IT MATTER <i>✳</i> DESIGN WITH PURPOSE <i>✳</i> BUILD WITH CLARITY <i>✳</i> MAKE IT MATTER <i>✳</i></span><span aria-hidden="true">✳ PURPOSE <i>✳</i> BUILD WITH CLARITY <i>✳</i> MAKE IT MATTER <i>✳</i> DESIGN WITH PURPOSE <i>✳</i> BUILD WITH CLARITY <i>✳</i> MAKE IT MATTER <i>✳</i></span></div></div></Reveal>
       </Container>
     </section>
+    <section className="work-section relative isolate overflow-hidden">
+      <div aria-hidden="true" className="pointer-events-none absolute -right-24 top-10 h-72 w-72 rounded-full border border-blue-200/60 opacity-60"/><div aria-hidden="true" className="pointer-events-none absolute -right-12 top-22 h-48 w-48 rounded-full border border-indigo-200/60 opacity-50"/><div aria-hidden="true" className="pointer-events-none absolute left-0 top-1/2 h-64 w-64 -translate-x-1/2 rounded-full bg-blue-100/40 blur-3xl"/>
+      <Container><Reveal><SectionHeading eyebrow="" title="Thoughtful work, made tangible." text="Explore selected projects and digital experiences from our studio."/></Reveal>
+        <div className="project-grid">{projects.map((p,i)=><Reveal key={p.id} delay={i*.1}><article className="project-card ojas-home-project-card"><div className="project-visual">{p.coverImage?<img src={p.coverImage} alt={p.title||p.name||"Project"} style={{width:"100%",height:"100%",objectFit:"cover"}}/>:<div className="project-window"><span>{p.category||"DIGITAL PROJECT"}</span><h3>{p.title||p.name}</h3><p>{p.description}</p></div>}</div><div className="project-meta ojas-home-project-meta">{p.category&&<span className="ojas-home-project-category">{p.category}</span>}<h3>{p.title||p.name}</h3><p>{p.description}</p><Link href="/work" className="ojas-project-explore">Explore details <ArrowUpRight size={16}/></Link></div></article></Reveal>)}</div>
+        {!projects.length&&<div className="ojas-empty-work relative mx-auto mt-2 flex max-w-3xl flex-col items-center overflow-hidden rounded-2xl border border-blue-100/80 bg-white/75 px-6 py-9 text-center shadow-[0_18px_55px_rgba(37,56,149,0.06)] backdrop-blur-sm sm:px-10"><div aria-hidden="true" className="ojas-empty-work-art relative mb-5 grid h-20 w-20 place-items-center rounded-2xl border border-blue-100 bg-gradient-to-br from-blue-50 to-indigo-100 text-blue-700 shadow-inner"><span className="absolute -right-2 -top-2 h-4 w-4 rounded-full bg-indigo-400 ring-4 ring-white"/><svg viewBox="0 0 48 48" fill="none" className="h-11 w-11" stroke="currentColor" strokeWidth="1.6"><rect x="7" y="9" width="34" height="27" rx="4"/><path d="M7 17h34M14 13h.01M18 13h.01M22 13h.01M16 29l5-5 4 4 5-7 4 5"/></svg></div><p className="max-w-md text-sm leading-7 text-slate-500">We’re shaping a collection of work worth exploring. Check back soon.</p><div aria-hidden="true" className="mt-5 flex items-center gap-2"><span className="h-1.5 w-1.5 rounded-full bg-blue-300"/><span className="h-1.5 w-8 rounded-full bg-blue-500/70"/><span className="h-1.5 w-1.5 rounded-full bg-indigo-300"/></div></div>}<div className="ojas-view-all-work-wrap"><Link href="/work" className="ojas-view-all-work">View all work <ArrowRight size={19}/></Link></div>
+      </Container>
+    </section>
     <section className="services-section ojas-services-section">
       <Container>
         <Reveal><SectionHeading eyebrow="" title="From first idea to long-term growth." text="From first idea to long-term growth, we build the systems your brand needs to move forward."/></Reveal>
@@ -57,27 +64,16 @@ export default async function Home(){
             {title:"Digital growth",description:"Connected campaigns and brand systems designed to compound over time.",icon:icons[5],visual:"growth"},
             {title:"E-commerce & CMS",description:"Online stores and content systems you can run yourself, from first product to growing catalogue.",icon:icons[4],visual:"commerce"},
             {title:"Branding & identity",description:"A distinct, consistent identity so people recognise you everywhere they meet you.",icon:icons[2],visual:"brand"}
-          ].map((s,i)=><Reveal key={s.title} delay={i*.07}>
-            <Link href="/services" className={`ojas-service-card ojas-service-${s.visual}`}>
-              <div className="ojas-service-card-head"><ArrowUpRight size={19}/></div>
-              <div className="ojas-service-visual" aria-hidden="true">
-                <div className="ojas-service-visual-orbit orbit-a"/><div className="ojas-service-visual-orbit orbit-b"/>
-                <div className="ojas-service-visual-core">{s.icon}</div>
-                <span className="ojas-service-visual-label">{s.visual==="web"?"WEB / DIGITAL EXPERIENCE":s.visual==="design"?"THINK / DESIGN / EXPERIENCE":s.visual==="app"?"MOBILE / PRODUCT DESIGN":s.visual==="growth"?"STRATEGY / DIGITAL GROWTH":s.visual==="commerce"?"E-COMMERCE / CMS": "BRAND / VISUAL IDENTITY"}</span>
+          ].map((s)=><Link href={`/services`} className={`ojas-service-card ojas-service-${s.visual}`} key={s.title}>
+              <div className="ojas-service-card-head">
+                <span className="ojas-service-static-icon" aria-hidden="true">{s.icon}</span>
+                <ArrowUpRight size={19}/>
               </div>
               <div className="ojas-service-card-copy"><h3>{s.title}</h3><p>{s.description}</p></div>
               <div className="ojas-service-card-foot"><span>EXPLORE · LEARN MORE</span><span className="ojas-service-card-arrow"><ArrowUpRight size={17}/></span></div>
-            </Link>
-          </Reveal>)}
+            </Link>)}
         </div>
         <div className="services-section-footer"><span>HAVE A PROJECT IN MIND?</span><Link href="/contact">Let’s talk about it <ArrowUpRight size={17}/></Link></div>
-      </Container>
-    </section>
-    <section className="work-section relative isolate overflow-hidden">
-      <div aria-hidden="true" className="pointer-events-none absolute -right-24 top-10 h-72 w-72 rounded-full border border-blue-200/60 opacity-60"/><div aria-hidden="true" className="pointer-events-none absolute -right-12 top-22 h-48 w-48 rounded-full border border-indigo-200/60 opacity-50"/><div aria-hidden="true" className="pointer-events-none absolute left-0 top-1/2 h-64 w-64 -translate-x-1/2 rounded-full bg-blue-100/40 blur-3xl"/>
-      <Container><Reveal><SectionHeading eyebrow="" title="Thoughtful work, made tangible." text="Explore selected projects and digital experiences from our studio."/></Reveal>
-        <div className="project-grid">{projects.map((p,i)=><Reveal key={p.id} delay={i*.1}><article className="project-card ojas-home-project-card"><div className="project-visual">{p.coverImage?<img src={p.coverImage} alt={p.title||p.name||"Project"} style={{width:"100%",height:"100%",objectFit:"cover"}}/>:<div className="project-window"><span>{p.category||"DIGITAL PROJECT"}</span><h3>{p.title||p.name}</h3><p>{p.description}</p></div>}</div><div className="project-meta ojas-home-project-meta">{p.category&&<span className="ojas-home-project-category">{p.category}</span>}<h3>{p.title||p.name}</h3><p>{p.description}</p><Link href="/work" className="ojas-project-explore">Explore details <ArrowUpRight size={16}/></Link></div></article></Reveal>)}</div>
-        {!projects.length&&<div className="ojas-empty-work relative mx-auto mt-2 flex max-w-3xl flex-col items-center overflow-hidden rounded-2xl border border-blue-100/80 bg-white/75 px-6 py-9 text-center shadow-[0_18px_55px_rgba(37,56,149,0.06)] backdrop-blur-sm sm:px-10"><div aria-hidden="true" className="ojas-empty-work-art relative mb-5 grid h-20 w-20 place-items-center rounded-2xl border border-blue-100 bg-gradient-to-br from-blue-50 to-indigo-100 text-blue-700 shadow-inner"><span className="absolute -right-2 -top-2 h-4 w-4 rounded-full bg-indigo-400 ring-4 ring-white"/><svg viewBox="0 0 48 48" fill="none" className="h-11 w-11" stroke="currentColor" strokeWidth="1.6"><rect x="7" y="9" width="34" height="27" rx="4"/><path d="M7 17h34M14 13h.01M18 13h.01M22 13h.01M16 29l5-5 4 4 5-7 4 5"/></svg></div><p className="max-w-md text-sm leading-7 text-slate-500">We’re shaping a collection of work worth exploring. Check back soon.</p><div aria-hidden="true" className="mt-5 flex items-center gap-2"><span className="h-1.5 w-1.5 rounded-full bg-blue-300"/><span className="h-1.5 w-8 rounded-full bg-blue-500/70"/><span className="h-1.5 w-1.5 rounded-full bg-indigo-300"/></div></div>}<div className="ojas-view-all-work-wrap"><Link href="/work" className="ojas-view-all-work">View all work <ArrowRight size={19}/></Link></div>
       </Container>
     </section>
     <section className="approach-section relative isolate overflow-hidden py-14 sm:py-16">
