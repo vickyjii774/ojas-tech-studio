@@ -7002,3 +7002,21 @@ html{zoom:.9}
     font-size:42px;
   }
 }
+
+
+/* Footer links, contact details and social icon controls */
+.ojas-footer-quick-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-content:start;column-gap:26px;row-gap:13px}
+.ojas-footer-quick-links h3{grid-column:1/-1}
+.ojas-footer-connect{display:flex;flex-direction:column;align-items:flex-start;gap:13px;min-width:0}
+.ojas-footer-connect>a{display:inline-flex;align-items:center;gap:10px;max-width:100%;overflow-wrap:anywhere}
+.ojas-footer-connect>a svg{width:17px;height:17px;flex:none}
+.ojas-footer-address{max-width:100%;color:#293b9b;font-size:14px;line-height:1.6;overflow-wrap:anywhere}
+.ojas-footer-socials{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin:5px 0 3px}
+.ojas-footer-socials a{display:grid;place-items:center;width:42px;height:42px;border:1px solid rgba(41,59,155,.22);border-radius:11px;background:rgba(255,255,255,.82);color:#293b9b;box-shadow:0 5px 15px rgba(37,56,149,.07);transition:transform .2s ease,background .2s ease,border-color .2s ease}
+.ojas-footer-socials a:hover{transform:translateY(-3px);background:#fff;border-color:#526ee8;color:#526ee8}
+.ojas-footer-socials svg{width:19px;height:19px}
+@media(max-width:600px){
+ .ojas-footer-quick-links{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:14px;row-gap:12px}
+ .ojas-footer-socials a{width:39px;height:39px}
+}
+@media(prefers-reduced-motion:reduce){.ojas-footer-socials a{transition:none}}
