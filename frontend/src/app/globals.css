@@ -6608,3 +6608,30 @@ html{zoom:.9}
   .ojas-contact-layout>.ojas-contact-next li{font-size:12px}
   .ojas-contact-layout>.ojas-contact-next li b{font-size:13px}
 }
+
+
+/* Place the next-steps guide beneath contact icons in the left column */
+.ojas-contact-layout>.ojas-contact-aside>.ojas-contact-next{
+  margin-top:34px;
+  padding:24px 22px;
+  border:1px solid rgba(220,230,255,.22);
+  border-radius:14px;
+  background:rgba(255,255,255,.07);
+  box-shadow:0 14px 32px rgba(2,12,35,.12);
+  backdrop-filter:blur(10px);
+}
+.ojas-contact-layout>.ojas-contact-aside>.ojas-contact-next:after{display:none}
+.ojas-contact-layout>.ojas-contact-aside>.ojas-contact-next:hover{transform:translateY(-3px)}
+.ojas-contact-layout>.ojas-contact-aside>.ojas-contact-next>span{color:#b9c8ff}
+.ojas-contact-layout>.ojas-contact-aside>.ojas-contact-next ol{display:grid;gap:13px;margin:0 0 19px}
+.ojas-contact-layout>.ojas-contact-aside>.ojas-contact-next li{color:#e0e6ff;font-size:12px;line-height:1.6}
+.ojas-contact-layout>.ojas-contact-aside>.ojas-contact-next li b{color:#aabaff}
+.ojas-contact-layout>.ojas-contact-aside>.ojas-contact-next>a{color:#fff}
+.ojas-contact-layout>.ojas-contact-aside>.ojas-contact-next>a:hover{color:#b9c8ff}
+@media(max-width:800px){
+  .ojas-contact-layout>.ojas-contact-aside>.ojas-contact-next{margin-top:26px}
+}
+@media(max-width:650px){
+  .ojas-contact-layout>.ojas-contact-aside>.ojas-contact-next{padding:19px 16px;margin-top:22px}
+  .ojas-contact-layout>.ojas-contact-aside>.ojas-contact-next li{font-size:11px}
+}
