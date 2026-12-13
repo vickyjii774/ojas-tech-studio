@@ -36,7 +36,7 @@ export default function ServicesSlider(){
 
   return <div className="ojas-services-slider" onMouseEnter={()=>setPaused(true)} onMouseLeave={()=>setPaused(false)}>
     <div className="ojas-services-slider-window">
-      <div className="ojas-services-slider-track" style={{transform:`translateX(calc(var(--ojas-service-index, 0) * -16.666667%))`,["--ojas-service-index" as string]:index,transition:animate?"transform 760ms cubic-bezier(.22,.75,.25,1)":"none"}}>
+      <div className="ojas-services-slider-track" style={{transform:`translateX(-${index*16.666667}%)`,transition:animate?"transform 760ms cubic-bezier(.22,.75,.25,1)":"none"}}>
         {[...services,services[0]].map((service,i)=>{
           const Icon=service.icon;
           return <div className="ojas-services-slide" key={i}>
