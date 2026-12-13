@@ -20,7 +20,7 @@ export default function ServicesSlider(){
 
   useEffect(()=>{
     if(paused)return;
-    const timer=window.setInterval(()=>setIndex(current=>current+1),5200);
+    const timer=window.setInterval(()=>setIndex(current=>current+1),5000);
     return()=>window.clearInterval(timer);
   },[paused]);
 
