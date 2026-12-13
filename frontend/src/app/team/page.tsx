@@ -1,15 +1,19 @@
 import Link from "next/link";
+import Image from "next/image";
 import Container from "@/components/Container";
-import {ArrowLeft,ArrowUpRight,Instagram,Linkedin,Mail,MapPin} from "lucide-react";
+import {ArrowLeft,ArrowUpRight,Linkedin,Mail,MapPin} from "lucide-react";
 
-export const metadata={title:"Our Team | Ojas Tech Studio",description:"Meet the people behind Ojas Tech Studio."};
+export const metadata={title:"Our Team | Ojas Tech Studio",description:"Meet the founder and leadership behind Ojas Tech Studio."};
 
-// Fictional demo profiles for layout preview only. Replace with verified team details before launch.
 const teamMembers=[
-  {name:"Aarav Sharma",role:"Founder & Creative Director",location:"Kathmandu, Nepal",bio:"Shapes the studio’s direction and brings strategy, creative thinking and client collaboration together.",initials:"AS",tone:"blue"},
-  {name:"Maya Adhikari",role:"UI/UX Designer",location:"Kathmandu, Nepal",bio:"Turns complex ideas into clear, accessible interfaces through research, thoughtful design and detail.",initials:"MA",tone:"rose"},
-  {name:"Rohan Karki",role:"Full-Stack Developer",location:"Pokhara, Nepal",bio:"Builds dependable web experiences, connecting polished frontend interfaces with robust backend systems.",initials:"RK",tone:"green"},
-  {name:"Sanjana Thapa",role:"Brand & Digital Strategist",location:"Remote · Nepal",bio:"Helps brands find their voice and shape digital experiences around the people they want to reach.",initials:"ST",tone:"violet"}
+  {
+    name:"Er. Dipsan Paudel",
+    role:"Founder & CEO",
+    location:"Nepal",
+    bio:"Leads Ojas Tech Studio’s vision and direction, bringing expertise across artificial intelligence, robotics and emerging technologies. He guides the team in turning ambitious ideas into thoughtful digital products and practical solutions.",
+    image:"/images/team/dipsan-paudel.webp",
+    facebook:"https://www.facebook.com/paudel.dipsan"
+  }
 ];
 
 export default function TeamPage(){
@@ -18,19 +22,21 @@ export default function TeamPage(){
       <Container>
         <Link href="/about" className="ojas-team-back"><ArrowLeft size={15}/> BACK TO ABOUT</Link>
         <h1>Meet the minds<br/><span>behind Ojas.</span></h1>
-        <p>Good work comes from different perspectives working toward the same purpose. Get to know the people who make the studio what it is.</p>
+        <p>Good work comes from clear vision, curiosity and people who turn ideas into meaningful technology.</p>
       </Container>
     </section>
     <section className="ojas-team-page">
       <Container>
         <div className="ojas-team-grid">
           {teamMembers.map(person=><article className="ojas-team-card" key={person.name}>
-            <div className={`ojas-team-photo ojas-team-avatar ojas-team-avatar-${person.tone}`}><span>{person.initials}</span><i aria-hidden="true"/></div>
+            <div className="ojas-team-photo" style={{overflow:"hidden",background:"#e9edff"}}>
+              <Image src={person.image} alt={person.name} width={720} height={720} style={{width:"100%",height:"100%",objectFit:"cover",objectPosition:"center 38%"}} />
+            </div>
             <div className="ojas-team-card-copy">
-              <div className="ojas-team-card-meta"><span>{person.role}</span><small><MapPin size={13}/>{person.location}</small></div><h3>{person.name}</h3><p>{person.bio}</p>
+              <div className="ojas-team-card-meta"><span>{person.role}</span><small><MapPin size={13}/>{person.location}</small></div>
+              <h3>{person.name}</h3><p>{person.bio}</p>
               <div className="ojas-team-socials">
-                <a href="https://www.linkedin.com/" target="_blank" rel="noreferrer" aria-label="LinkedIn (demo link)"><Linkedin size={16}/></a>
-                <a href="https://www.instagram.com/" target="_blank" rel="noreferrer" aria-label="Instagram (demo link)"><Instagram size={16}/></a>
+                <a href={person.facebook} target="_blank" rel="noreferrer" aria-label="Facebook profile"><span style={{fontSize:12,fontWeight:800}}>f</span></a>
                 <a href="/contact" aria-label="Contact Ojas Tech Studio"><Mail size={16}/></a>
               </div>
             </div>
