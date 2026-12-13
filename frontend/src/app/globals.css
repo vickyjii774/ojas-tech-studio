@@ -6986,14 +6986,3 @@ html{zoom:.9}
 @media(max-width:650px){
   .hero-title .hero-title-accent{font-size:.9em}
 }
-
-/* Keep the hero artwork clear of the statement that follows on mobile. */
-@media(max-width:650px){
-  .hero-art{margin-bottom:18px}
-  .hero-about-bridge{position:relative;z-index:2}
-  .hero-about-bridge .hero-quote-card{
-    position:relative;
-    z-index:3;
-    margin-top:0;
-  }
-}
