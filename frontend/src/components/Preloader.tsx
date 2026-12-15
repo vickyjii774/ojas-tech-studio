@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 
-const logo = "/images/ojas-logo.webp";
+const logo = "/images/ojastech-logo.png";
 
 export default function Preloader() {
   const [visible, setVisible] = useState(false);
