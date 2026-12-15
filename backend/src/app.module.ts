@@ -1,10 +1,23 @@
-import { Module, Controller, Get } from "@nestjs/common";
-import { AuthController } from "./auth/auth.controller.js";
-import { AdminController } from "./admin/admin.controller.js";
-import { PublicController } from "./public/public.controller.js";
-import { UploadController } from "./upload/upload.controller.js";
-import { StorageService } from "./storage/storage.service.js";
-@Controller("api")
-class HealthController { @Get("health") health(){return {ok:true,service:"ojas-tech-studio-api",storage:"json-file",runtime:"nestjs-typescript"};} }
-@Module({controllers:[HealthController,AuthController,PublicController,AdminController,UploadController],providers:[StorageService]})
+import { Module } from "@nestjs/common";
+import { AdminModule } from "./admin/admin.module";
+import { AuthModule } from "./auth/auth.module";
+import { DatabaseModule } from "./database/database.module";
+import { HealthModule } from "./health/health.module";
+import { MailModule } from "./mail/mail.module";
+import { PublicModule } from "./public/public.module";
+import { RedisModule } from "./redis/redis.module";
+import { UploadModule } from "./upload/upload.module";
+
+@Module({
+  imports: [
+    DatabaseModule,
+    RedisModule,
+    MailModule,
+    HealthModule,
+    AuthModule,
+    PublicModule,
+    AdminModule,
+    UploadModule,
+  ],
+})
 export class AppModule {}

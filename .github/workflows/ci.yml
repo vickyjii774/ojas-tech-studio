@@ -1,0 +1,110 @@
+name: CI/CD Pipeline
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+
+jobs:
+  backend:
+    name: Backend Typecheck, Build & Test
+    runs-on: ubuntu-latest
+
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: ojas
+          POSTGRES_PASSWORD: ojas_password
+          POSTGRES_DB: ojas_tech_studio
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd="pg_isready -U ojas -d ojas_tech_studio"
+          --health-interval=5s
+          --health-timeout=5s
+          --health-retries=10
+
+      redis:
+        image: redis:7-alpine
+        ports:
+          - 6379:6379
+        options: >-
+          --health-cmd="redis-cli ping"
+          --health-interval=5s
+          --health-timeout=5s
+          --health-retries=10
+
+    env:
+      NODE_ENV: test
+      DATABASE_URL: postgresql://ojas:ojas_password@localhost:5432/ojas_tech_studio
+      DB_SSL: "false"
+      REDIS_URL: redis://localhost:6379
+      JWT_SECRET: ci-test-jwt-secret-key-not-for-production
+      ADMIN_EMAIL: admin@ojastechstudio.com
+      ADMIN_PASSWORD: CiTestAdminPassword123!
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Typecheck backend
+        run: npm run lint --workspace backend
+
+      - name: Build backend
+        run: npm run build --workspace backend
+
+      - name: Run database migrations
+        run: npm run migration:run --workspace backend
+
+      - name: Run backend tests
+        run: npm run test --workspace backend
+
+  frontend:
+    name: Frontend Typecheck, Build & Test
+    runs-on: ubuntu-latest
+
+    env:
+      NEXT_PUBLIC_API_URL: http://localhost:5000/api
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Typecheck frontend
+        run: npm run lint --workspace frontend
+
+      - name: Run frontend tests
+        run: npm run test --workspace frontend
+
+      - name: Build frontend
+        run: npm run build --workspace frontend
+
+  docker-check:
+    name: Validate Docker Compose Configuration
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Validate docker-compose.yml
+        run: docker compose config --quiet
