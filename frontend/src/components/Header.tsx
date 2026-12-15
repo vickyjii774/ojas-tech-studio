@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { ArrowUpRight, ChevronDown, Menu, X } from "lucide-react";
 
-const logo = "/images/ojas-logo.webp";
+const logo = "/images/ojastech-logo.png";
 const links = [
   ["/work", "Our Work"],
   ["/about", "About Us"],
