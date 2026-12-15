@@ -1,5 +1,3 @@
-import { SplitTextReveal } from "@/components/Motion";
-
 export default function SectionHeading({
   eyebrow,
   title,
@@ -20,7 +18,7 @@ export default function SectionHeading({
         </span>
       )}
       <h2>
-        <SplitTextReveal text={title} />
+        {title}
       </h2>
       {text && <p>{text}</p>}
     </div>
