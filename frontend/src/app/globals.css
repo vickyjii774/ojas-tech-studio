@@ -7002,3 +7002,49 @@ html{zoom:.9}
     font-size:42px;
   }
 }
+
+
+/* Official Ojas Tech Studio logo sizing */
+.brand {
+  display: inline-flex;
+  align-items: center;
+  flex: 0 0 auto;
+  width: clamp(154px, 15vw, 198px);
+  line-height: 0;
+}
+.brand img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 72px;
+  object-fit: contain;
+  object-position: left center;
+}
+.ojas-footer-logo {
+  display: inline-flex;
+  align-items: center;
+  max-width: min(100%, 250px);
+  line-height: 0;
+}
+.ojas-footer-logo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 104px;
+  object-fit: contain;
+  object-position: left center;
+}
+.preloader-brand img {
+  display: block;
+  width: min(230px, 62vw);
+  height: auto;
+  max-height: 110px;
+  object-fit: contain;
+}
+@media (max-width: 640px) {
+  .brand { width: 148px; }
+  .brand img { max-height: 62px; }
+  .ojas-footer-logo { max-width: 205px; }
+  .ojas-footer-logo img { max-height: 88px; }
+  .preloader-brand img { width: min(205px, 66vw); }
+}
