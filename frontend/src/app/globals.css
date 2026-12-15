@@ -7048,3 +7048,49 @@ html{zoom:.9}
   .ojas-footer-logo img { max-height: 88px; }
   .preloader-brand img { width: min(205px, 66vw); }
 }
+
+
+/* Keep the official identity consistent inside the admin experience */
+.ojas-admin-brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 76px;
+  padding: 14px 18px;
+}
+.ojas-admin-brand img {
+  display: block;
+  width: min(100%, 178px);
+  height: auto;
+  max-height: 76px;
+  object-fit: contain;
+}
+.ojas-login-mark {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.ojas-login-mark img {
+  display: block;
+  width: min(250px, 72%);
+  height: auto;
+  max-height: 112px;
+  object-fit: contain;
+}
+.ojas-admin-official-logo .ojas-admin-image-preview {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  min-height: 90px;
+  padding: 14px 18px;
+  background: #f7f8fc;
+  border: 1px solid #e6eaf2;
+  border-radius: 12px;
+}
+.ojas-admin-official-logo .ojas-admin-image-preview img {
+  display: block;
+  width: min(220px, 100%);
+  height: auto;
+  max-height: 88px;
+  object-fit: contain;
+}
