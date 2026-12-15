@@ -7,7 +7,7 @@ import { useEffect, useState } from "react";
 import { api } from "@/lib/api";
 import Container from "./Container";
 
-const logo = "/images/ojas-logo.webp";
+const logo = "/images/ojastech-logo.png";
 const quickLinks = [["/", "Home"], ["/about", "About"], ["/team", "Our Team"], ["/careers", "Careers"], ["/services", "Services"], ["/work", "Our Work"], ["/insights", "Insights"], ["/contact", "Contact"]];
 
 export default function Footer() {
