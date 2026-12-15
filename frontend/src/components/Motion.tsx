@@ -125,7 +125,7 @@ export function LetterReveal({
     <ContainerTag
       className={className}
       aria-label={text}
-      style={{ display: "inline-flex", flexWrap: "wrap", overflow: "hidden" }}
+      style={{ display: "inline-flex", flexWrap: "wrap", overflow: "visible", paddingBottom: "0.14em", marginBottom: "-0.14em" }}
       initial="hidden"
       animate="visible"
       variants={{
