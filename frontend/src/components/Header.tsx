@@ -2,11 +2,10 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect,useState } from "react";
-import { api } from "@/lib/api";
+import { useState } from "react";
 import { ArrowUpRight, ChevronDown, Menu, X } from "lucide-react";
 
-const defaultLogo = "https://raw.githubusercontent.com/vickyjii774/ojas-tech-studio/main/public/images/ojas-logo.webp";
+const logo = "/images/ojas-logo.webp";
 const links = [
   ["/work", "Our Work"],
   ["/about", "About Us"],
@@ -24,21 +23,28 @@ const serviceLinks = [
 export default function Header() {
   const [open, setOpen] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false);
-  const [logo,setLogo]=useState(defaultLogo);
-  useEffect(()=>{api<Record<string,string>>("/public/settings").then(s=>{if(s.logoUrl)setLogo(s.logoUrl)}).catch(()=>undefined)},[]);
 
   return (
     <header className="site-header ojas-anvaya-header">
       <div className="container-shell header-inner">
         <Link href="/" className="brand" aria-label="Ojas Tech Studio home" title="Go to homepage" onClick={() => setOpen(false)}>
-          <Image src={logo} alt="Ojas Tech Studio" width={220} height={91} priority unoptimized />
+          <Image src={logo} alt="Ojas Tech Studio" width={220} height={91} priority />
         </Link>
 
         <nav className="desktop-nav" aria-label="Main navigation">
-          <div className="ojas-nav-services"><Link href="/services" className="ojas-nav-services-trigger" aria-haspopup="true">Services <ChevronDown size={14} /></Link><div className="ojas-nav-services-menu"><div className="ojas-nav-services-menu-head"><span>WHAT WE DO</span><small>Digital services, thoughtfully connected.</small></div>{serviceLinks.map(([id, label]) => (<Link key={id} href={"/services#" + id}><span className="ojas-nav-service-label">{label}</span><ArrowUpRight size={14} aria-hidden="true" /></Link>))}<Link href="/services" className="ojas-nav-all-services">Explore all services <ArrowUpRight size={15}/></Link></div></div>
-          {links.map(([href, label]) => (
-            <Link key={href} href={href}>{label}</Link>
-          ))}
+          <div className="ojas-nav-services">
+            <Link href="/services" className="ojas-nav-services-trigger" aria-haspopup="true">Services <ChevronDown size={14} /></Link>
+            <div className="ojas-nav-services-menu">
+              <div className="ojas-nav-services-menu-head"><span>WHAT WE DO</span><small>Digital services, thoughtfully connected.</small></div>
+              {serviceLinks.map(([id, label]) => (
+                <Link key={id} href={"/services#" + id}>
+                  <span className="ojas-nav-service-label">{label}</span><ArrowUpRight size={14} aria-hidden="true" />
+                </Link>
+              ))}
+              <Link href="/services" className="ojas-nav-all-services">Explore all services <ArrowUpRight size={15}/></Link>
+            </div>
+          </div>
+          {links.map(([href, label]) => <Link key={href} href={href}>{label}</Link>)}
         </nav>
 
         <Link href="/contact" className="header-cta ojas-lets-talk">
@@ -54,13 +60,7 @@ export default function Header() {
         <nav className="mobile-nav ojas-mobile-nav" aria-label="Mobile navigation">
           <div className="ojas-mobile-nav-grid">
             <div className="ojas-mobile-service-accordion">
-              <button
-                type="button"
-                className="ojas-mobile-nav-link ojas-mobile-services-toggle"
-                onClick={() => setServicesOpen(!servicesOpen)}
-                aria-expanded={servicesOpen}
-                aria-controls="ojas-mobile-service-links"
-              >
+              <button type="button" className="ojas-mobile-nav-link ojas-mobile-services-toggle" onClick={() => setServicesOpen(!servicesOpen)} aria-expanded={servicesOpen} aria-controls="ojas-mobile-service-links">
                 <span><ArrowUpRight size={15} aria-hidden="true" />Services</span>
                 <ChevronDown className={servicesOpen ? "is-open" : ""} size={16} aria-hidden="true" />
               </button>
