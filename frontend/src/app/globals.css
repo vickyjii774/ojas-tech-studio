@@ -7094,3 +7094,53 @@ html{zoom:.9}
   max-height: 88px;
   object-fit: contain;
 }
+
+
+/* Place the strategy statement in normal document flow below the hero.
+   It must never overlap or sit on top of the hero artwork. */
+.hero-about-bridge {
+  position: relative;
+  z-index: 1;
+  height: auto;
+  margin: 0;
+  padding: 34px 0 22px;
+  pointer-events: auto;
+}
+.hero-about-bridge > .container-shell {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  pointer-events: auto;
+}
+.hero-about-bridge .hero-quote-card {
+  position: relative;
+  top: auto;
+  transform: none;
+  width: 100%;
+  max-width: 100%;
+  min-height: 0;
+  margin: 0;
+  padding: 12px 16px 18px;
+}
+.hero-about-bridge .hero-quote-card:hover {
+  transform: translateY(-3px);
+}
+.intro-section {
+  padding-top: 58px;
+}
+@media (max-width: 650px) {
+  .hero-about-bridge {
+    height: auto;
+    padding: 26px 0 14px;
+  }
+  .hero-about-bridge .hero-quote-card {
+    width: 100%;
+    max-width: 100%;
+    min-height: 0;
+    margin: 0;
+    padding: 10px 12px 15px;
+  }
+  .intro-section {
+    padding-top: 42px;
+  }
+}
