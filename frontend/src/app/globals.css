@@ -1343,6 +1343,18 @@ button,a,input,select,textarea{-webkit-tap-highlight-color:transparent}
 .ojas-anvaya-header .desktop-nav a:focus-visible{
   box-shadow:0 0 0 3px rgba(129,149,255,.3),inset 0 0 0 1px rgba(64,91,208,.12);
 }
+.ojas-anvaya-header .desktop-nav>a.is-active{
+  color:#253895;
+  background:#dce6ff;
+  box-shadow:0 0 0 5px rgba(129,149,255,.24),inset 0 0 0 1px rgba(64,91,208,.12);
+}
+.ojas-anvaya-header .desktop-nav>a.is-active:after{right:0;bottom:-11px;height:3px}
+.ojas-anvaya-header .desktop-nav .ojas-nav-services-trigger.is-active{
+  color:#253895;
+  background:#dce6ff;
+  box-shadow:0 0 0 5px rgba(129,149,255,.24),inset 0 0 0 1px rgba(64,91,208,.12);
+}
+.ojas-anvaya-header .desktop-nav .ojas-nav-services-trigger.is-active:after{right:0;bottom:-11px;height:3px}
 @media(max-width:650px){
   .ojas-anvaya-header .desktop-nav a{min-height:unset;padding:13px 0;border-radius:0}
   .ojas-anvaya-header .desktop-nav a:hover,
@@ -4995,6 +5007,12 @@ button,a,input,select,textarea{-webkit-tap-highlight-color:transparent}
   color:#253895;
   transform:translate(2px,-2px);
 }
+
+/* Show the service tiles' blue outline at rest, without hover. */
+.ojas-anvaya-header .ojas-nav-services-menu>a:not(.ojas-nav-all-services){
+  border-color:rgba(64,91,208,.16);
+}
+
 .ojas-mobile-service-links a{
   min-height:44px!important;
   margin:3px 0;
@@ -5641,7 +5659,7 @@ html{zoom:.9}
 .ojas-about-direction-heading{max-width:820px;margin:0 auto 42px;text-align:center}
 .ojas-about-direction-heading h2{margin:17px 0 0;color:#172653;font:800 clamp(34px,4.5vw,58px)/1.08 var(--head);letter-spacing:-.06em}
 .ojas-about-direction-heading h2 em{color:#405bd0;font-style:normal}
-.ojas-about-direction-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.ojas-about-direction-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;max-width:1000px;margin:0 auto}
 .ojas-about-direction-card{position:relative;min-width:0;overflow:hidden;padding:30px 27px;border:1px solid #dfe6fb;border-radius:18px;background:rgba(255,255,255,.88);box-shadow:0 14px 38px rgba(37,56,149,.055);transition:transform .35s,border-color .35s,box-shadow .35s}
 .ojas-about-direction-card:hover{transform:translateY(-6px);border-color:#b9caff;box-shadow:0 22px 45px rgba(37,56,149,.11)}
 .ojas-about-direction-icon{display:grid;width:45px;height:45px;place-items:center;margin-bottom:25px;border:1px solid #d9e3ff;border-radius:13px;background:#f0f4ff;color:#405bd0}
@@ -7423,4 +7441,30 @@ html{zoom:.9}
 }
 @media(prefers-reduced-motion:reduce){
   .ojas-editorial-footer *{scroll-behavior:auto!important;transition:none!important}
+}
+
+/* About page: connected studio capabilities */
+.ojas-about-content{background:linear-gradient(180deg,#f8faff 0%,#fff 100%)}
+.ojas-about-offerings-intro{max-width:790px;margin:0 auto 42px;text-align:center}
+.ojas-about-offerings-intro h2{margin:0 0 14px;color:#14234d;font:800 clamp(40px,5vw,66px)/1.03 var(--head);letter-spacing:-.065em}
+.ojas-about-offerings-intro h2 em{color:#405bd0;font-style:normal}
+.ojas-about-offerings-intro>p{max-width:590px;margin:0 auto;color:#69738b;font-size:15px;line-height:1.8}
+.ojas-about-offerings-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;max-width:1200px;margin:0 auto}
+.ojas-about-offering{position:relative;min-height:170px;padding:24px 22px 20px;overflow:hidden;border:1px solid #dfe6f7;border-radius:18px;background:rgba(255,255,255,.9);box-shadow:0 12px 34px rgba(37,56,149,.055);transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
+.ojas-about-offering:before{position:absolute;content:"";width:165px;height:165px;right:-66px;top:-78px;border:1px solid rgba(82,110,232,.13);border-radius:50%;box-shadow:0 0 0 15px rgba(82,110,232,.025),0 0 0 31px rgba(82,110,232,.02);pointer-events:none}
+.ojas-about-offering:hover{transform:translateY(-4px);border-color:#b7c6f3;box-shadow:0 18px 38px rgba(37,56,149,.1)}
+.ojas-about-offering h3{margin:8px 0 12px;color:#526ee8;font:750 25px/1.15 var(--head);letter-spacing:-.035em}
+.ojas-about-offering>p{max-width:430px;margin:0 0 21px;color:#68738b;font-size:14px;line-height:1.75}
+.ojas-about-offering>a{display:inline-flex;align-items:center;gap:8px;color:#405bd0;font-size:13px;font-weight:750}
+.ojas-about-offering>a svg{transition:transform .2s ease}
+.ojas-about-offering>a:hover svg{transform:translate(2px,-2px)}
+@media(max-width:650px){
+  .ojas-about-offerings-intro{margin-bottom:30px;text-align:left}
+  .ojas-about-offerings-intro>p{margin-left:0;font-size:14px}
+  .ojas-about-offerings-grid{grid-template-columns:1fr;gap:13px}
+  .ojas-about-offering{min-height:170px;padding:22px 24px}
+  .ojas-about-offering h3{margin-top:18px;font-size:25px}
+}
+@media(min-width:651px) and (max-width:1050px){
+  .ojas-about-offerings-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }

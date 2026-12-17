@@ -25,7 +25,6 @@ export default async function TeamPage(){
         <Link href="/about" className="ojas-team-back"><ArrowLeft size={15}/> BACK TO ABOUT</Link>
         <div className="ojas-team-hero-label"><span className="eyebrow">THE PEOPLE BEHIND THE WORK</span></div>
         <h1>Meet the minds<br/><span>behind Ojas.</span></h1>
-        <p>Good work comes from different perspectives working toward the same purpose. Get to know the people who make the studio what it is.</p>
       </Container>
     </section>
     <section className="ojas-team-page">

@@ -93,7 +93,7 @@ export default function Contact() {
                     {services.map((service) => <option key={service} value={service}>{service}</option>)}
                   </select>
                 </label>
-                <label><span>Tell us about your project <b>*</b></span>
+                <label><span>Tell us about your thoughts <b>*</b></span>
                   <textarea name="message" required minLength={10} maxLength={5000} rows={5} placeholder="A little about your idea, goals, timeline, or anything else we should know..." />
                 </label>
                 <div className="ojas-contact-submit-row">

@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { ArrowUpRight, ChevronDown, Menu, X } from "lucide-react";
 
@@ -20,7 +21,17 @@ const serviceLinks = [
   ["branding-identity", "Branding & identity"],
 ];
 
+function getActiveSection(pathname: string) {
+  if (pathname.startsWith("/work")) return "/work";
+  if (pathname.startsWith("/services")) return "/services";
+  if (["/about", "/team", "/careers"].some((path) => pathname === path || pathname.startsWith(path + "/"))) return "/about";
+  if (pathname.startsWith("/contact")) return "/contact";
+  return null;
+}
+
 export default function Header() {
+  const pathname = usePathname();
+  const activeSection = getActiveSection(pathname);
   const [open, setOpen] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false);
 
@@ -33,18 +44,17 @@ export default function Header() {
 
         <nav className="desktop-nav" aria-label="Main navigation">
           <div className="ojas-nav-services">
-            <Link href="/services" className="ojas-nav-services-trigger" aria-haspopup="true">Services <ChevronDown size={14} /></Link>
+            <Link href="/services" className={`ojas-nav-services-trigger${activeSection === "/services" ? " is-active" : ""}`} aria-haspopup="true">Services <ChevronDown size={14} /></Link>
             <div className="ojas-nav-services-menu">
-              <div className="ojas-nav-services-menu-head"><span>WHAT WE DO</span><small>Digital services, thoughtfully connected.</small></div>
+              <Link href="/services" className="ojas-nav-all-services">Explore all services <ArrowUpRight size={15}/></Link>
               {serviceLinks.map(([id, label]) => (
                 <Link key={id} href={"/services#" + id}>
                   <span className="ojas-nav-service-label">{label}</span><ArrowUpRight size={14} aria-hidden="true" />
                 </Link>
               ))}
-              <Link href="/services" className="ojas-nav-all-services">Explore all services <ArrowUpRight size={15}/></Link>
             </div>
           </div>
-          {links.map(([href, label]) => <Link key={href} href={href}>{label}</Link>)}
+          {links.map(([href, label]) => <Link key={href} href={href} className={activeSection === href ? "is-active" : undefined}>{label}</Link>)}
         </nav>
 
         <Link href="/contact" className="header-cta ojas-lets-talk">
@@ -66,14 +76,14 @@ export default function Header() {
               </button>
               {servicesOpen && (
                 <div className="ojas-mobile-service-links" id="ojas-mobile-service-links">
+                  <Link href="/services" className="ojas-mobile-all-services" onClick={() => { setOpen(false); setServicesOpen(false); }}>
+                    Explore all services <ArrowUpRight size={13} aria-hidden="true" />
+                  </Link>
                   {serviceLinks.map(([id, label]) => (
                     <Link key={id} href={"/services#" + id} onClick={() => { setOpen(false); setServicesOpen(false); }}>
                       <ArrowUpRight size={13} aria-hidden="true" />{label}
                     </Link>
                   ))}
-                  <Link href="/services" className="ojas-mobile-all-services" onClick={() => { setOpen(false); setServicesOpen(false); }}>
-                    View all services <ArrowUpRight size={13} aria-hidden="true" />
-                  </Link>
                 </div>
               )}
             </div>
