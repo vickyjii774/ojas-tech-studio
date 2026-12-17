@@ -73,7 +73,8 @@ export default async function Home(){
 
     <section className="work-section ojas-home-work">
       <Container>
-        <div className="ojas-home-section-heading"><div><h2>Selected work</h2><p>A couple of projects shaped with care, clarity and useful ideas.</p></div><Link href="/work" className="ojas-home-more-link">See more work <ArrowUpRight size={16}/></Link></div>
+        <div className="ojas-home-section-heading"><div><h2>Selected work</h2>
+        </div><Link href="/work" className="ojas-home-more-link">See more work <ArrowUpRight size={16}/></Link></div>
         <div className="ojas-home-featured-grid">
           {featuredProjects.map((project)=>{
             const title=project.title||project.name||"Untitled project";
@@ -91,7 +92,8 @@ export default async function Home(){
 
     <section className="services-section ojas-services-section ojas-home-services">
       <Container>
-        <div className="ojas-home-section-heading"><div><h2>What we do</h2><p>Connected services for the next step in your business.</p></div><Link href="/services" className="ojas-home-more-link">Explore all services <ArrowUpRight size={16}/></Link></div>
+        <div className="ojas-home-section-heading"><div><h2>What we do</h2>
+        </div><Link href="/services" className="ojas-home-more-link">Explore all services <ArrowUpRight size={16}/></Link></div>
         <div className="ojas-home-services-grid">
           {serviceCards.map((service)=>{const Icon=service.icon;return <Link href={`/services/${service.id}`} className="ojas-home-service" key={service.id}>
             <span className="ojas-home-service-icon"><Icon size={19}/></span><div><h3>{service.title}</h3><p>{service.description}</p></div><ArrowUpRight className="ojas-home-service-arrow" size={17}/>

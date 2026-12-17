@@ -18,7 +18,7 @@ export default function About(){
         <div className="ojas-about-hero-layout">
           <div className="ojas-about-hero-copy">
             <span className="eyebrow">WHO WE ARE</span>
-            <h1>We build the technology that <span>grows your business.</span></h1>
+            <h1>We build to <span>grow.</span></h1>
             <p>Ojas Tech Studio is a technology and consulting partner based in Kathmandu, Nepal. We work with businesses to design, engineer and improve digital products, from websites and apps to connected platforms.</p>
             <p>Beyond building, we train teams and consult on technology strategy. We become the partner you can rely on as your digital needs grow.</p>
           </div>
@@ -104,14 +104,14 @@ export default function About(){
         <div className="ojas-about-team-panels">
           <article className="ojas-about-team-panel">
             <div className="ojas-about-team-cta-copy">
-              <h2>Good ideas are built<br/><em>by good people.</em></h2>
+              <h2>People behind <em>ideas.</em></h2>
               <p>Meet the people, skills and perspectives that bring Ojas Tech Studio to life.</p>
             </div>
             <Link className="ojas-about-team-button" href="/team">Meet the team <Users size={17}/><MoveUpRight size={16}/></Link>
           </article>
           <article className="ojas-about-team-panel ojas-about-careers-panel">
             <div className="ojas-about-team-cta-copy">
-              <h2>Good people.<br/><em>Meaningful work.</em></h2>
+              <h2><em>Meaningful work.</em></h2>
               <p>We’re building a thoughtful team. Explore current opportunities and find where you can make an impact.</p>
             </div>
             <Link className="ojas-about-team-button" href="/careers">View all opportunities <MoveUpRight size={16}/></Link>
