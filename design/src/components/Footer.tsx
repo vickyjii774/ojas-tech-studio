@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import Image from "next/image";
+import { usePathname } from "next/navigation";
 import {
   Facebook,
   Instagram,
@@ -14,6 +15,7 @@ import {
 import { useEffect, useState } from "react";
 import { api } from "@/lib/api";
 import Container from "./Container";
+import { useLenis } from "./SmoothScroll";
 
 const logo = "/images/ojastech-logo.png";
 
@@ -31,12 +33,21 @@ const serviceLinks = [
 
 export default function Footer() {
   const [settings, setSettings] = useState<Record<string, string>>({});
+  const pathname = usePathname().replace(/\/+$/, "") || "/";
+  const lenis = useLenis();
 
   useEffect(() => {
     api<Record<string, string>>("/public/settings")
       .then(setSettings)
       .catch(() => undefined);
   }, []);
+
+  const handleLogoClick = (event: React.MouseEvent<HTMLAnchorElement>) => {
+    if (pathname === "/" && lenis) {
+      event.preventDefault();
+      lenis.scrollTo(0, { duration: 1.2 });
+    }
+  };
 
   const contactEmail =
     settings.contactEmail ||
@@ -56,7 +67,13 @@ export default function Footer() {
       <Container>
         <div className="ojas-editorial-directory">
           <div className="ojas-editorial-brand">
-            <Link href="/" className="ojas-footer-logo" aria-label="Ojas Tech Studio home">
+            <Link
+              href="/"
+              className="ojas-footer-logo"
+              aria-label="Ojas Tech Studio home"
+              title="Go to homepage"
+              onClick={handleLogoClick}
+            >
               <Image src={logo} alt="Ojas Tech Studio" width={230} height={95} />
             </Link>
             <p className="ojas-editorial-brand-copy">

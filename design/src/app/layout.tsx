@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import SiteChrome from "@/components/SiteChrome";
+import SmoothScroll from "@/components/SmoothScroll";
 
 export const metadata: Metadata = {
   title: { default: "Ojas Tech Studio | Design. Develop. Grow.", template: "%s | Ojas Tech Studio" },
@@ -14,7 +15,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en">
       <body>
-        <SiteChrome>{children}</SiteChrome>
+        <SmoothScroll>
+          <SiteChrome>{children}</SiteChrome>
+        </SmoothScroll>
       </body>
     </html>
   );

@@ -1,15 +1,9 @@
 import Link from "next/link";
 import Container from "@/components/Container";
+import AboutProcess from "@/components/AboutProcess";
 import {ArrowRight,Compass,Target,Users,MoveUpRight} from "lucide-react";
 
 export const metadata={title:"About | Ojas Tech Studio",description:"Discover the story, mission and direction behind Ojas Tech Studio."};
-
-const principles=[
-  {title:"Research & strategy",body:"Understand the people, goals and opportunity before choosing a direction."},
-  {title:"Design & planning",body:"Shape the experience, agree the priorities and map the work together."},
-  {title:"Development & testing",body:"Build in focused steps, review early and test across real devices."},
-  {title:"Launch & grow",body:"Prepare the handover, launch with care and identify what to improve next."}
-];
 
 export default function About(){
   return <>
@@ -18,7 +12,7 @@ export default function About(){
         <div className="ojas-about-hero-layout">
           <div className="ojas-about-hero-copy">
             <span className="eyebrow">WHO WE ARE</span>
-            <h1>We build to <span>grow.</span></h1>
+            <h1>We build the technology that <span>grows your business.</span></h1>
             <p>Ojas Tech Studio is a technology and consulting partner based in Kathmandu, Nepal. We work with businesses to design, engineer and improve digital products, from websites and apps to connected platforms.</p>
             <p>Beyond building, we train teams and consult on technology strategy. We become the partner you can rely on as your digital needs grow.</p>
           </div>
@@ -85,33 +79,21 @@ export default function About(){
       </Container>
     </section>
 
-    <section className="ojas-about-timeline ojas-principles-dark">
-      <Container>
-        <div className="ojas-timeline-heading">
-          <span className="eyebrow">OUR PROCESS</span>
-          <h2>From first insight <em>to lasting impact.</em></h2>
-          <p>A connected process that keeps the people, priorities and outcomes in view at every stage.</p>
-        </div>
-        <div className="ojas-principles-vertical">
-          <svg className="ojas-principles-line" viewBox="0 0 100 1000" preserveAspectRatio="none" aria-hidden="true"><path d="M50 0 C50 90 50 110 50 180 S50 290 50 375 S50 500 50 625 S50 760 50 875 S50 950 50 1000"/></svg>
-          {principles.map(item=><article className="ojas-principle-row" key={item.title}><div className="ojas-principle-copy"><h3>{item.title}</h3><p>{item.body}</p></div></article>)}
-        </div>
-      </Container>
-    </section>
+    <AboutProcess />
 
     <section className="ojas-about-team-cta">
       <Container>
         <div className="ojas-about-team-panels">
           <article className="ojas-about-team-panel">
             <div className="ojas-about-team-cta-copy">
-              <h2>People behind <em>ideas.</em></h2>
+              <h2>Good ideas are built<br/><em>by good people.</em></h2>
               <p>Meet the people, skills and perspectives that bring Ojas Tech Studio to life.</p>
             </div>
             <Link className="ojas-about-team-button" href="/team">Meet the team <Users size={17}/><MoveUpRight size={16}/></Link>
           </article>
           <article className="ojas-about-team-panel ojas-about-careers-panel">
             <div className="ojas-about-team-cta-copy">
-              <h2><em>Meaningful work.</em></h2>
+              <h2>Good people.<br/><em>Meaningful work.</em></h2>
               <p>We’re building a thoughtful team. Explore current opportunities and find where you can make an impact.</p>
             </div>
             <Link className="ojas-about-team-button" href="/careers">View all opportunities <MoveUpRight size={16}/></Link>

@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ojas Tech Studio — Preloader Demo</title>
+
+  <!-- Optional clean sans-serif font (gracefully falls back to system sans-serif offline) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Preload the logo so both symbol and wordmark render immediately -->
+  <!-- CHANGE LOGO PATH HERE if you move ojastech-02.png into another folder -->
+  <link rel="preload" as="image" href="./ojastech-02.png" />
+
+  <style>
+    /* =========================================================================
+       CUSTOMIZE COLORS, SIZES & TIMINGS HERE
+       ========================================================================= */
+    :root {
+      /* Brand Colors */
+      --bg-overlay: #ffffff;
+      --brand-blue: #263a99;
+      --track-blue: #dfe4f5;
+      --ink-dark: #111a3a;
+      --ink-muted: #5b647d;
+
+      /* Logo Geometry (measured from ojastech-02.png: 1024x422) */
+      --logo-width: min(440px, 80vw);
+      --split-x: 42.53%;
+      --symbol-origin-x: 27.64%;
+      --symbol-origin-y: 60.9%;
+      /* Center offset = 50% - 27.64% = 22.36% */
+      --symbol-center-offset: 22.36%;
+
+      /* Progress Bar Sizing */
+      --bar-width: 220px;
+      --bar-height: 4px;
+
+      /* Animation Durations */
+      --spin-duration: 1.6s;
+      --settle-duration: 0.9s;
+      --logo-exit-duration: 0.5s;
+      --overlay-exit-duration: 0.9s;
+      --site-reveal-duration: 0.8s;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+        sans-serif;
+      background-color: #f6f8ff;
+      color: var(--ink-dark);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Lock scroll while preloader is active */
+    body.is-preloading {
+      overflow: hidden;
+    }
+
+    /* =========================================================================
+       PRELOADER OVERLAY
+       ========================================================================= */
+    .preloader {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background-color: var(--bg-overlay);
+      transform: translateY(0);
+      transition: transform var(--overlay-exit-duration)
+        cubic-bezier(0.77, 0, 0.175, 1);
+      will-change: transform, opacity;
+    }
+
+    .preloader.is-exiting {
+      transform: translateY(-100%);
+      pointer-events: none;
+    }
+
+    .preloader-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+    }
+
+    /* =========================================================================
+       SPLIT LOGO STAGE (Symbol + Wordmark from ojastech-02.png)
+       ========================================================================= */
+    .logo-stage {
+      position: relative;
+      width: var(--logo-width);
+      aspect-ratio: 1024 / 422;
+      transition: transform var(--logo-exit-duration) ease-out,
+        opacity var(--logo-exit-duration) ease-out;
+      will-change: transform, opacity;
+    }
+
+    .preloader.is-logo-fading .logo-stage {
+      transform: scale(1.08);
+      opacity: 0;
+    }
+
+    /* Outer wrapper handles horizontal slide from centered -> left logo slot */
+    .logo-symbol-wrap {
+      position: absolute;
+      inset: 0;
+      transform: translateX(var(--symbol-center-offset));
+      transition: transform var(--settle-duration) cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+    }
+
+    .preloader.is-settled .logo-symbol-wrap {
+      transform: translateX(0);
+    }
+
+    /* Inner wrapper rotates cleanly around exact 4-point star center */
+    .logo-symbol-rotator {
+      width: 100%;
+      height: 100%;
+      transform-origin: var(--symbol-origin-x) var(--symbol-origin-y);
+      will-change: transform;
+    }
+
+    .logo-symbol-rotator.is-spinning {
+      animation: symbolSpin var(--spin-duration) ease-in-out infinite;
+    }
+
+    @keyframes symbolSpin {
+      from {
+        transform: rotate(0deg);
+      }
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    .logo-img {
+      position: absolute;
+      inset: 0;
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    /* Left Symbol Crop (0% to 42.53%) */
+    .logo-img--symbol {
+      clip-path: inset(0 calc(100% - var(--split-x)) 0 0);
+    }
+
+    /* Right Wordmark Crop (42.53% to 100%) */
+    .logo-img--wordmark {
+      clip-path: inset(0 0 0 var(--split-x));
+      opacity: 0;
+      transform: translateX(30px);
+      transition: opacity var(--settle-duration) ease-out,
+        transform var(--settle-duration) ease-out;
+      will-change: transform, opacity;
+    }
+
+    .preloader.is-settled .logo-img--wordmark {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    /* =========================================================================
+       PROGRESS BAR & PERCENTAGE COUNTER
+       ========================================================================= */
+    .progress-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      margin-top: 22px;
+      transition: opacity 0.35s ease-out, transform 0.35s ease-out;
+      will-change: transform, opacity;
+    }
+
+    .preloader.is-logo-fading .progress-wrap {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+
+    .progress-track {
+      position: relative;
+      width: var(--bar-width);
+      height: var(--bar-height);
+      border-radius: 999px;
+      background-color: var(--track-blue);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      width: 100%;
+      height: 100%;
+      border-radius: 999px;
+      background-color: var(--brand-blue);
+      transform-origin: left center;
+      transform: scaleX(0);
+      will-change: transform;
+    }
+
+    .progress-percent {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: var(--brand-blue);
+      font-variant-numeric: tabular-nums;
+      line-height: 1;
+    }
+
+    @media (max-width: 640px) {
+      :root {
+        --bar-width: 60vw;
+      }
+
+      .progress-track {
+        max-width: 240px;
+      }
+    }
+
+    /* =========================================================================
+       PLACEHOLDER WEBSITE CONTENT (<main> HERO REVEAL)
+       ========================================================================= */
+    .site-main {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 48px 24px;
+      background: radial-gradient(
+          circle at 80% 20%,
+          rgba(38, 58, 153, 0.08),
+          transparent 45%
+        ),
+        linear-gradient(180deg, #ffffff 0%, #f4f7ff 100%);
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity var(--site-reveal-duration) ease-out,
+        transform var(--site-reveal-duration) ease-out;
+      will-change: transform, opacity;
+    }
+
+    .site-main.is-revealed {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .hero-card {
+      max-width: 680px;
+      text-align: center;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background-color: rgba(38, 58, 153, 0.08);
+      color: var(--brand-blue);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+
+    .hero-card h1 {
+      margin: 0 0 16px;
+      font-size: clamp(2.1rem, 5vw, 3.5rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.08;
+      color: var(--ink-dark);
+    }
+
+    .hero-card h1 span {
+      color: var(--brand-blue);
+    }
+
+    .hero-card p {
+      margin: 0 auto 28px;
+      max-width: 520px;
+      font-size: 16px;
+      line-height: 1.7;
+      color: var(--ink-muted);
+    }
+
+    .hero-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 13px 26px;
+      border: 0;
+      border-radius: 999px;
+      background-color: var(--brand-blue);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .hero-btn:hover {
+      opacity: 0.92;
+      transform: translateY(-1px);
+    }
+
+    /* =========================================================================
+       REDUCED MOTION ACCESSIBILITY
+       ========================================================================= */
+    @media (prefers-reduced-motion: reduce) {
+      .logo-symbol-rotator.is-spinning {
+        animation: none !important;
+      }
+
+      .logo-symbol-wrap {
+        transform: translateX(0);
+        transition: none;
+      }
+
+      .logo-img--wordmark {
+        opacity: 1;
+        transform: translateX(0);
+        transition: none;
+      }
+
+      .preloader {
+        transition: opacity 0.4s ease;
+      }
+
+      .preloader.is-exiting {
+        transform: translateY(0);
+        opacity: 0;
+      }
+
+      .preloader.is-logo-fading .logo-stage {
+        transform: scale(1);
+      }
+
+      .site-main {
+        transform: translateY(0);
+        transition: opacity 0.4s ease;
+      }
+    }
+  </style>
+</head>
+<body class="is-preloading">
+  <!-- =========================================================================
+       PRELOADER OVERLAY
+       ========================================================================= -->
+  <div
+    id="preloader"
+    class="preloader"
+    role="status"
+    aria-live="polite"
+    aria-label="Loading Ojas Tech Studio"
+  >
+    <div class="preloader-inner">
+      <div class="logo-stage">
+        <!-- Part 1: Left Swirl + Star Symbol -->
+        <div class="logo-symbol-wrap">
+          <div id="symbolRotator" class="logo-symbol-rotator is-spinning">
+            <!-- CHANGE LOGO PATH HERE -->
+            <img
+              src="./ojastech-02.png"
+              alt="Ojas Tech Studio symbol"
+              class="logo-img logo-img--symbol"
+              decoding="sync"
+            />
+          </div>
+        </div>
+
+        <!-- Part 2: Right "ojas TECH STUDIO" Wordmark -->
+        <!-- CHANGE LOGO PATH HERE -->
+        <img
+          src="./ojastech-02.png"
+          alt="Ojas Tech Studio"
+          class="logo-img logo-img--wordmark"
+          decoding="sync"
+        />
+      </div>
+
+      <!-- Progress Bar & Percentage Counter -->
+      <div class="progress-wrap">
+        <div
+          class="progress-track"
+          role="progressbar"
+          aria-valuemin="0"
+          aria-valuemax="100"
+          aria-valuenow="0"
+          id="progressTrack"
+        >
+          <div id="progressFill" class="progress-fill"></div>
+        </div>
+        <span id="progressPercent" class="progress-percent">0%</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       YOUR WEBSITE CONTENT (Replace with your own <header>, <main>, <footer>)
+       ========================================================================= -->
+  <main id="siteMain" class="site-main">
+    <section class="hero-card">
+      <span class="hero-badge">Ojas Tech Studio</span>
+      <h1>Welcome to <span>Ojas Tech Studio</span></h1>
+      <p>
+        Thoughtful design, dependable engineering, and smooth digital experiences
+        built to move ambitious brands forward.
+      </p>
+      <button type="button" class="hero-btn" onclick="window.location.reload()">
+        Replay Preloader
+      </button>
+    </section>
+  </main>
+
+  <script>
+    (() => {
+      /* =======================================================================
+         TIMING CONFIGURATION (milliseconds) — Customize as needed
+         ======================================================================= */
+      const CONFIG = {
+        symbolMinSpinMs: 1450, // Wait ~1.5s before completing rotation & sliding left
+        spinFallbackMs: 1750,  // Safety fallback if animationiteration isn't triggered
+        minLoadDurationMs: 3000, // Progress bar minimum duration (~3s)
+        postCompleteDelayMs: 300, // Wait 300ms at 100% before exit
+        logoFadeDelayMs: 180,  // Overlap between logo fade-scale and overlay slide
+        exitCleanupMs: 1000,   // Safety fallback to remove preloader from DOM
+      };
+
+      const preloader = document.getElementById("preloader");
+      const symbolRotator = document.getElementById("symbolRotator");
+      const progressFill = document.getElementById("progressFill");
+      const progressPercent = document.getElementById("progressPercent");
+      const progressTrack = document.getElementById("progressTrack");
+      const siteMain = document.getElementById("siteMain");
+
+      if (!preloader || !symbolRotator || !progressFill || !progressPercent) {
+        return;
+      }
+
+      const prefersReducedMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+      ).matches;
+
+      let pageLoaded = document.readyState === "complete";
+      let loadCompletedAt = pageLoaded ? performance.now() : null;
+      let symbolSettled = false;
+      let exitStarted = false;
+      const startTime = performance.now();
+
+      window.addEventListener(
+        "load",
+        () => {
+          pageLoaded = true;
+          loadCompletedAt = performance.now();
+        },
+        { once: true }
+      );
+
+      /* Cubic ease-in-out curve for smooth non-linear progress */
+      function easeInOutCubic(t) {
+        return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+      }
+
+      /* -----------------------------------------------------------------------
+         Phase 1 -> Phase 2: Stop rotation cleanly at 0deg & reveal wordmark
+         ----------------------------------------------------------------------- */
+      function settleSymbol() {
+        if (symbolSettled) return;
+        symbolSettled = true;
+        symbolRotator.classList.remove("is-spinning");
+        // Trigger reflow so the CSS transition starts cleanly
+        void preloader.offsetWidth;
+        preloader.classList.add("is-settled");
+      }
+
+      if (prefersReducedMotion) {
+        symbolSettled = true;
+        symbolRotator.classList.remove("is-spinning");
+        preloader.classList.add("is-settled");
+      } else {
+        // Stop right at a full 360deg rotation boundary after ~1.5s so there is zero snap
+        symbolRotator.addEventListener("animationiteration", () => {
+          if (performance.now() - startTime >= CONFIG.symbolMinSpinMs - 120) {
+            settleSymbol();
+          }
+        });
+        window.setTimeout(settleSymbol, CONFIG.spinFallbackMs);
+      }
+
+      /* -----------------------------------------------------------------------
+         Phase 3: Exit sequence & website reveal
+         ----------------------------------------------------------------------- */
+      function runExitSequence() {
+        if (exitStarted) return;
+        exitStarted = true;
+
+        window.setTimeout(() => {
+          preloader.classList.add("is-logo-fading");
+
+          window.setTimeout(() => {
+            preloader.classList.add("is-exiting");
+            if (siteMain) {
+              siteMain.classList.add("is-revealed");
+            }
+
+            let cleanedUp = false;
+            const cleanup = () => {
+              if (cleanedUp) return;
+              cleanedUp = true;
+              document.body.classList.remove("is-preloading");
+              preloader.remove();
+            };
+
+            preloader.addEventListener(
+              "transitionend",
+              (event) => {
+                if (event.target === preloader) cleanup();
+              },
+              { once: true }
+            );
+            window.setTimeout(cleanup, CONFIG.exitCleanupMs);
+          }, prefersReducedMotion ? 100 : CONFIG.logoFadeDelayMs);
+        }, prefersReducedMotion ? 120 : CONFIG.postCompleteDelayMs);
+      }
+
+      /* -----------------------------------------------------------------------
+         Progress Bar & Counter loop (requestAnimationFrame + scaleX)
+         ----------------------------------------------------------------------- */
+      const targetDuration = prefersReducedMotion
+        ? 900
+        : CONFIG.minLoadDurationMs;
+
+      function updateProgress(now) {
+        const elapsed = now - startTime;
+        const rawTimeRatio = Math.min(elapsed / targetDuration, 1);
+        const eased = easeInOutCubic(rawTimeRatio);
+
+        let progress;
+        if (!pageLoaded) {
+          // Hold smoothly at max 92% until window.load fires
+          progress = Math.min(eased * 0.92, 0.92);
+        } else if (rawTimeRatio < 1) {
+          progress = eased;
+        } else {
+          // If page finished loading after minLoadDurationMs, finish the last 8% smoothly
+          const settleElapsed = loadCompletedAt ? now - loadCompletedAt : 300;
+          const tail = Math.min(settleElapsed / 250, 1);
+          progress = Math.min(1, 0.92 + 0.08 * tail);
+        }
+
+        const pct = Math.round(progress * 100);
+        progressFill.style.transform = `scaleX(${progress.toFixed(4)})`;
+        progressPercent.textContent = `${pct}%`;
+        if (progressTrack) {
+          progressTrack.setAttribute("aria-valuenow", String(pct));
+        }
+
+        if (progress >= 1 && pageLoaded && elapsed >= targetDuration) {
+          progressFill.style.transform = "scaleX(1)";
+          progressPercent.textContent = "100%";
+          runExitSequence();
+          return;
+        }
+
+        requestAnimationFrame(updateProgress);
+      }
+
+      requestAnimationFrame(updateProgress);
+    })();
+  </script>
+</body>
+</html>

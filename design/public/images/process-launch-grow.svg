@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" fill="none">
+  <defs>
+    <linearGradient id="bgSky" x1="0" y1="0" x2="1600" y2="900" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F8FAFF" />
+      <stop offset="55%" stop-color="#EEF3FF" />
+      <stop offset="100%" stop-color="#E4ECFF" />
+    </linearGradient>
+    <radialGradient id="sunGlow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(1220 220) rotate(130) scale(720 540)">
+      <stop offset="0%" stop-color="#6E94FF" stop-opacity="0.34" />
+      <stop offset="55%" stop-color="#A6BEFF" stop-opacity="0.14" />
+      <stop offset="100%" stop-color="#EEF3FF" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="curveStroke" x1="160" y1="730" x2="1420" y2="170" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#5C84FF" stop-opacity="0.45" />
+      <stop offset="55%" stop-color="#2D5BFF" stop-opacity="0.92" />
+      <stop offset="100%" stop-color="#6A5BFF" stop-opacity="1" />
+    </linearGradient>
+    <linearGradient id="curveArea" x1="800" y1="170" x2="800" y2="820" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2D5BFF" stop-opacity="0.22" />
+      <stop offset="100%" stop-color="#2D5BFF" stop-opacity="0" />
+    </linearGradient>
+  </defs>
+
+  <rect width="1600" height="900" fill="url(#bgSky)" />
+  <rect width="1600" height="900" fill="url(#sunGlow)" />
+
+  <!-- Architectural studio grid -->
+  <g stroke="#263A99" stroke-opacity="0.065" stroke-width="1">
+    <path d="M0 180H1600M0 360H1600M0 540H1600M0 720H1600" />
+    <path d="M260 0V900M530 0V900M800 0V900M1070 0V900M1340 0V900" />
+  </g>
+
+  <!-- Soft geometric launch rings around apex -->
+  <circle cx="1310" cy="245" r="240" stroke="#2D5BFF" stroke-opacity="0.14" stroke-width="1.5" />
+  <circle cx="1310" cy="245" r="165" stroke="#2D5BFF" stroke-opacity="0.2" stroke-width="1.5" stroke-dasharray="8 10" />
+  <circle cx="1310" cy="245" r="95" stroke="#6A5BFF" stroke-opacity="0.24" stroke-width="1.5" />
+
+  <!-- Subtle glass dashboard card silhouette -->
+  <rect x="210" y="160" width="1180" height="620" rx="34" fill="#FFFFFF" fill-opacity="0.58" stroke="#FFFFFF" stroke-width="2" />
+  <rect x="270" y="216" width="160" height="14" rx="7" fill="#CAD7F8" />
+  <rect x="270" y="246" width="96" height="10" rx="5" fill="#DDE6FA" />
+
+  <!-- Rising growth area + curve -->
+  <path d="M230 705 C420 690, 520 610, 680 570 C840 530, 960 405, 1110 340 C1210 295, 1280 245, 1365 185 L1365 760 L230 760 Z" fill="url(#curveArea)" />
+  <path d="M230 705 C420 690, 520 610, 680 570 C840 530, 960 405, 1110 340 C1210 295, 1280 245, 1365 185" stroke="url(#curveStroke)" stroke-width="7" stroke-linecap="round" />
+
+  <!-- Milestone nodes -->
+  <circle cx="525" cy="618" r="12" fill="#FFFFFF" stroke="#4D78FF" stroke-width="5" />
+  <circle cx="885" cy="458" r="13" fill="#FFFFFF" stroke="#2D5BFF" stroke-width="5" />
+  <circle cx="1145" cy="322" r="14" fill="#FFFFFF" stroke="#3D5EFF" stroke-width="5" />
+  <circle cx="1365" cy="185" r="18" fill="#2D5BFF" stroke="#FFFFFF" stroke-width="6" />
+
+  <!-- Subtle floating UI metric pills -->
+  <rect x="440" y="490" width="210" height="72" rx="18" fill="#FFFFFF" fill-opacity="0.88" stroke="#D5E0FA" stroke-width="1.5" />
+  <circle cx="476" cy="526" r="12" fill="#E6EEFF" />
+  <rect x="502" y="514" width="96" height="10" rx="5" fill="#263A99" fill-opacity="0.6" />
+  <rect x="502" y="532" width="66" height="8" rx="4" fill="#7D8EB5" fill-opacity="0.55" />
+
+  <rect x="945" y="210" width="230" height="78" rx="18" fill="#FFFFFF" fill-opacity="0.9" stroke="#D5E0FA" stroke-width="1.5" />
+  <circle cx="984" cy="249" r="13" fill="#2D5BFF" fill-opacity="0.14" />
+  <rect x="1010" y="236" width="114" height="11" rx="5.5" fill="#263A99" fill-opacity="0.68" />
+  <rect x="1010" y="255" width="78" height="8" rx="4" fill="#2D5BFF" fill-opacity="0.55" />
+</svg>
