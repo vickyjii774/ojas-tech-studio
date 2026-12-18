@@ -1,0 +1,33 @@
+name: Supabase Keep-Alive Ping
+
+on:
+  # Runs every 3 days at 09:00 UTC to keep the free-tier Supabase database active
+  schedule:
+    - cron: "0 9 */3 * *"
+  # Allows manual triggering from the GitHub Actions tab
+  workflow_dispatch:
+
+jobs:
+  ping-supabase:
+    name: Ping Supabase Database
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Ping Supabase Postgres via psql
+        env:
+          SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+          API_HEALTH_PING_URL: ${{ secrets.API_HEALTH_PING_URL }}
+        run: |
+          if [ -n "$SUPABASE_DB_URL" ]; then
+            echo "Pinging Supabase PostgreSQL database..."
+            psql "$SUPABASE_DB_URL" -c "SELECT now() AS keepalive_ping;"
+            echo "Supabase PostgreSQL ping succeeded."
+          elif [ -n "$API_HEALTH_PING_URL" ]; then
+            echo "SUPABASE_DB_URL not set; pinging API health endpoint..."
+            curl --fail --silent --show-error --max-time 30 "$API_HEALTH_PING_URL"
+            echo ""
+            echo "API health ping succeeded."
+          else
+            echo "::warning::Neither SUPABASE_DB_URL nor API_HEALTH_PING_URL secret is configured. Add one in Settings -> Secrets and variables -> Actions."
+            exit 1
+          fi

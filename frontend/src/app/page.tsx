@@ -2,7 +2,7 @@ import Link from "next/link";
 import {ArrowRight,ArrowUpRight,Code2,Globe2,Palette,Smartphone,ShoppingBag,TrendingUp} from "lucide-react";
 import Container from "@/components/Container";
 import SectionHeading from "@/components/SectionHeading";
-import {Reveal,HeroMotion,Drift,KineticWord} from "@/components/Motion";
+import {Reveal,HeroMotion,Drift,LetterReveal} from "@/components/Motion";
 import {api} from "@/lib/api";
 
 type Item={id:string;title:string;name?:string;description:string;category?:string;tags?:string[];coverImage?:string};
@@ -17,7 +17,7 @@ export default async function Home(){
         <div className="hero-grid">
           <div className="hero-copy">
             
-            <h1 className="hero-title"><KineticWord>Ideas into</KineticWord><br/><KineticWord className="hero-title-accent">digital impact</KineticWord><b className="hero-title-dot">.</b></h1>
+            <h1 className="hero-title"><LetterReveal text="Ideas into" delay={0.12} stagger={0.032}/><br/><LetterReveal text="digital impact" className="hero-title-accent" delay={0.44} stagger={0.028}/><b className="hero-title-dot">.</b></h1>
             <HeroMotion><p className="hero-description">We combine thoughtful design, dependable technology and digital strategy to help ambitious businesses move forward.</p>
               <div className="hero-actions"><Link className="button button-motion" href="/contact">Start a project <ArrowUpRight size={17}/></Link><Link className="button button-motion hero-secondary-button" href="/work">Explore our work <ArrowRight size={16}/></Link></div>
               <div className="hero-footnote"></div>
