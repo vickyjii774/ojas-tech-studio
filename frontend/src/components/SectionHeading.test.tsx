@@ -14,7 +14,9 @@ describe("SectionHeading", () => {
     );
 
     expect(screen.getByText("ABOUT US")).toBeInTheDocument();
-    expect(screen.getByLabelText("Good ideas matter.")).toBeInTheDocument();
+    expect(
+      screen.getByRole("heading", { level: 2, name: "Good ideas matter." }),
+    ).toBeInTheDocument();
     expect(screen.getByText("We build thoughtful products.")).toBeInTheDocument();
   });
 
